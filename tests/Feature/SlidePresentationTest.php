@@ -26,6 +26,20 @@ it('returns 404 outside navigation bounds', function () {
     $this->get('/presenter/40')->assertNotFound();
 });
 
+it('presents a two-hour agenda with one break', function () {
+    $this->get(route('slides.show', 3))
+        ->assertOk()
+        ->assertSee('Today, in 2 hours', false)
+        ->assertSee('break at 0:45', false)
+        ->assertDontSee('Today, in 3 hours', false)
+        ->assertDontSee('breaks at 0:57 and 1:55', false);
+
+    $this->get(route('slides.presenter', 1))
+        ->assertOk()
+        ->assertSee('Two hours, one break', false)
+        ->assertDontSee('Three hours, two breaks', false);
+});
+
 it('shows slide 26 with the hours line in the audience view', function () {
     $this->get(route('slides.show', 26))
         ->assertOk()

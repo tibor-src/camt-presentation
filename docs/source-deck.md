@@ -16,7 +16,7 @@ Speaker notes:
 0:00-0:02 | Title
 Say: Hello everyone. Thank you, Dr. Pree, for inviting me into the Natural Language Processing in Software Engineering course, and thank you all for coming.
 Today is about one question: when an AI agent writes the code, what is left for the software engineer? My answer: the spec, the verification, and the judgment.
-Three hours, two breaks. You do not need any AI tools or credits today. You bring ideas and requirements, and I run them live with the agent. Things may break. That is part of the lesson.
+Two hours, one break. You do not need any AI tools or credits today. You bring ideas and requirements, and I run them live with the agent. Things may break. That is part of the lesson.
 Transition: First, a minute on who I am.
 
 ## Slide 2
@@ -45,26 +45,26 @@ Keep it short.
 Transition: Now I want to know who is in the room.
 
 ## Slide 3
-Today, in 3 hours
+Today, in 2 hours
 0:00
 Why now
-0:16
+0:12
 Language in, code out
-0:33
+0:24
 The loop + your input
-1:07
+0:55
 Verify + supervise
-1:32
+1:12
 SDLC + cost
-2:05
+1:28
 Ideas, study + Q&A
-Live demos throughout  ·  breaks at 0:57 and 1:55
+Live demos throughout  ·  break at 0:45
 
 Speaker notes:
 0:07-0:09 | Agenda
-Say: Six blocks. Why now. Language in, code out: a short history of AI, and how the NLP you study powers coding agents. The loop, with your input. After the first break: verify and supervise. Then the SDLC and cost. After the second break: your own idea built live, how to study in the AI age, and a long Q&A.
+Say: Six blocks. Why now. Language in, code out: a short history of AI, and how the NLP you study powers coding agents. The loop, with your input. After the break: verify and supervise. Then the SDLC and cost. Then your own idea built live, how to study in the AI age, and Q&A.
 Say: The live demos are spread through the whole session, not saved for the end. Five short cases in Grok Build and Grok Bot, each right after the idea it shows.
-Two 10-minute breaks, at about 0:57 and 1:55.
+One 10-minute break, at about 0:45.
 Say: You will not run the agents yourselves today. Your part is the ideas: requirements, feature ideas, topics from your senior project. I run them live.
 Transition: Why now?
 
@@ -148,7 +148,7 @@ Language in, code out
 [image: Cloud-with-alpha.gif]
 
 Speaker notes:
-0:16-0:17 | Section: Language in, code out
+0:12-0:13 | Section: Language in, code out
 Say: You are in an NLP in Software Engineering course. A coding agent is NLP applied to software engineering. Everything starts as language.
 Transition: First, two minutes on how we got here.
 
@@ -169,7 +169,7 @@ Agentic engineering
 Rules, then learning from data, then language models that act
 
 Speaker notes:
-0:17-0:20 | A brief history of AI
+0:13-0:16 | A brief history of AI
 Walk left to right, one sentence each. Keep it to three minutes.
 1956: the Dartmouth workshop gives the field its name, artificial intelligence. For decades most of the work is rules written by hand, then statistics.
 1966: ELIZA, Joseph Weizenbaum's chatbot at MIT. It matched patterns in your sentence and echoed them back. No understanding at all, and people still felt understood. Keep that in mind: fluent text is not understanding.
@@ -200,7 +200,7 @@ for you to review
 Your intent reaches the agent only as text.
 
 Speaker notes:
-0:20-0:24 | How a coding agent works
+0:16-0:19 | How a coding agent works
 Walk left to right.
 Your words: the prompt, the spec, the project rules you wrote.
 Context: the files and docs the agent reads into the conversation.
@@ -226,7 +226,7 @@ Where the agent's plan and tool calls show up
 Where the diff and test results come back for review
 
 Speaker notes:
-0:24-0:29 | Case 1 (live): a tour of Grok Build
+0:19-0:23 | Case 1 (live): a tour of Grok Build
 Goal: the room knows what the screen shows before any coding.
 Live steps:
 1. Open the demo repo in Grok Build.
@@ -249,7 +249,7 @@ It only knows what is in the text it was given
 A spec turns language into checkable requirements.
 
 Speaker notes:
-0:29-0:33 | Your prompt is natural language
+0:23-0:24 | Your prompt is natural language
 Ambiguity: 'Sort the students.' By name? By grade? Ascending or descending?
 Gaps: what you leave out, the model fills in with a guess. It rarely tells you it guessed.
 Context: it only knows what is in the text it was given.
@@ -263,7 +263,7 @@ The loop
 [image: Cloud-with-alpha.gif]
 
 Speaker notes:
-0:33-0:34 | Section: The loop
+0:24-0:25 | Section: The loop
 Say: Three words to remember from today: spec, delegate, verify.
 
 ## Slide 14
@@ -282,7 +282,7 @@ through a human gate
 A human at every gate.
 
 Speaker notes:
-0:34-0:37 | Spec, agents, review, ship
+0:25-0:27 | Spec, agents, review, ship
 Spec: scope, constraints, acceptance criteria. Agents: delegate, split the work, supervise. Review: diff, tests, intent. Ship: only through a human gate.
 Key line: a human at every gate. The agent can run the loop fast. It cannot own the gates.
 Ask: In your senior project, where is the human gate? Before or after the merge?
@@ -303,7 +303,7 @@ Constraints: no new dependencies, keep the public API
 Done when: totals match the screen, and tests cover an empty report and 1,000 rows
 
 Speaker notes:
-0:37-0:40 | A task spec is a requirement
+0:27-0:29 | A task spec is a requirement
 Say: A prompt to an agent is a requirement written in natural language. Treat it like one.
 Scope: in and out. Constraints: stack, style, limits. Acceptance criteria: checkable, before any code.
 Walk the example. Stress 'Done when'. If I cannot write 'done when', I am not ready to delegate.
@@ -322,11 +322,11 @@ You critique: what would it still guess?
 Whole room  ·  10 minutes  ·  no AI tools needed on your side
 
 Speaker notes:
-0:40-0:50 | Your input: vague to verifiable (whole room, 10 min, no AI tools on their side)
-0:40-0:41 Explain: the request on screen sounds clear. It is not. You call out the guesses, I write the spec.
-0:41-0:45 Room calls out every word an agent would have to guess (search what? by which fields? exact or fuzzy? Thai and English? who can see results? how many results?). I type them on screen as they come.
-0:45-0:48 I rewrite it live as a spec: scope, constraints, done when. Ask the room for each line.
-0:48-0:50 Room critiques: what would an agent still guess? Fix one or two lines.
+0:29-0:39 | Your input: vague to verifiable (whole room, 10 min, no AI tools on their side)
+0:29-0:30 Explain: the request on screen sounds clear. It is not. You call out the guesses, I write the spec.
+0:30-0:34 Room calls out every word an agent would have to guess (search what? by which fields? exact or fuzzy? Thai and English? who can see results? how many results?). I type them on screen as they come.
+0:34-0:37 I rewrite it live as a spec: scope, constraints, done when. Ask the room for each line.
+0:37-0:39 Room critiques: what would an agent still guess? Fix one or two lines.
 Keep this spec. I run it right away in case 2.
 NLP link: you just did manual ambiguity detection on a requirement.
 Transition: Now let us give your spec to an agent.
@@ -346,7 +346,7 @@ The files the agent chose to read
 The tests it ran, and their output
 
 Speaker notes:
-0:50-0:57 | Case 2 (live): spec to code and tests
+0:39-0:45 | Case 2 (live): spec to code and tests
 Input: the spec the room just wrote in 'Your input' (or the CSV export spec as backup).
 Live steps:
 1. Paste the spec as the prompt. Read it out once.
@@ -364,7 +364,7 @@ Transition: Ten-minute break. We restart with verification.
 [image: Cloud-with-alpha.gif]
 
 Speaker notes:
-0:57-1:07 | Break 1
+0:45-0:55 | Break
 Say: Ten minutes. We restart with verification.
 During the break: open Grok Build with the demo repo, check Wi-Fi, font size up, notifications off. Reset the demo repo and have the prepared failure case ready for case 3.
 
@@ -377,7 +377,7 @@ Did we build the right thing?
 Agent tests must check intent, not just pass.  Trace requirement → test → diff.
 
 Speaker notes:
-1:07-1:11 | Verification and validation
+0:55-0:58 | Verification and validation
 Verification: did we build it right? Validation: did we build the right thing?
 Say: Agents are very good at making tests pass. A suite the agent wrote for its own code can pass and still miss the intent.
 So: tests must check intent, not just pass. Keep a trace: requirement, test, diff. If part of the diff traces to nothing, ask why it is there.
@@ -395,7 +395,7 @@ Checkpoint: files touched vs. the agreed scope
 Design a checkpoint for each one.
 
 Speaker notes:
-1:11-1:15 | Where it breaks
+0:58-1:01 | Where it breaks
 Intent drift: it solves a slightly different problem. Checkpoint: re-read the spec against the diff.
 False confidence: 'all tests pass' when nothing ran. Checkpoint: run it yourself, ask for evidence.
 Scope creep: it refactors files nobody asked about. Checkpoint: files touched vs. agreed scope.
@@ -419,7 +419,7 @@ The acceptance criterion that caught it
 Re-running only the failing part, not starting over
 
 Speaker notes:
-1:15-1:22 | Case 3 (live): failure and recovery
+1:01-1:07 | Case 3 (live): failure and recovery
 Live steps:
 1. If a real failure happened in case 1 or 2, use it. If not, show a prepared case of intent drift or false confidence.
 2. Name the failure mode from 'Where it breaks'.
@@ -444,7 +444,7 @@ Know when to step in
 Review it like human code
 
 Speaker notes:
-1:22-1:25 | In the process
+1:07-1:09 | In the process
 01 Quality gates at every step. 02 Supervise, do not spectate: check the plan and the evidence, not the typing. 03 Step in when it guesses, loops, or leaves scope. 04 Review it like a teammate's code, no discount because a machine wrote it.
 Transition: Supervision gets harder with several agents at once. Let me show you.
 
@@ -463,7 +463,7 @@ Each agent's diff, reviewed on its own
 Tests checked against intent, with the trace
 
 Speaker notes:
-1:25-1:32 | Case 4 (live): several agents, one task
+1:09-1:12 | Case 4 (live): several agents, one task
 Live steps:
 1. Take a larger task and split it into two or three parts with clear boundaries.
 2. Start the agents. While they run, explain supervision: what I watch for.
@@ -483,7 +483,7 @@ the model comes first, the agent writes the tests
 Both show up in the live demo.
 
 Speaker notes:
-1:32-1:34 | Old SE ideas, daily practice
+1:12-1:14 | Old SE ideas, daily practice
 Code from formal specifications. Tests from design models. Long-standing SE research ideas that agents turn into daily practice.
 Say: Spec first, agent writes the code. Model first, agent writes the tests. You saw spec first in case 2.
 Transition: So what can agents do for us across the whole lifecycle?
@@ -504,7 +504,7 @@ Maintain + docs
 fix small bugs, update docs, explain old code
 
 Speaker notes:
-1:34-1:39 | What agents can do across the SDLC
+1:14-1:17 | What agents can do across the SDLC
 Walk the six cards, one sentence each, and say where we see it today:
 Requirements: spot ambiguity and gaps, draft acceptance criteria. We did this by hand in the room; an agent can draft it, you own it.
 Design: check a design against constraints, sketch options. You saw it in case 4, when I split the task.
@@ -527,7 +527,7 @@ More time to write code.
 The rest of the time is free for this.
 
 Speaker notes:
-1:39-1:41 | 8h of work, often 2h with agents
+1:17-1:19 | 8h of work, often 2h with agents
 Say: With agents, engineers often reduce 8 hours of work to 2 hours. The rest of the time is then available for three things.
 Innovate: time to try new ideas.
 Person to person: catching up with colleagues.
@@ -550,7 +550,7 @@ What the bot changed, and where
 How I review it before it is merged
 
 Speaker notes:
-1:41-1:48 | Case 5 (live): coding from Grok Bot
+1:19-1:23 | Case 5 (live): coding from Grok Bot
 Goal: coding does not only happen in the editor. You can ask a bot for a code change.
 Live steps:
 1. Open Grok Bot and ask for a small code change, written like a spec: scope, constraints, done when.
@@ -572,7 +572,7 @@ match the model to the task
 Plan it next to effort estimates, as a cost and risk line.
 
 Speaker notes:
-1:48-1:52 | Tokens are a project cost
+1:23-1:26 | Tokens are a project cost
 NLP link: a token is the unit the model reads and writes. You pay for tokens in and tokens out.
 Drivers: context size, retries, model choice. Send what the task needs, not the whole repo. A tight spec beats blind re-runs. Match the model to the task.
 Plan it next to effort estimates, as a cost and risk line. For a senior project: a vague spec is a budget risk.
@@ -588,18 +588,18 @@ Data leakage
 what leaves your machine inside a prompt
 
 Speaker notes:
-1:52-1:55 | Act responsibly
+1:26-1:28 | Act responsibly
 Ethics: a person stays accountable for what ships. IP: ownership and licensing of generated code; check the university's and your co-op company's policy. Data leakage: whatever is in the prompt or context leaves your machine. No secrets, no real user data.
-Transition: break. When you come back, bring one idea.
+Transition: bring one idea.
 
 ## Slide 30
-10-minute break
+Bring one idea
 [image: Cloud-with-alpha.gif]
 
 Speaker notes:
-1:55-2:05 | Break 2
-Say: Ten minutes. When we come back, I want a feature idea or a real requirement from your senior project.
-During the break: reset the demo repo for the live run.
+1:28-1:29 | Bring one idea
+Say: I want a feature idea or a real requirement from your senior project.
+Reset the demo repo for the live run.
 
 ## Slide 31
 Your idea, built live
@@ -611,15 +611,15 @@ The room picks one or two
 We shape the spec together
 4
 I run it live in Grok Build
-Whole room  ·  18 minutes  ·  you bring the ideas, I run the agent
+Whole room  ·  10 minutes  ·  you bring the ideas, I run the agent
 
 Speaker notes:
-2:05-2:23 | Your idea, built live (whole room, 18 min)
-2:05-2:08 Call out feature ideas or senior-project requirements. Write three or four on screen.
-2:08-2:09 The room votes on one (two if time allows).
-2:09-2:13 We shape the spec together: scope, constraints, done when. I ask the room for each line.
-2:13-2:20 I run it live in Grok Build. Narrate: spec, delegate, verify, gate.
-2:20-2:23 Review the result together against the room's acceptance criteria.
+1:29-1:39 | Your idea, built live (whole room, 10 min)
+1:29-1:31 Call out feature ideas or senior-project requirements. Write three or four on screen.
+1:31-1:32 The room votes on one (two if time allows).
+1:32-1:34 We shape the spec together: scope, constraints, done when. I ask the room for each line.
+1:34-1:38 I run it live in Grok Build. Narrate: spec, delegate, verify, gate.
+1:38-1:39 Review the result together against the room's acceptance criteria.
 Listen for: missing 'done when', unmeasurable criteria, secrets or real data in the request.
 Transition: Last topic before Q&A: studying in the AI age.
 
@@ -628,7 +628,7 @@ Studying in the AI age
 [image: Cloud-with-alpha.gif]
 
 Speaker notes:
-2:23-2:24 | Section: Studying in the AI age
+1:39-1:40 | Section: Studying in the AI age
 Say: Last topic before Q&A. You are still students. How should you study when these tools exist?
 Transition: First, why study at all, if an agent can write the code?
 
@@ -643,7 +643,7 @@ Agent mistakes sound fluent. Knowledge spots them.
 Generation is cheap. Judgment takes study.
 
 Speaker notes:
-2:24-2:30 | Why study more now, not less
+1:40-1:43 | Why study more now, not less
 Say: A fair question: if an agent can write the code, why study at all? My answer: studying matters more now, not less.
 You judge it: the agent writes fast. Whether the result is correct, safe, and the right thing is your call. You cannot judge what you do not understand.
 You direct it: a good spec, a clean split of the work, the right acceptance criteria. All of that comes from knowing requirements, design and testing. You saw it in every case today.
@@ -663,7 +663,7 @@ Read diffs, write tests from intent, ask for evidence
 Fundamentals are the bottleneck now.
 
 Speaker notes:
-2:30-2:37 | How to study now
+1:43-1:46 | How to study now
 Learn it deeply: fundamentals, design, requirements, testing. You cannot review what you do not understand. Reviewing is harder than writing.
 Learn with AI: ask it to explain, give examples, quiz you, review your own code. Do not let it skip the learning for you. Follow your lecturer's rules on what is allowed in assignments.
 Verify: read diffs, write tests from intent, ask for evidence. That skill is what you saw in every case today.
@@ -680,7 +680,7 @@ Research ideas
 Smells in agent-written code, effort with agents, where specs fail
 
 Speaker notes:
-2:37-2:41 | After today
+1:46-1:48 | After today
 Senior project: use the spec template and review checklist with your team this week.
 Co-op and first job: how teams use agents day to day. Specs, reviews, human gates. That is what to show in an interview.
 Research ideas: code smells in agent-written code and maintenance time; effort estimation with agents (hours, token cost, rework); where specs fail, mined from agent-made pull requests. Good starting points for an NLP-in-SE project.
@@ -696,7 +696,7 @@ Demo recording
 if the department approves
 
 Speaker notes:
-2:41-2:42 | What you leave with
+1:48-1:49 | What you leave with
 Task-spec template, review checklist with token cost notes, and the demo recording if the department approves.
 
 ## Slide 37
@@ -704,7 +704,7 @@ Questions?
 [image: Cloud-with-alpha.gif]
 
 Speaker notes:
-2:42-2:57 | Questions (15 min)
+1:49-1:58 | Questions (9 min)
 Open the floor. Seed if quiet: 'What will you change in how you write prompts tomorrow?' or 'What part of NLP did you see inside the agent today?'
 Likely questions and answers are in the talking points doc, Part 5.
 
@@ -714,7 +714,7 @@ Thank You
 tibor.io  ·  x.com/tibor_tee
 
 Speaker notes:
-2:57-3:00 | Close
+1:58-2:00 | Close
 Say: Thank you. Spec, delegate, verify, and keep a human at every gate.
 Contact: tibor.io and x.com/tibor_tee. Thank Dr. Pree and the department.
 
