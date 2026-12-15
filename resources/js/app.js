@@ -120,21 +120,28 @@ function go(url) {
 
 if (MODE === 'audience') {
     pull();
+    window.setInterval(pull, Number.isInteger(POLL_MS) && POLL_MS > 0 ? POLL_MS : 400);
 } else {
     publish(CURRENT);
 }
 
 window.addEventListener('storage', (event) => {
+    if (MODE !== 'audience') {
+        return;
+    }
+
     if (event.key === STORAGE_KEY) {
         follow(Number(event.newValue));
     }
 });
 
 channel?.addEventListener('message', (event) => {
+    if (MODE !== 'audience') {
+        return;
+    }
+
     follow(Number(event.data?.n));
 });
-
-window.setInterval(pull, Number.isInteger(POLL_MS) && POLL_MS > 0 ? POLL_MS : 400);
 
 document.addEventListener('click', (event) => {
     const target = event.target instanceof Element ? event.target : null;
@@ -176,10 +183,6 @@ document.addEventListener('click', (event) => {
 });
 
 document.addEventListener('keydown', (event) => {
-    if (event.metaKey || event.ctrlKey || event.altKey) {
-        return;
-    }
-
     const target = event.target;
 
     if (target instanceof HTMLElement) {
@@ -188,6 +191,22 @@ document.addEventListener('keydown', (event) => {
         if (tag === 'INPUT' || tag === 'TEXTAREA' || target.isContentEditable) {
             return;
         }
+    }
+
+    const first = deck.getAttribute('data-first') ?? '';
+    const last = deck.getAttribute('data-last') ?? '';
+    const isHome = event.key === 'Home' || event.code === 'Home';
+    const isEnd = event.key === 'End' || event.code === 'End';
+
+    if ((isHome || isEnd) && !event.altKey) {
+        event.preventDefault();
+        go(isHome ? first : last);
+
+        return;
+    }
+
+    if (event.metaKey || event.ctrlKey || event.altKey) {
+        return;
     }
 
     if (event.key === 'Escape' || event.key === 'o' || event.key === 'O') {
@@ -203,8 +222,6 @@ document.addEventListener('keydown', (event) => {
 
     const prev = deck.dataset.prev ?? '';
     const next = deck.dataset.next ?? '';
-    const first = deck.dataset.first ?? '';
-    const last = deck.dataset.last ?? '';
     const toggle = deck.dataset.toggle ?? '';
 
     switch (event.key) {
@@ -221,14 +238,6 @@ document.addEventListener('keydown', (event) => {
         case 'Backspace':
             event.preventDefault();
             go(prev);
-            break;
-        case 'Home':
-            event.preventDefault();
-            go(first);
-            break;
-        case 'End':
-            event.preventDefault();
-            go(last);
             break;
         case 'p':
         case 'P':
@@ -248,4 +257,4 @@ document.addEventListener('keydown', (event) => {
         default:
             break;
     }
-});
+}, true);

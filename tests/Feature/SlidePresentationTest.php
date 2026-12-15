@@ -90,7 +90,34 @@ it('shows speaker notes and the next slide in presenter view', function () {
         ->assertSee('0:00-0:02 | Title', false)
         ->assertSee('Now', false)
         ->assertSee('Next', false)
-        ->assertSee("Hi, I'm Tibor");
+        ->assertSee("Hi, I'm Tibor")
+        ->assertSee('class="presenter-notes"', false)
+        ->assertSee('class="notes-body"', false);
+});
+
+it('lays out presenter notes in two full-width columns', function () {
+    $css = file_get_contents(resource_path('css/app.css'));
+
+    expect($css)->toContain('.presenter-notes .notes-body')
+        ->and($css)->toContain('column-count: 2')
+        ->and($css)->toContain('column-fill: balance')
+        ->and($css)->toContain('grid-column: 1 / -1')
+        ->and($css)->not->toContain('max-width: 58rem')
+        ->and($css)->not->toContain('column-fill: auto');
+});
+
+it('exposes first and last slide urls for Home and End', function () {
+    $html = $this->get(route('slides.presenter', 2))->assertOk()->getContent();
+
+    expect($html)->toContain('data-first="'.route('slides.presenter', 1).'"')
+        ->and($html)->toContain('data-last="'.route('slides.presenter', 45).'"');
+
+    $js = file_get_contents(resource_path('js/app.js'));
+
+    expect($js)->toContain("event.key === 'End'")
+        ->and($js)->toContain("event.code === 'End'")
+        ->and($js)->toContain("getAttribute('data-last')")
+        ->and($js)->toContain('go(isHome ? first : last)');
 });
 
 it('does not invent a next slide after the last slide', function () {
