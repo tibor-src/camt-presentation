@@ -11,7 +11,7 @@ it('redirects home to the first slide', function () {
 it('returns 200 for every slide and presenter route', function () {
     $deck = app(Deck::class);
 
-    expect($deck->count())->toBe(45);
+    expect($deck->count())->toBe(44);
 
     foreach ($deck->slides as $slide) {
         $this->get(route('slides.show', $slide->number))->assertOk();
@@ -21,9 +21,9 @@ it('returns 200 for every slide and presenter route', function () {
 
 it('returns 404 outside navigation bounds', function () {
     $this->get('/slides/0')->assertNotFound();
-    $this->get('/slides/46')->assertNotFound();
+    $this->get('/slides/45')->assertNotFound();
     $this->get('/presenter/0')->assertNotFound();
-    $this->get('/presenter/46')->assertNotFound();
+    $this->get('/presenter/45')->assertNotFound();
 });
 
 it('presents a two-hour agenda with one break', function () {
@@ -110,7 +110,7 @@ it('exposes first and last slide urls for Home and End', function () {
     $html = $this->get(route('slides.presenter', 2))->assertOk()->getContent();
 
     expect($html)->toContain('data-first="'.route('slides.presenter', 1).'"')
-        ->and($html)->toContain('data-last="'.route('slides.presenter', 45).'"');
+        ->and($html)->toContain('data-last="'.route('slides.presenter', 44).'"');
 
     $js = file_get_contents(resource_path('js/app.js'));
 
@@ -121,9 +121,11 @@ it('exposes first and last slide urls for Home and End', function () {
 });
 
 it('does not invent a next slide after the last slide', function () {
-    $this->get(route('slides.presenter', 45))
+    $this->get(route('slides.presenter', 44))
         ->assertOk()
-        ->assertSee('Last slide.', false)
+        ->assertSee('Thank You', false)
+        ->assertDontSee('Last slide.', false)
+        ->assertDontSee('presenter-upcoming', false)
         ->assertDontSee('data-next="http', false);
 });
 
@@ -132,7 +134,7 @@ it('exposes empty prev/next urls at navigation bounds', function () {
     expect($first->getContent())->toContain('data-prev=""')
         ->and($first->getContent())->toContain('data-next="');
 
-    $last = $this->get(route('slides.show', 45))->assertOk();
+    $last = $this->get(route('slides.show', 44))->assertOk();
     expect($last->getContent())->toContain('data-next=""')
         ->and($last->getContent())->toContain('data-prev="');
 });
@@ -185,14 +187,34 @@ it('renders an overview grid of every slide on audience and presenter views', fu
             ->toContain('href="'.route('slides.presenter', $slide->number).'"');
     }
 
-    expect(substr_count($audience, 'data-overview-slide="'))->toBe(45);
+    expect(substr_count($audience, 'data-overview-slide="'))->toBe(44);
 });
 
-it('marks the appendix slide as appendix', function () {
-    $this->get(route('slides.show', 45))
+it('ends the deck on Thank You with a repo QR and no appendix', function () {
+    $deck = app(Deck::class);
+
+    expect($deck->last()->number)->toBe(44)
+        ->and($deck->last()->title)->toBe('Thank You')
+        ->and($deck->last()->layout)->toBe('close')
+        ->and($deck->last()->inSlideshow)->toBeTrue();
+
+    $html = $this->get(route('slides.show', 44))->assertOk()->getContent();
+
+    expect($html)->toContain('class="close-repo"')
+        ->and($html)->toMatch('/class="close-repo".*close-qr.*github\.com\/tibor-src\/camt-presentation.*The presentation PDF is in the repo\./s')
+        ->and($html)->toContain('id="QRcode"')
+        ->and($html)->not->toContain('Appendix')
+        ->and($html)->not->toContain('Other focus options')
+        ->and($html)->not->toContain('Last slide.');
+
+    expect(file_get_contents(resource_path('css/app.css')))->toContain('clamp(11rem, 22vw, 16rem)');
+
+    $this->get(route('slides.presenter', 44))
         ->assertOk()
-        ->assertSee('Appendix', false)
-        ->assertSee('Other focus options', false);
+        ->assertSee('Say: Thank you, Dr. Pree, and thank you to the department.', false)
+        ->assertDontSee('Thank Dr. Pree and the department.', false)
+        ->assertDontSee('Last slide.', false)
+        ->assertDontSee('class="presenter-upcoming"', false);
 });
 
 it('applies the 15 Dec improvement list on the changed slides', function () {

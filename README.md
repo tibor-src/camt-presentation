@@ -18,8 +18,8 @@ npm run build
 
 On this Mac with Laravel Herd, the app is at [https://camt-presentation.test/slides/1](https://camt-presentation.test/slides/1) after `herd link` and `herd secure` in this directory.
 
-Audience slides: `/` or `/slides/1` … `/slides/39`.  
-Presenter view: `/presenter/26` (notes plus the next slide).
+Audience slides: `/` or `/slides/1` … `/slides/44`.  
+Presenter view: `/presenter/1` (notes plus the next slide). The last slide is Thank You; there is no extra End card.
 
 For a talk, open presenter on the laptop and audience on the projector. The two windows stay in lockstep on this machine even across browsers (Cursor’s browser and Chrome): each next posts the current slide to `/sync`, and the other window polls that same-origin cursor. Presenter is the control surface; a newly opened audience window jumps to the presenter’s current slide. `P` only toggles the window you are in.
 
@@ -34,7 +34,21 @@ For a talk, open presenter on the laptop and audience on the projector. The two 
 | P | Toggle presenter and audience views |
 | F | Fullscreen |
 
-O or Escape opens a grid of every slide. Click a tile to jump; that jump posts to `/sync` so the audience window follows. Slide number is in the URL. The thin bar at the top is progress. Appendix slides (skipped in the original slideshow) stay in the deck at the end and are labelled Appendix. Speaker notes never appear on the audience view.
+O or Escape opens a grid of every slide. Click a tile to jump; that jump posts to `/sync` so the audience window follows. Slide number is in the URL. The thin bar at the top is progress. Speaker notes never appear on the audience view.
+
+## PDF
+
+Audience slides only, landscape 16:9, no speaker notes. Requires Google Chrome or Chromium.
+
+```bash
+php artisan slides:pdf
+```
+
+Writes `storage/app/camt-presentation.pdf`. Optional path:
+
+```bash
+php artisan slides:pdf ~/Desktop/camt-presentation.pdf
+```
 
 ## Tests
 

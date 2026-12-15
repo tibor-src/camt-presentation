@@ -16,11 +16,41 @@
         @break
 
     @case('close')
+        @php
+            $closeLeft = [];
+            $closeUrl = null;
+            $closePdf = null;
+
+            foreach ($lines as $line) {
+                if (str_starts_with($line, 'http')) {
+                    $closeUrl = $line;
+                } elseif (str_contains($line, 'presentation PDF')) {
+                    $closePdf = $line;
+                } else {
+                    $closeLeft[] = $line;
+                }
+            }
+        @endphp
         <p class="eyebrow">CMU CAMT · Guest seminar</p>
         <h1 class="display">{{ $title }}</h1>
-        @foreach ($lines as $line)
-            <p class="lede">{{ $line }}</p>
-        @endforeach
+        <div class="close-body">
+            <div class="close-copy">
+                @foreach ($closeLeft as $line)
+                    <p class="lede">{{ $line }}</p>
+                @endforeach
+            </div>
+            <div class="close-repo">
+                <figure class="close-qr">
+                    {!! file_get_contents(resource_path('svg/repo-qr.svg')) !!}
+                </figure>
+                @if ($closeUrl)
+                    <p class="close-url"><a href="{{ $closeUrl }}">{{ $closeUrl }}</a></p>
+                @endif
+                @if ($closePdf)
+                    <p class="lede">{{ $closePdf }}</p>
+                @endif
+            </div>
+        </div>
         @break
 
     @case('section')
@@ -224,7 +254,6 @@
     @case('sdlc')
     @case('hours')
     @case('concepts')
-    @case('appendix')
         @php($blocks = $slide->conceptBlocks())
         <h1>{{ $title }}</h1>
         <ul class="cards">

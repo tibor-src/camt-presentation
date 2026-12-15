@@ -6,6 +6,8 @@ use RuntimeException;
 
 final class Deck
 {
+    public const REPO_URL = 'https://github.com/tibor-src/camt-presentation';
+
     /**
      * @param  list<Slide>  $slides
      */
@@ -156,16 +158,12 @@ final class Deck
             title: $title,
             lines: $contentLines,
             notes: $notes,
-            layout: self::layoutFor($number, $inSlideshow, $title),
+            layout: self::layoutFor($number, $title),
         );
     }
 
-    private static function layoutFor(int $number, bool $inSlideshow, string $title): string
+    private static function layoutFor(int $number, string $title): string
     {
-        if (! $inSlideshow) {
-            return 'appendix';
-        }
-
         if (str_starts_with($title, 'Try this prompt')) {
             return 'prompt';
         }

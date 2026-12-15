@@ -1,5 +1,5 @@
 # CMU CAMT Guest Seminar - Specs, Verification, and Coding Agents
-Source deck: https://docs.google.com/presentation/d/1wiyrUpa9XktomUwDl9K33vSXZuYYm1_ClD7d0vVZlY0/edit (revision tzNGimkRv-Rq9w, 45 slides)
+Source deck: https://docs.google.com/presentation/d/1wiyrUpa9XktomUwDl9K33vSXZuYYm1_ClD7d0vVZlY0/edit (revision tzNGimkRv-Rq9w, 44 slides)
 
 ## Slide 1
 [image]
@@ -78,10 +78,9 @@ No wrong answers. It helps me work with you today.
 
 Speaker notes:
 0:06-0:09 | Quick poll: hands up
-Ask, one at a time, and count roughly:
-1. Hands up if you have used a coding AI agent, one that edits code in your project.
-2. Hands up if you use a chat AI assistant, for study or for code questions.
-3. Which ones? Call out the names. Repeat a few out loud so the whole room hears them.
+Say: Hands up if you have used a coding AI agent, one that edits code in your project.
+Say: Hands up if you use a chat AI assistant, for study or for code questions.
+Say: Which ones? Call out the names.
 Say: No wrong answers. This tells me how to pitch today.
 Adapt: if few have used coding agents, spend more time on case 1 (the UI tour). If many have, move faster through slides 9 and 10 and spend the time on failure modes and V&V.
 Transition: Why now?
@@ -138,7 +137,7 @@ ethics, IP of generated code, data leakage
 
 Speaker notes:
 0:15-0:16 | Goals
-Read the six verbs: specify, verify, fit it in, plan the cost, spot failures, act responsibly.
+Say: Specify, verify, fit it in, plan the cost, spot failures, act responsibly.
 Say: None of these says 'type faster'. They are all engineering skills. Agents just moved them to the critical path.
 Transition: Let us start with the part that connects to this course: language.
 
@@ -233,7 +232,7 @@ Live steps:
 2. Show where I type my words, and where the context (files, rules) comes from.
 3. Show where the agent's plan and tool calls appear while it works.
 4. Show where the diff and test results come back for review.
-Point out: this is the pipeline from the slide before (words, context, model, tools, diff) on a real screen.
+Say: This is the pipeline from the slide before — words, context, model, tools, diff — on a real screen.
 Keep it to five minutes, then back to the slides.
 [SCREENSHOT: Grok Build main window] Tibor adds a screenshot to the slide before the day.
 Transition: Back to the slides. Your prompt is natural language, with all the problems you study in this course.
@@ -672,7 +671,7 @@ Live steps:
 1. Open Grok Bot and ask for a small code change, written like a spec: scope, constraints, done when.
 2. Show what the bot changed, and where.
 3. Review it like any diff before it is merged. Same checklist, same gate.
-Point out: the request is still natural language. The same ambiguity rules apply.
+Say: The request is still natural language. The same ambiguity rules apply.
 SDLC: coding, maintenance.
 [SCREENSHOT: Grok Bot code request] Tibor adds before the day.
 Transition: All of that cost tokens. Let us talk about that.
@@ -828,31 +827,18 @@ Questions?
 
 Speaker notes:
 1:49-1:58 | Questions (9 min)
-Open the floor. Seed if quiet: 'What will you change in how you write prompts tomorrow?' or 'What part of NLP did you see inside the agent today?'
+Say: Questions. What will you change in how you write prompts tomorrow? Or: what part of NLP did you see inside the agent today?
 Likely questions and answers are in the talking points doc, Part 5.
 
 ## Slide 44
 Thank You
 [image: yellow_1.gif]
 tibor.io  ·  x.com/tibor_tee
+https://github.com/tibor-src/camt-presentation
+The presentation PDF is in the repo.
 
 Speaker notes:
 1:58-2:00 | Close
 Say: Thank you. Spec, delegate, verify, and keep a human at every gate.
-Contact: tibor.io and x.com/tibor_tee. Thank Dr. Pree and the department.
-
-## Slide 45 (skipped in slideshow)
-Appendix  ·  alternative focus topics, on request
-Other focus options
-Code review with AI
-across the lifecycle: planning, pull requests, testing, release
-Automations vs CI/CD
-where agent automations help, and how they plug into CI/CD
-Hands-on workshop
-half day, students on their own laptops
-Campus hackathon
-a student build day with demos and prizes
-
-Speaker notes:
-Appendix (skipped in slideshow) | Other focus options
-Backup topics if Dr. Pree or the room wants a different angle: code review with AI across the lifecycle; automations vs CI/CD; a half-day hands-on workshop on student laptops; a campus hackathon. Deep dives B and C in the doc cover the first two.
+Say: Thank you, Dr. Pree, and thank you to the department.
+Say: The slides and the presentation PDF are at github.com/tibor-src/camt-presentation.
