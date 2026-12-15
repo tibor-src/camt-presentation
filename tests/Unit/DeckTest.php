@@ -2,26 +2,36 @@
 
 use App\Slides\Deck;
 
-it('loads 44 slides in deck order from the source record', function () {
+it('loads talk slides plus the Space Invaders appendix from the source record', function () {
     $deck = Deck::fromPath(base_path('docs/source-deck.md'));
 
-    expect($deck->count())->toBe(44)
+    expect($deck->count())->toBe(50)
         ->and($deck->first()->number)->toBe(1)
-        ->and($deck->last()->number)->toBe(44)
-        ->and($deck->last()->title)->toBe('Thank You')
-        ->and($deck->last()->inSlideshow)->toBeTrue()
+        ->and($deck->find(44)?->title)->toBe('Thank You')
+        ->and($deck->find(44)?->layout)->toBe('close')
+        ->and($deck->find(44)?->inSlideshow)->toBeTrue()
+        ->and($deck->last()->number)->toBe(50)
+        ->and($deck->last()->title)->toBe('Try this prompt: Space Invaders (6/6)')
+        ->and($deck->last()->inSlideshow)->toBeFalse()
         ->and($deck->find(32)?->title)->toBe('8h of work, often 2h with agents');
 });
 
-it('has no appendix slide', function () {
+it('places the Space Invaders evidence prompt after Thank You', function () {
     $deck = Deck::fromPath(base_path('docs/source-deck.md'));
     $main = array_filter($deck->slides, fn ($slide) => $slide->inSlideshow);
+    $appendix = array_filter($deck->slides, fn ($slide) => ! $slide->inSlideshow);
 
     expect($main)->toHaveCount(44)
-        ->and($deck->find(45))->toBeNull();
+        ->and($appendix)->toHaveCount(6)
+        ->and($deck->find(45)?->title)->toBe('Try this prompt: Space Invaders (1/6)');
 
-    foreach ($deck->slides as $slide) {
-        expect($slide->layout)->not->toBe('appendix')
+    foreach (range(45, 50) as $number) {
+        $slide = $deck->find($number);
+
+        expect($slide)->not->toBeNull()
+            ->and($slide->inSlideshow)->toBeFalse()
+            ->and($slide->layout)->toBe('prompt')
+            ->and($slide->title)->toStartWith('Try this prompt: Space Invaders (')
             ->and($slide->title)->not->toContain('alternative focus topics');
     }
 });

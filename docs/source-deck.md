@@ -1,5 +1,5 @@
 # CMU CAMT Guest Seminar - Specs, Verification, and Coding Agents
-Source deck: https://docs.google.com/presentation/d/1wiyrUpa9XktomUwDl9K33vSXZuYYm1_ClD7d0vVZlY0/edit (revision tzNGimkRv-Rq9w, 44 slides)
+Source deck: https://docs.google.com/presentation/d/1wiyrUpa9XktomUwDl9K33vSXZuYYm1_ClD7d0vVZlY0/edit (revision tzNGimkRv-Rq9w, 44 talk slides plus appendix)
 
 ## Slide 1
 [image]
@@ -842,3 +842,121 @@ Speaker notes:
 Say: Thank you. Spec, delegate, verify, and keep a human at every gate.
 Say: Thank you, Dr. Pree, and thank you to the department.
 Say: The slides and the presentation PDF are at github.com/tibor-src/camt-presentation.
+Say: After this, an appendix prompt you can photograph: Space Invaders with evidence.
+
+## Slide 45 skipped in slideshow
+Try this prompt: Space Invaders (1/6)
+
+# Task spec: build Space Invaders
+
+Treat this prompt as a requirement. A spec turns language into checkable requirements. Do not fill gaps with a guess. If anything is still ambiguous after this spec, ask in Plan Mode and wait. Do not write code until I approve the plan.
+
+Four words: spec, plan, verify, ship. A human at every gate. You can run the loop; you do not own the gates.
+
+## Scope
+
+**In**
+- A playable Space Invaders: player ship, alien formation, player shots, alien shots, collisions.
+- HUD during play: remaining lives and score.
+- Game-over when lives reach 0.
+
+**Out**
+- No pause menu, high-score persistence, settings, network play, or other features this spec does not name.
+- Do not refactor files outside the agreed scope.
+
+Speaker notes:
+Appendix | Space Invaders evidence prompt (1/6)
+Say: Photograph this if you want a copy-paste spec. Same loop as today: spec, plan, verify, ship.
+
+## Slide 46 skipped in slideshow
+Try this prompt: Space Invaders (2/6)
+## Constraints
+
+- Stack, style, limits: use this repo’s existing stack if it has one. If the repo is empty, implement a small browser game (HTML/CSS/JS) in this repo.
+- No new dependencies.
+- Keep existing controls if a game already exists; otherwise keyboard left/right/fire.
+- Prefer lint, types, tests, and CI over new agent-rule prose. Never add prose when a mechanical check can enforce the constraint.
+- No secrets and no real user data in the repo, the prompt context, or the evidence.
+- A tight spec beats blind re-runs. Do not retry the whole task when a failing part will do.
+
+Speaker notes:
+Appendix | Space Invaders evidence prompt (2/6)
+Say: Constraints: stack, no new dependencies, mechanical checks over more prose.
+
+## Slide 47 skipped in slideshow
+Try this prompt: Space Invaders (3/6)
+## Acceptance criteria (done when)
+
+These are checks you can run and score. If you cannot write the check, you are not ready to implement.
+
+**Lives and HUD**
+- Start with three lives.
+- Tests cover **0, 1, and 3 lives**.
+- A QA screenshot shows the **HUD matching remaining lives**.
+- A test that only asserts the HUD element exists is **not** done; it says nothing about remaining lives.
+- When a life is lost: a hit on the player (alien or alien shot) deducts one life; brief invulnerability; a short pause; then play continues until lives reach 0, which is game-over.
+- HUD placement: remaining lives are visible during play and match game state.
+
+Speaker notes:
+Appendix | Space Invaders evidence prompt (3/6)
+Say: Done when: tests cover 0, 1, and 3 lives, and a QA screenshot shows the HUD matching remaining lives.
+
+## Slide 48 skipped in slideshow
+Try this prompt: Space Invaders (4/6)
+**Score**
+- Score starts at **0** each run. It does **not** persist after refresh.
+- Score increases when an alien is destroyed. Point values may differ by alien type; state the values in the plan before coding.
+- Remaining lives are **not** a score bonus; they are HUD only.
+- Score is shown on the HUD. Evidence must show the **displayed score matching the run**, not merely that a score element exists.
+
+Speaker notes:
+Appendix | Space Invaders evidence prompt (4/6)
+Say: Score on the HUD must match the run. Remaining lives are not a score bonus.
+
+## Slide 49 skipped in slideshow
+Try this prompt: Space Invaders (5/6)
+## Evidence (state the artifact before any code change, then produce it)
+
+Match evidence to a UI game: tests plus screenshots (or a short user-flow video), not “unit tests passed” alone. You must be able to launch the game, reach the behavior, and observe real results — not edit and guess.
+
+For each acceptance criterion, present:
+1. The check you ran (test name or QA step).
+2. The artifact: test output, screenshot, or QA recording.
+3. How it traces to the criterion (traceability). Verification: did we build it right? Validation: did we build the right thing?
+
+**Required artifacts**
+- Tests for 0, 1, and 3 lives, asserting remaining lives, not only that a HUD node exists.
+- QA screenshot: HUD lives match remaining lives.
+- Tests and a QA screenshot: HUD score matches the run (including a 0-score case).
+- A way to run the game and the tests (a small driving command or script, plus where to open the game). Cold-start that path: it must hit the lives/score behavior, not something adjacent.
+
+Do not ask anyone to review every diff line. Present verification artifacts.
+
+Speaker notes:
+Appendix | Space Invaders evidence prompt (5/6)
+Say: Evidence before the fix. Screenshots and tests that check remaining lives and score, not only that a HUD element exists.
+
+## Slide 50 skipped in slideshow
+Try this prompt: Space Invaders (6/6)
+## Workflow (spec → plan → agents → review → ship)
+
+1. **Plan Mode first.** Ask clarifying questions. Write an editable plan: slices, files you will touch, and the exact evidence for each slice. Stop and wait for my approval. Spec first; then code. Tests from this spec’s intent, not from your own implementation after the fact.
+2. **Build in small, reviewable slices.** One slice might be ship + shots, then aliens, then lives/HUD, then score. If you split work across agents, give each a clear boundary, a strong model on the plan and cheaper models on subtasks, and review each agent’s evidence on its own.
+3. **Specify the evidence before the fix.** Before modifying code, state the artifact that will prove the change worked; produce and present it when done.
+4. **Checkpoints (spot failures)**
+   - Intent drift: re-read this spec against the diff.
+   - False confidence: actually run the tests and the game; do not report “all tests pass” if nothing ran.
+   - Scope creep: files touched vs. this scope.
+   - Guessing a fix: reproduce it, then read the logs; do not change code without runtime evidence.
+   - Band-aid: fix the root cause, then add a check so the next agent cannot copy the mistake.
+5. **When it fails:** name the failure mode, reproduce, read the logs, add a check (test, lint, or CI) so it cannot come back, and re-run only the failing part.
+6. **Supervise, do not spectate.** Score the done-checks yourself. Step in (ask me) when you would have to guess, you are looping, or you would leave scope. Mechanical gates: lint, types, tests, CI. First-pass review of your own evidence; I still own the merge.
+7. **Ship only through a human gate.** When the artifacts are ready, present the evidence pack and ask: would I merge this? Do not treat the work as shipped until I say so.
+
+## Deliverable
+
+Playable Space Invaders in this repo that meets the acceptance criteria, plus the evidence pack above. End with a short list of files touched vs. scope, the commands to run tests and the game, and the open question: **would I merge this?**
+
+Speaker notes:
+Appendix | Space Invaders evidence prompt (6/6)
+Say: Plan Mode first, then evidence, then a human gate. Would I merge this?
