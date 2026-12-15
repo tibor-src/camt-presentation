@@ -56,33 +56,25 @@ it('keeps speaker notes out of the audience view', function () {
         ->assertDontSee('0:00-0:02 | Title', false);
 });
 
-it('does not credit anyone on the title slide', function () {
-    $title = $this->get(route('slides.show', 1))->assertOk();
-    $titleNotes = $this->get(route('slides.presenter', 1))->assertOk();
-
-    expect($title->getContent())->not->toContain('Dr. Pree')
-        ->and($title->getContent())->not->toContain('Dr. Chartchai')
-        ->and($title->getContent())->not->toContain('credits');
-
-    expect($titleNotes->getContent())->not->toContain('Dr. Pree')
-        ->and($titleNotes->getContent())->not->toContain('Dr. Chartchai')
-        ->and($titleNotes->getContent())->not->toContain('credits');
-});
-
-it('thanks Dr. Pree and Dr. Chartchai on the hello slide notes', function () {
-    $this->get(route('slides.show', 2))
+it('thanks Dr. Pree and Dr. Chartchai on slide 1 notes without mentioning credits', function () {
+    $this->get(route('slides.show', 1))
         ->assertOk()
-        ->assertDontSee('Dr. Pree', false)
-        ->assertDontSee('Dr. Chartchai', false);
+        ->assertDontSee('credits', false);
+
+    $this->get(route('slides.presenter', 1))
+        ->assertOk()
+        ->assertSee('Dr. Pree and Dr. Chartchai', false)
+        ->assertDontSee('credits', false);
 
     $this->get(route('slides.presenter', 2))
         ->assertOk()
-        ->assertSee('Dr. Pree and Dr. Chartchai', false);
+        ->assertDontSee('Thank you, Dr. Pree and Dr. Chartchai', false);
 });
 
 it('shows speaker notes and the next slide in presenter view', function () {
     $this->get(route('slides.presenter', 1))
         ->assertOk()
+        ->assertSee('Dr. Pree and Dr. Chartchai', false)
         ->assertSee('0:00-0:02 | Title', false)
         ->assertSee('Now', false)
         ->assertSee('Next', false)
@@ -128,7 +120,7 @@ it('exposes the same slide-sync contract on audience and presenter views', funct
         expect($response->getContent())
             ->toContain('data-slide="26"')
             ->toContain('data-sync-storage="'.SlideSync::STORAGE_KEY.'"')
-            ->toContain('data-sync-channel="'.SlideSync::CHANNEL.'"');
+            ->toContain('data-sync-channel="'.SlideSync::CHANNEL.'"')
     }
 });
 
