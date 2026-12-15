@@ -1,5 +1,5 @@
 # CMU CAMT Guest Seminar - Specs, Verification, and Coding Agents
-Source deck: https://docs.google.com/presentation/d/1wiyrUpa9XktomUwDl9K33vSXZuYYm1_ClD7d0vVZlY0/edit (revision tzNGimkRv-Rq9w, 44 talk slides plus appendix)
+Source deck: https://docs.google.com/presentation/d/1wiyrUpa9XktomUwDl9K33vSXZuYYm1_ClD7d0vVZlY0/edit (revision tzNGimkRv-Rq9w, 44 talk slides)
 
 ## Slide 1
 [image]
@@ -16,7 +16,7 @@ Speaker notes:
 0:00-0:02 | Title
 Say: Hello everyone. Thank you, Dr. Pree and Dr. Chartchai, for inviting me into the Natural Language Processing in Software Engineering course, and thank you all for coming.
 Today is about one question: when an AI agent writes the code, what is left for the software engineer? My answer: the spec, the verification, and the judgment.
-Two hours, one break. You bring ideas and requirements, and I run them live with the agent. Things may break. That is part of the lesson.
+Two hours, one break. We build Space Invaders live from a written FRD. Things may break. That is part of the lesson.
 Transition: First, a minute on who I am.
 
 ## Slide 2
@@ -55,15 +55,14 @@ Verify + supervise
 1:12
 SDLC + cost
 1:28
-Ideas, study + Q&A
+FRD live, study + Q&A
 Live demos throughout  ·  break at 0:45
 
 Speaker notes:
 0:04-0:06 | Agenda
-Say: Six blocks. Why now. Language in, code out: a short history of AI, and how the NLP you study powers coding agents. The loop, with your input. After the break: verify and supervise. Then the SDLC and cost. Then your own idea built live, how to study in the AI age, and Q&A.
+Say: Six blocks. Why now. Language in, code out: a short history of AI, and how the NLP you study powers coding agents. The loop, with your input. After the break: verify and supervise. Then the SDLC and cost. Then we implement Space Invaders live from the FRD, how to study in the AI age, and Q&A.
 Say: The live demos are spread through the whole session, not saved for the end. I run them on this machine. You will not need AI tools today.
 One 10-minute break, at about 0:45.
-Say: Your part is the ideas: requirements, feature ideas, topics from your senior project.
 Transition: Now I want to know who is in the room.
 
 ## Slide 4
@@ -706,37 +705,36 @@ what leaves your machine inside a prompt
 Speaker notes:
 1:26-1:28 | Act responsibly
 Ethics: a person stays accountable for what ships. IP: ownership and licensing of generated code; check the university's and your co-op company's policy. Data leakage: whatever is in the prompt or context leaves your machine. No secrets, no real user data.
-Transition: bring one idea.
+Transition: Space Invaders, live from the FRD.
 
 ## Slide 36
-Bring one idea
+Space Invaders, live
 [image: Cloud-with-alpha.gif]
 
 Speaker notes:
-1:28-1:29 | Bring one idea
-Say: I want a feature idea or a real requirement from your senior project.
+1:28-1:29 | Space Invaders, live
+Say: The spec is already written. We will not take a new idea from the room. We implement Space Invaders from the FRD.
 Reset the demo repo for the live run.
 
 ## Slide 37
-Your idea, built live
+The FRD, built live
 1
-Call out a feature idea or a senior-project requirement
+Open prompts/SPEC.md — the complete Space Invaders FRD
 2
-The room picks one or two
+Paste it into Grok Build. Do not use Plan Mode. Do not ask clarifying questions.
 3
-The agent asks clarifying questions; we shape the spec
+I run it live. Narrate spec, verify, ship.
 4
-I run it live in Grok Build
-Whole room  ·  10 minutes  ·  you bring the ideas, I run the agent
+Review lives, HUD, and score against the evidence pack
+Whole room  ·  10 minutes  ·  the spec is written; I run the agent
 
 Speaker notes:
-1:29-1:39 | Your idea, built live (whole room, 10 min)
-1:29-1:31 Call out feature ideas or senior-project requirements. Write three or four on screen.
-1:31-1:32 The room votes on one (two if time allows).
-1:32-1:34 Plan Mode first: the agent asks clarifying questions. We answer, then shape the spec: scope, constraints, done when.
-1:34-1:38 I run it live in Grok Build. Narrate: spec, plan, verify, gate.
-1:38-1:39 Review the result together against the room's acceptance criteria.
-Listen for: missing 'done when', unmeasurable criteria, secrets or real data in the request.
+1:29-1:39 | The FRD, built live (whole room, 10 min)
+1:29-1:31 Open prompts/SPEC.md. It is the complete Space Invaders FRD: purpose, scope, FR IDs, evidence.
+1:31-1:32 Paste it into Grok Build. Do not use Plan Mode. Do not ask clarifying questions. The spec is closed.
+1:32-1:38 I run it live. Narrate spec, verify, ship. Point at lives, HUD, and score as they land.
+1:38-1:39 Review the evidence pack against EV-01 through EV-05. A human merge is still the gate.
+Listen for: a test that only asserts a HUD node exists; score that does not match the run; treating the work as shipped before a human merges.
 Transition: Last topic before Q&A: studying in the AI age.
 
 ## Slide 38
@@ -791,34 +789,32 @@ Ask: What is one thing you will learn deeply this term instead of asking an AI?
 
 ## Slide 41
 After today
-Senior project
-Use the spec template and review checklist with your team
-Co-op and first job
-How teams use agents day to day: specs, reviews, human gates
-Research ideas
-Smells in agent-written code, effort with agents, where specs fail
+Spec template
+scope, constraints, done when — next assignment this week
+Review checklist
+evidence at each gate, not every diff line
+Human gate
+spec, plan, verify, ship; a person still merges
 
 Speaker notes:
 1:46-1:48 | After today
-Senior project: use the spec template and review checklist with your team this week.
-Co-op and first job: how teams use agents day to day. Specs, reviews, human gates. That is what to show in an interview.
-Research ideas: code smells in agent-written code and maintenance time; effort estimation with agents (hours, token cost, rework); where specs fail, mined from agent-made pull requests. Good starting points for an NLP-in-SE project.
-Ask: Which of these would you want to try?
+Spec template: use it on the next assignment this week. Scope, constraints, done when. The Space Invaders FRD in prompts/SPEC.md is the worked example.
+Review checklist: evidence at each gate, not every diff line. Tests and screenshots that match lives, HUD, and score.
+Human gate: spec, plan, verify, ship. A person still merges. Do not treat the work as shipped until that merge happens.
+Ask: Which gate will you own on the next assignment?
 
 ## Slide 42
 What you leave with
 Task-spec template
 one page, plus a definition-of-done column
 Review checklist
-for agent-written changes, with token cost notes
+for agent-written changes: evidence, not every line
 A correction becomes a check
 lint, test, or rule so it cannot come back
-Demo recording
-if the department approves
 
 Speaker notes:
 1:48-1:49 | What you leave with
-Task-spec template with a definition-of-done column, review checklist with token cost notes, and the demo recording if the department approves.
+Task-spec template with a definition-of-done column, and a review checklist that asks for evidence, not every diff line.
 Last step on the checklist: a correction becomes a check, not a comment.
 
 ## Slide 43
@@ -842,121 +838,4 @@ Speaker notes:
 Say: Thank you. Spec, delegate, verify, and keep a human at every gate.
 Say: Thank you, Dr. Pree, and thank you to the department.
 Say: The slides and the presentation PDF are at github.com/tibor-src/camt-presentation.
-Say: After this, an appendix prompt you can photograph: Space Invaders with evidence.
-
-## Slide 45 skipped in slideshow
-Try this prompt: Space Invaders (1/6)
-
-# Task spec: build Space Invaders
-
-Treat this prompt as a requirement. A spec turns language into checkable requirements. Do not fill gaps with a guess. If anything is still ambiguous after this spec, ask in Plan Mode and wait. Do not write code until I approve the plan.
-
-Four words: spec, plan, verify, ship. A human at every gate. You can run the loop; you do not own the gates.
-
-## Scope
-
-**In**
-- A playable Space Invaders: player ship, alien formation, player shots, alien shots, collisions.
-- HUD during play: remaining lives and score.
-- Game-over when lives reach 0.
-
-**Out**
-- No pause menu, high-score persistence, settings, network play, or other features this spec does not name.
-- Do not refactor files outside the agreed scope.
-
-Speaker notes:
-Appendix | Space Invaders evidence prompt (1/6)
-Say: Photograph this if you want a copy-paste spec. Same loop as today: spec, plan, verify, ship.
-
-## Slide 46 skipped in slideshow
-Try this prompt: Space Invaders (2/6)
-## Constraints
-
-- Stack, style, limits: use this repo’s existing stack if it has one. If the repo is empty, implement a small browser game (HTML/CSS/JS) in this repo.
-- No new dependencies.
-- Keep existing controls if a game already exists; otherwise keyboard left/right/fire.
-- Prefer lint, types, tests, and CI over new agent-rule prose. Never add prose when a mechanical check can enforce the constraint.
-- No secrets and no real user data in the repo, the prompt context, or the evidence.
-- A tight spec beats blind re-runs. Do not retry the whole task when a failing part will do.
-
-Speaker notes:
-Appendix | Space Invaders evidence prompt (2/6)
-Say: Constraints: stack, no new dependencies, mechanical checks over more prose.
-
-## Slide 47 skipped in slideshow
-Try this prompt: Space Invaders (3/6)
-## Acceptance criteria (done when)
-
-These are checks you can run and score. If you cannot write the check, you are not ready to implement.
-
-**Lives and HUD**
-- Start with three lives.
-- Tests cover **0, 1, and 3 lives**.
-- A QA screenshot shows the **HUD matching remaining lives**.
-- A test that only asserts the HUD element exists is **not** done; it says nothing about remaining lives.
-- When a life is lost: a hit on the player (alien or alien shot) deducts one life; brief invulnerability; a short pause; then play continues until lives reach 0, which is game-over.
-- HUD placement: remaining lives are visible during play and match game state.
-
-Speaker notes:
-Appendix | Space Invaders evidence prompt (3/6)
-Say: Done when: tests cover 0, 1, and 3 lives, and a QA screenshot shows the HUD matching remaining lives.
-
-## Slide 48 skipped in slideshow
-Try this prompt: Space Invaders (4/6)
-**Score**
-- Score starts at **0** each run. It does **not** persist after refresh.
-- Score increases when an alien is destroyed. Point values may differ by alien type; state the values in the plan before coding.
-- Remaining lives are **not** a score bonus; they are HUD only.
-- Score is shown on the HUD. Evidence must show the **displayed score matching the run**, not merely that a score element exists.
-
-Speaker notes:
-Appendix | Space Invaders evidence prompt (4/6)
-Say: Score on the HUD must match the run. Remaining lives are not a score bonus.
-
-## Slide 49 skipped in slideshow
-Try this prompt: Space Invaders (5/6)
-## Evidence (state the artifact before any code change, then produce it)
-
-Match evidence to a UI game: tests plus screenshots (or a short user-flow video), not “unit tests passed” alone. You must be able to launch the game, reach the behavior, and observe real results — not edit and guess.
-
-For each acceptance criterion, present:
-1. The check you ran (test name or QA step).
-2. The artifact: test output, screenshot, or QA recording.
-3. How it traces to the criterion (traceability). Verification: did we build it right? Validation: did we build the right thing?
-
-**Required artifacts**
-- Tests for 0, 1, and 3 lives, asserting remaining lives, not only that a HUD node exists.
-- QA screenshot: HUD lives match remaining lives.
-- Tests and a QA screenshot: HUD score matches the run (including a 0-score case).
-- A way to run the game and the tests (a small driving command or script, plus where to open the game). Cold-start that path: it must hit the lives/score behavior, not something adjacent.
-
-Do not ask anyone to review every diff line. Present verification artifacts.
-
-Speaker notes:
-Appendix | Space Invaders evidence prompt (5/6)
-Say: Evidence before the fix. Screenshots and tests that check remaining lives and score, not only that a HUD element exists.
-
-## Slide 50 skipped in slideshow
-Try this prompt: Space Invaders (6/6)
-## Workflow (spec → plan → agents → review → ship)
-
-1. **Plan Mode first.** Ask clarifying questions. Write an editable plan: slices, files you will touch, and the exact evidence for each slice. Stop and wait for my approval. Spec first; then code. Tests from this spec’s intent, not from your own implementation after the fact.
-2. **Build in small, reviewable slices.** One slice might be ship + shots, then aliens, then lives/HUD, then score. If you split work across agents, give each a clear boundary, a strong model on the plan and cheaper models on subtasks, and review each agent’s evidence on its own.
-3. **Specify the evidence before the fix.** Before modifying code, state the artifact that will prove the change worked; produce and present it when done.
-4. **Checkpoints (spot failures)**
-   - Intent drift: re-read this spec against the diff.
-   - False confidence: actually run the tests and the game; do not report “all tests pass” if nothing ran.
-   - Scope creep: files touched vs. this scope.
-   - Guessing a fix: reproduce it, then read the logs; do not change code without runtime evidence.
-   - Band-aid: fix the root cause, then add a check so the next agent cannot copy the mistake.
-5. **When it fails:** name the failure mode, reproduce, read the logs, add a check (test, lint, or CI) so it cannot come back, and re-run only the failing part.
-6. **Supervise, do not spectate.** Score the done-checks yourself. Step in (ask me) when you would have to guess, you are looping, or you would leave scope. Mechanical gates: lint, types, tests, CI. First-pass review of your own evidence; I still own the merge.
-7. **Ship only through a human gate.** When the artifacts are ready, present the evidence pack and ask: would I merge this? Do not treat the work as shipped until I say so.
-
-## Deliverable
-
-Playable Space Invaders in this repo that meets the acceptance criteria, plus the evidence pack above. End with a short list of files touched vs. scope, the commands to run tests and the game, and the open question: **would I merge this?**
-
-Speaker notes:
-Appendix | Space Invaders evidence prompt (6/6)
-Say: Plan Mode first, then evidence, then a human gate. Would I merge this?
+Say: The Space Invaders FRD is in the repo as prompts/SPEC.md.

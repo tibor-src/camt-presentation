@@ -36,7 +36,7 @@ it('does not expose a presenter audience switch on the public chrome', function 
 it('returns 200 for every slide and presenter route', function () {
     $deck = app(Deck::class);
 
-    expect($deck->count())->toBe(50);
+    expect($deck->count())->toBe(44);
 
     foreach ($deck->slides as $slide) {
         $this->get(route('slides.show', $slide->number))->assertOk();
@@ -46,9 +46,9 @@ it('returns 200 for every slide and presenter route', function () {
 
 it('returns 404 outside navigation bounds', function () {
     $this->get('/slides/0')->assertNotFound();
-    $this->get('/slides/51')->assertNotFound();
+    $this->get('/slides/45')->assertNotFound();
     $this->get('/presenter/0')->assertNotFound();
-    $this->get('/presenter/51')->assertNotFound();
+    $this->get('/presenter/45')->assertNotFound();
 });
 
 it('presents a two-hour agenda with one break', function () {
@@ -56,12 +56,16 @@ it('presents a two-hour agenda with one break', function () {
         ->assertOk()
         ->assertSee('Today, in 2 hours', false)
         ->assertSee('break at 0:45', false)
+        ->assertSee('FRD live, study', false)
+        ->assertDontSee('Ideas, study', false)
         ->assertDontSee('Today, in 3 hours', false)
         ->assertDontSee('breaks at 0:57 and 1:55', false);
 
     $this->get(route('slides.presenter', 1))
         ->assertOk()
         ->assertSee('Two hours, one break', false)
+        ->assertSee('We build Space Invaders live from a written FRD', false)
+        ->assertDontSee('You bring ideas and requirements', false)
         ->assertDontSee('Three hours, two breaks', false)
         ->assertDontSee('credits', false);
 });
@@ -136,11 +140,11 @@ it('exposes first and last slide urls for Home and End', function () {
     $audience = $this->get(route('slides.show', 2))->assertOk()->getContent();
 
     expect($presenter)->toContain('data-first="'.route('slides.presenter', 1).'"')
-        ->and($presenter)->toContain('data-last="'.route('slides.presenter', 50).'"')
-        ->and($presenter)->toContain('href="'.route('slides.presenter', 50).'"')
+        ->and($presenter)->toContain('data-last="'.route('slides.presenter', 44).'"')
+        ->and($presenter)->toContain('href="'.route('slides.presenter', 44).'"')
         ->and($audience)->toContain('data-first="'.route('slides.show', 1).'"')
-        ->and($audience)->toContain('data-last="'.route('slides.show', 50).'"')
-        ->and($audience)->toContain('href="'.route('slides.show', 50).'"');
+        ->and($audience)->toContain('data-last="'.route('slides.show', 44).'"')
+        ->and($audience)->toContain('href="'.route('slides.show', 44).'"');
 
     $js = file_get_contents(resource_path('js/app.js'));
 
@@ -153,9 +157,9 @@ it('exposes first and last slide urls for Home and End', function () {
 });
 
 it('does not invent a next slide after the last slide', function () {
-    $this->get(route('slides.presenter', 50))
+    $this->get(route('slides.presenter', 44))
         ->assertOk()
-        ->assertSee('Try this prompt: Space Invaders (6/6)', false)
+        ->assertSee('Thank You', false)
         ->assertDontSee('Last slide.', false)
         ->assertDontSee('presenter-upcoming', false)
         ->assertDontSee('data-next="http', false);
@@ -166,7 +170,7 @@ it('exposes empty prev/next urls at navigation bounds', function () {
     expect($first->getContent())->toContain('data-prev=""')
         ->and($first->getContent())->toContain('data-next="');
 
-    $last = $this->get(route('slides.show', 50))->assertOk();
+    $last = $this->get(route('slides.show', 44))->assertOk();
     expect($last->getContent())->toContain('data-next=""')
         ->and($last->getContent())->toContain('data-prev="');
 });
@@ -219,16 +223,16 @@ it('renders an overview grid of every slide on audience and presenter views', fu
             ->toContain('href="'.route('slides.presenter', $slide->number).'"');
     }
 
-    expect(substr_count($audience, 'data-overview-slide="'))->toBe(50);
+    expect(substr_count($audience, 'data-overview-slide="'))->toBe(44);
 });
 
-it('keeps Thank You as the close slide with a repo QR, then appendix', function () {
+it('keeps Thank You as the last slide with a repo QR', function () {
     $deck = app(Deck::class);
 
     expect($deck->find(44)?->title)->toBe('Thank You')
         ->and($deck->find(44)?->layout)->toBe('close')
-        ->and($deck->last()->number)->toBe(50)
-        ->and($deck->last()->title)->toBe('Try this prompt: Space Invaders (6/6)');
+        ->and($deck->last()->number)->toBe(44)
+        ->and($deck->last()->title)->toBe('Thank You');
 
     $html = $this->get(route('slides.show', 44))->assertOk()->getContent();
 
@@ -237,14 +241,16 @@ it('keeps Thank You as the close slide with a repo QR, then appendix', function 
         ->and($html)->toContain('id="QRcode"')
         ->and($html)->toContain('SCAN FOR THE REPO')
         ->and($html)->not->toContain('Other focus options')
-        ->and($html)->not->toContain('Last slide.');
+        ->and($html)->not->toContain('Last slide.')
+        ->and($html)->not->toContain('Space Invaders spec');
 
     expect(file_get_contents(resource_path('css/app.css')))->toContain('clamp(16rem, 32vw, 24rem)');
 
     $this->get(route('slides.presenter', 44))
         ->assertOk()
         ->assertSee('Say: Thank you, Dr. Pree, and thank you to the department.', false)
-        ->assertSee('Say: After this, an appendix prompt you can photograph: Space Invaders with evidence.', false)
+        ->assertSee('Say: The Space Invaders FRD is in the repo as prompts/SPEC.md.', false)
+        ->assertDontSee('an appendix FRD you can photograph', false)
         ->assertDontSee('Thank Dr. Pree and the department.', false)
         ->assertDontSee('Last slide.', false);
 });
@@ -339,9 +345,19 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
         ->assertOk()
         ->assertSee('I had estimated it would take 1-2 weeks, but was able to finish the migration in three days with $260 in tokens and hundreds of agents.', false);
 
+    $this->get(route('slides.show', 36))
+        ->assertOk()
+        ->assertSee('Space Invaders, live', false)
+        ->assertDontSee('Bring one idea', false);
+
     $this->get(route('slides.show', 37))
         ->assertOk()
-        ->assertSee('The agent asks clarifying questions; we shape the spec', false);
+        ->assertSee('The FRD, built live', false)
+        ->assertSee('Open prompts/SPEC.md', false)
+        ->assertSee('Paste it into Grok Build', false)
+        ->assertSee('Do not use Plan Mode', false)
+        ->assertDontSee('The agent asks clarifying questions; we shape the spec', false)
+        ->assertDontSee('The room picks one or two', false);
 
     $this->get(route('slides.show', 39))
         ->assertOk()
@@ -356,10 +372,20 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
         ->assertOk()
         ->assertSee('first help them build something they are excited about', false);
 
+    $this->get(route('slides.show', 41))
+        ->assertOk()
+        ->assertSee('Spec template', false)
+        ->assertSee('Review checklist', false)
+        ->assertSee('Human gate', false)
+        ->assertDontSee('Research ideas', false)
+        ->assertDontSee('Co-op and first job', false);
+
     $this->get(route('slides.show', 42))
         ->assertOk()
         ->assertSee('one page, plus a definition-of-done column', false)
-        ->assertSee('A correction becomes a check', false);
+        ->assertSee('A correction becomes a check', false)
+        ->assertDontSee('Demo recording', false)
+        ->assertDontSee('if the department approves', false);
 });
 
 it('uses Space Invaders examples instead of a CSV export or student search', function () {
@@ -405,22 +431,21 @@ it('uses Space Invaders examples instead of a CSV export or student search', fun
         ->assertSee('a test that only asserts the HUD element exists', false)
         ->assertDontSee('CSV file exists', false);
 
-    $this->get(route('slides.show', 45))
-        ->assertOk()
-        ->assertSee('Try this prompt: Space Invaders (1/6)', false)
-        ->assertSee('# Task spec: build Space Invaders', false)
-        ->assertSee('Four words: spec, plan, verify, ship.', false);
+    expect($source)
+        ->not->toContain('Bring one idea')
+        ->not->toContain('Your idea, built live')
+        ->not->toContain('Research ideas')
+        ->not->toContain('Demo recording')
+        ->not->toContain('Co-op and first job')
+        ->not->toContain('Space Invaders spec (1/6)')
+        ->not->toContain('## Slide 45');
 
-    $this->get(route('slides.show', 47))
+    $this->get(route('slides.show', 37))
         ->assertOk()
-        ->assertSee('Tests cover **0, 1, and 3 lives**.', false)
-        ->assertSee('HUD matching remaining lives', false);
+        ->assertSee('Open prompts/SPEC.md', false)
+        ->assertSee('Paste it into Grok Build', false);
 
-    $this->get(route('slides.show', 50))
-        ->assertOk()
-        ->assertSee('Try this prompt: Space Invaders (6/6)', false)
-        ->assertSee('would I merge this?', false)
-        ->assertSee('>Appendix</span>', false);
+    $this->get(route('slides.show', 45))->assertNotFound();
 });
 
 it('shows Eric Zakariasson SDLC prompt in full after the SDLC slide', function () {
