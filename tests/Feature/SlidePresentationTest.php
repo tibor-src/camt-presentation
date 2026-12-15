@@ -41,6 +41,17 @@ it('presents a two-hour agenda with one break', function () {
         ->assertDontSee('credits', false);
 });
 
+it('says 25 talks on slide 2', function () {
+    $this->get(route('slides.show', 2))
+        ->assertOk()
+        ->assertSee('25 talks,....', false);
+
+    $this->get(route('slides.presenter', 2))
+        ->assertOk()
+        ->assertSee('25 talks,....', false)
+        ->assertSee('Since then I have done 25 talks,....', false);
+});
+
 it('shows slide 26 with the hours line in the audience view', function () {
     $this->get(route('slides.show', 26))
         ->assertOk()

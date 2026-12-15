@@ -29,8 +29,7 @@ Ex-Cursor
 former engineer at Cursor (Anysphere)
 2000–2005
 taught programming in Austria
-20+
-talks, trainings, and workshops
+25 talks,....
 Research
 human–agent communication
 Based in Chiang Mai  ·  Bot ambassador in the SpaceXSI community  ·  Web/X/LinkedIn: tibor.io
@@ -39,7 +38,7 @@ Speaker notes:
 0:02-0:04 | About me
 Say: I have been a software engineer for 28 years, and I have coded with AI for the last 3.
 I used to be an engineer at Cursor, and I live here in Chiang Mai.
-From 2000 to 2005 I taught programming as a trainer in Austria. Since then I have done more than 20 talks, trainings and workshops.
+From 2000 to 2005 I taught programming as a trainer in Austria. Since then I have done 25 talks,....
 My research interest is human-agent communication: how people give agents intent in natural language, supervise them, and review what they produce. That is why this course is a good fit.
 Keep it short.
 Transition: Now I want to know who is in the room.
