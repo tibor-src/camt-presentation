@@ -240,7 +240,7 @@ Transition: Back to the slides. Your prompt is natural language, with all the pr
 ## Slide 12
 Your prompt is natural language
 Ambiguity
-"Sort the students." By name? By grade? Which order?
+"Make the aliens faster." All of them? After which wave? Player shots too?
 Gaps
 What you leave out, the model fills in with a guess
 Context
@@ -249,7 +249,7 @@ A spec turns language into checkable requirements.
 
 Speaker notes:
 0:23-0:24 | Your prompt is natural language
-Ambiguity: 'Sort the students.' By name? By grade? Ascending or descending?
+Ambiguity: 'Make the aliens faster.' All of them? After which wave? Player shots too?
 Gaps: what you leave out, the model fills in with a guess. It rarely tells you it guessed.
 Context: it only knows what is in the text it was given.
 Say: Ambiguity and underspecification are classic NLP and requirements engineering problems. With agents they turn straight into wrong code.
@@ -300,22 +300,22 @@ stack, style, limits
 Acceptance criteria
 a check the agent can run and score
 Example
-Task: add CSV export to the grades report
-In scope: the report module only
-Constraints: no new dependencies, keep the public API
-Done when: tests cover empty and 1,000 rows, and a QA screenshot shows matching totals
+Task: add three lives to Space Invaders
+In scope: the player ship and HUD only
+Constraints: no new dependencies, keep the existing controls
+Done when: tests cover 0, 1, and 3 lives, and a QA screenshot shows the HUD matching remaining lives
 
 Speaker notes:
 0:27-0:29 | A task spec is a requirement
 Say: A prompt to an agent is a requirement written in natural language. Treat it like one.
 Scope: in and out. Constraints: stack, style, limits. Acceptance criteria: a check the agent can run and score itself, like green tests or a QA screenshot (Eric Zakariasson, Human in the /loop: https://anyblockers.com/posts/human-in-the-loop).
 Walk the example. Stress 'Done when'. If I cannot write a check the agent can score, I am not ready to delegate.
-Ask: What is missing? (Error handling, encoding, who may export, date format, performance.)
+Ask: What is missing? (When a life is lost, invulnerability frames, game-over screen, pause between lives, HUD placement.)
 Transition: Now I need your help.
 
 ## Slide 16
 Your input: vague to verifiable
-"Add a search feature to the student app."
+"Add a score to Space Invaders."
 1
 You call out every word an agent would guess
 2
@@ -327,7 +327,7 @@ Whole room  ·  10 minutes  ·  no AI tools needed on your side
 Speaker notes:
 0:29-0:39 | Your input: vague to verifiable (whole room, 10 min, no AI tools on their side)
 0:29-0:30 Explain: the request on screen sounds clear. It is not. You call out the guesses, I write the spec.
-0:30-0:34 Room calls out every word an agent would have to guess (search what? by which fields? exact or fuzzy? Thai and English? who can see results? how many results?). I type them on screen as they come.
+0:30-0:34 Room calls out every word an agent would have to guess (score for what? per alien type? bonus for remaining lives? persist after refresh? how is it shown?). I type them on screen as they come.
 0:34-0:37 I rewrite it live as a spec: scope, constraints, done when. Ask the room for each line.
 0:37-0:39 Room critiques: what would an agent still guess? Fix one or two lines.
 Keep this spec. I run it right away in case 2.
@@ -350,7 +350,7 @@ Evidence per acceptance criterion
 
 Speaker notes:
 0:39-0:45 | Case 2 (live): spec to code and tests
-Input: the spec the room just wrote in 'Your input' (or the CSV export spec as backup).
+Input: the spec the room just wrote in 'Your input' (or the three-lives spec as backup).
 Live steps:
 1. Paste the spec as the prompt. Switch to Plan Mode (https://docs.grok.com/build/agents-window/agent/plan-mode).
 2. Let the agent ask clarifying questions. Answer them out loud with the room.
@@ -385,7 +385,7 @@ Verification: did we build it right? Validation: did we build the right thing?
 Say: Agents are very good at making tests pass. A suite the agent wrote for its own code can pass and still miss the intent.
 Review is looking at verification evidence, not every line of the diff. Lauren Tan: "our code review process has now really shrunk into looking at verification artifacts instead. So things like videos, screenshots, diagrams, formal verification." (https://www.youtube.com/watch?v=O_zcc6Xl12g)
 Demo cue: ask for evidence instead of reading the diff.
-Example: a test that only asserts the CSV file exists. It passes and says nothing about the totals.
+Example: a test that only asserts the HUD element exists. It passes and says nothing about remaining lives.
 Transition: Where the loop breaks.
 
 ## Slide 20

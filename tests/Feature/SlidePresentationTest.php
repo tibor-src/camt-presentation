@@ -275,7 +275,7 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
     $this->get(route('slides.show', 15))
         ->assertOk()
         ->assertSee('a check the agent can run and score', false)
-        ->assertSee('a QA screenshot shows matching totals', false);
+        ->assertSee('a QA screenshot shows the HUD matching remaining lives', false);
 
     $this->get(route('slides.show', 17))
         ->assertOk()
@@ -361,6 +361,50 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
         ->assertOk()
         ->assertSee('one page, plus a definition-of-done column', false)
         ->assertSee('A correction becomes a check', false);
+});
+
+it('uses Space Invaders examples instead of a CSV export or student search', function () {
+    $source = file_get_contents(base_path('docs/source-deck.md'));
+
+    expect($source)
+        ->not->toContain('CSV')
+        ->not->toContain('grades report')
+        ->not->toContain('student app')
+        ->not->toContain('Add a search feature')
+        ->not->toContain('Sort the students');
+
+    $this->get(route('slides.show', 12))
+        ->assertOk()
+        ->assertSee('Make the aliens faster.', false)
+        ->assertDontSee('Sort the students.', false);
+
+    $this->get(route('slides.presenter', 12))
+        ->assertOk()
+        ->assertSee('Make the aliens faster.', false);
+
+    $this->get(route('slides.show', 15))
+        ->assertOk()
+        ->assertSee('add three lives to Space Invaders', false)
+        ->assertDontSee('CSV export', false);
+
+    $this->get(route('slides.show', 16))
+        ->assertOk()
+        ->assertSee('Add a score to Space Invaders.', false)
+        ->assertDontSee('student app', false);
+
+    $this->get(route('slides.presenter', 16))
+        ->assertOk()
+        ->assertSee('score for what? per alien type?', false);
+
+    $this->get(route('slides.presenter', 17))
+        ->assertOk()
+        ->assertSee('three-lives spec as backup', false)
+        ->assertDontSee('CSV export spec', false);
+
+    $this->get(route('slides.presenter', 19))
+        ->assertOk()
+        ->assertSee('a test that only asserts the HUD element exists', false)
+        ->assertDontSee('CSV file exists', false);
 });
 
 it('shows Eric Zakariasson SDLC prompt in full after the SDLC slide', function () {
