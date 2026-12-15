@@ -14,7 +14,7 @@ Thursday 17 December 2026
 
 Speaker notes:
 0:00-0:02 | Title
-Say: Hello everyone. Thank you, Dr. Pree, for inviting me into the Natural Language Processing in Software Engineering course, and thank you all for coming.
+Say: Hello everyone. Thank you, Dr. Pree and Dr. Chartchai, for inviting me into the Natural Language Processing in Software Engineering course, and thank you all for coming.
 Today is about one question: when an AI agent writes the code, what is left for the software engineer? My answer: the spec, the verification, and the judgment.
 Two hours, one break. You do not need any AI tools or credits today. You bring ideas and requirements, and I run them live with the agent. Things may break. That is part of the lesson.
 Transition: First, a minute on who I am.

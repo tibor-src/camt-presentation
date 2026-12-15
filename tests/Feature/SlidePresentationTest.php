@@ -57,7 +57,7 @@ it('keeps speaker notes out of the audience view', function () {
 it('shows speaker notes and the next slide in presenter view', function () {
     $this->get(route('slides.presenter', 1))
         ->assertOk()
-        ->assertSee('Dr. Pree', false)
+        ->assertSee('Dr. Pree and Dr. Chartchai', false)
         ->assertSee('0:00-0:02 | Title', false)
         ->assertSee('Now', false)
         ->assertSee('Next', false)
