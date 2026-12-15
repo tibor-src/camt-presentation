@@ -6,7 +6,7 @@ The look follows [tibor.io](https://tibor.io) (type, color, spacing, light and d
 
 ## Run locally
 
-PHP 8.3+, Composer, and Node 22.
+PHP 8.5, Composer, and Node 22.
 
 ```bash
 composer install
