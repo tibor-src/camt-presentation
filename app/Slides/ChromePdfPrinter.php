@@ -36,8 +36,11 @@ final class ChromePdfPrinter implements PdfPrinter
             $chrome,
             '--headless=new',
             '--disable-gpu',
+            '--hide-scrollbars',
             '--no-pdf-header-footer',
-            '--virtual-time-budget=8000',
+            '--window-size=1280,720',
+            '--force-device-scale-factor=1',
+            '--virtual-time-budget=10000',
             '--print-to-pdf='.$pdfPath,
             'file://'.$absoluteHtml,
         ]);

@@ -9,6 +9,9 @@ it('renders audience export html for every slide without notes or an end card', 
 
     expect($html)->toContain('class="deck is-export"')
         ->and($html)->toContain('size: 13.333in 7.5in')
+        ->and($html)->toContain('slide.scrollHeight')
+        ->and($html)->toContain("transformOrigin = 'top center'")
+        ->and($html)->toContain("transform = 'scale('")
         ->and(substr_count($html, 'class="export-page"'))->toBe(44)
         ->and($html)->toContain('Thank You')
         ->and($html)->toContain(Deck::REPO_URL)
@@ -45,4 +48,25 @@ it('exports a pdf through the artisan command', function () {
         ->and(file_get_contents($path))->toStartWith('%PDF-');
 
     unlink($path);
+});
+
+it('sizes export pages to 16:9 and scales slides to fit instead of cropping', function () {
+    $css = file_get_contents(resource_path('css/app.css'));
+    $js = file_get_contents(app_path('Slides/ChromePdfPrinter.php'));
+
+    expect($css)->toContain('body.deck.is-export .export-page')
+        ->and($css)->toContain('max-height: 7.5in')
+        ->and($css)->toContain('body.deck.is-export .slide')
+        ->and($css)->toContain('body.deck.is-export .prompt-body')
+        ->and($js)->toContain('--window-size=1280,720')
+        ->and($js)->toContain('--no-pdf-header-footer');
+
+    $export = substr($css, (int) strpos($css, 'body.deck.is-export {'));
+    $export = substr($export, 0, (int) strpos($export, '@media print'));
+
+    expect($export)->toContain('align-items: flex-start')
+        ->and($export)->not->toContain('place-items: center')
+        ->and($export)->toContain('body.deck.is-export .slide')
+        ->and($export)->toMatch('/body\.deck\.is-export \.slide \{[^}]*overflow: visible/s')
+        ->and($export)->toMatch('/body\.deck\.is-export \.prompt-body \{[^}]*overflow: visible/s');
 });

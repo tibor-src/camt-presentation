@@ -21,5 +21,35 @@
             </article>
         </section>
     @endforeach
+    <script>
+        document.querySelectorAll('.export-page').forEach((page) => {
+            const slide = page.querySelector('.slide');
+
+            if (!(slide instanceof HTMLElement)) {
+                return;
+            }
+
+            const next = () => {
+                const availableHeight = page.clientHeight;
+                const availableWidth = page.clientWidth;
+                const scale = Math.min(
+                    1,
+                    availableHeight / Math.max(slide.scrollHeight, 1),
+                    availableWidth / Math.max(slide.scrollWidth, 1),
+                );
+
+                if (scale < 0.999) {
+                    slide.style.transformOrigin = 'top center';
+                    slide.style.transform = 'scale(' + scale + ')';
+                }
+            };
+
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(next);
+            } else {
+                next();
+            }
+        });
+    </script>
 </body>
 </html>
