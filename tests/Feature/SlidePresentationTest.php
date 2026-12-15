@@ -49,7 +49,8 @@ it('says 25 talks on slide 2', function () {
     $this->get(route('slides.presenter', 2))
         ->assertOk()
         ->assertSee('25 talks,....', false)
-        ->assertSee('Since then I have done 25 talks,....', false);
+        ->assertSee('Since then I have done 25 talks,....', false)
+        ->assertDontSee('Keep it short.', false);
 });
 
 it('shows slide 26 with the hours line in the audience view', function () {
