@@ -16,12 +16,14 @@ npm install
 npm run build
 ```
 
+
+
 On this Mac with Laravel Herd, the app is at [https://camt-presentation.test/slides/1](https://camt-presentation.test/slides/1) after `herd link` and `herd secure` in this directory.
 
-Audience slides: `/` or `/slides/1` … `/slides/44`.  
-Presenter view: `/presenter/1` (notes plus the next slide). The last slide is Thank You; there is no extra End card.
+Audience slides: `/`, `/slides`, or `/slides/1` … `/slides/44`.  
+Presenter view (local / direct URL): `/presenter/1` (notes plus the next slide). The last slide is Thank You; there is no extra End card. There is no presenter/audience switch in the public chrome.
 
-For a talk, open presenter on the laptop and audience on the projector. The two windows stay in lockstep on this machine even across browsers (Cursor’s browser and Chrome): each next posts the current slide to `/sync`, and the other window polls that same-origin cursor. Presenter is the control surface; a newly opened audience window jumps to the presenter’s current slide. `P` only toggles the window you are in.
+For a talk, open presenter on the laptop (`/presenter/1`) and audience on the projector (`/` or `/slides`). The two windows stay in lockstep on this machine even across browsers (Cursor’s browser and Chrome): each next posts the current slide to `/sync`, and the other window polls that same-origin cursor. Presenter is the control surface; a newly opened audience window jumps to the presenter’s current slide.
 
 ## Keyboard
 
@@ -29,9 +31,8 @@ For a talk, open presenter on the laptop and audience on the projector. The two 
 | --- | --- |
 | Right, Down, Space, Page Down | Next slide |
 | Left, Up, Backspace, Page Up | Previous slide |
-| Home / End | First / last slide |
+| Home / End | First / last slide (chrome Home / End links too) |
 | O or Escape | Toggle slide overview |
-| P | Toggle presenter and audience views |
 | F | Fullscreen |
 
 O or Escape opens a grid of every slide. Click a tile to jump; that jump posts to `/sync` so the audience window follows. Slide number is in the URL. The thin bar at the top is progress. Speaker notes never appear on the audience view.

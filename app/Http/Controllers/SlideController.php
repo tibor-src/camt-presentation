@@ -46,7 +46,6 @@ class SlideController extends Controller
             'nextUrl' => $next instanceof Slide ? $this->urlFor($next, $presenter) : '',
             'firstUrl' => $this->urlFor($deck->first(), $presenter),
             'lastUrl' => $this->urlFor($deck->last(), $presenter),
-            'toggleUrl' => $this->urlFor($current, ! $presenter),
         ]);
     }
 

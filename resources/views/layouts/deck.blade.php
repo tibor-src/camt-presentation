@@ -20,7 +20,6 @@
     data-next="{{ $nextUrl }}"
     data-first="{{ $firstUrl }}"
     data-last="{{ $lastUrl }}"
-    data-toggle="{{ $toggleUrl }}"
 >
     <a class="skip-link" href="#slide">Skip to slide</a>
     @yield('body')

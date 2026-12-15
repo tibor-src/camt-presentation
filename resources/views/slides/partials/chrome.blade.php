@@ -12,10 +12,11 @@
         @if ($nextUrl !== '')
             <a href="{{ $nextUrl }}" rel="next">Next</a>
         @endif
-        <a href="{{ $toggleUrl }}">{{ $presenter ? 'Audience' : 'Presenter' }}</a>
+        <a href="{{ $firstUrl }}">Home</a>
+        <a href="{{ $lastUrl }}">End</a>
         <button type="button" class="overview-open" data-overview-toggle>Overview</button>
     </nav>
     <p class="chrome-keys">
-        Arrows / Space · Home / End · O overview · P presenter · F fullscreen
+        Arrows / Space · Home / End · O overview · F fullscreen
     </p>
 </footer>

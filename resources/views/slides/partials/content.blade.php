@@ -42,6 +42,7 @@
             <div class="close-repo">
                 <figure class="close-qr">
                     {!! file_get_contents(resource_path('svg/repo-qr.svg')) !!}
+                    <figcaption>SCAN FOR THE REPO</figcaption>
                 </figure>
                 @if ($closeUrl)
                     <p class="close-url"><a href="{{ $closeUrl }}">{{ $closeUrl }}</a></p>

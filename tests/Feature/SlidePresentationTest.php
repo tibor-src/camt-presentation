@@ -8,6 +8,31 @@ it('redirects home to the first slide', function () {
         ->assertRedirect(route('slides.show', 1));
 });
 
+it('redirects /slides to the first audience slide', function () {
+    $this->get('/slides')
+        ->assertRedirect(route('slides.show', 1));
+});
+
+it('does not expose a presenter audience switch on the public chrome', function () {
+    $audience = $this->get(route('slides.show', 1))->assertOk()->getContent();
+    $presenter = $this->get(route('slides.presenter', 1))->assertOk()->getContent();
+    $js = file_get_contents(resource_path('js/app.js'));
+
+    foreach ([$audience, $presenter] as $html) {
+        expect($html)->not->toContain('>Presenter</a>')
+            ->and($html)->not->toContain('>Audience</a>')
+            ->and($html)->not->toContain('data-toggle=')
+            ->and($html)->not->toContain('P presenter')
+            ->and($html)->toContain('>Home</a>')
+            ->and($html)->toContain('>End</a>');
+    }
+
+    expect($js)->not->toContain("case 'p'")
+        ->and($js)->not->toContain("case 'P'")
+        ->and($js)->not->toContain('dataset.toggle')
+        ->and($js)->not->toContain('data-toggle');
+});
+
 it('returns 200 for every slide and presenter route', function () {
     $deck = app(Deck::class);
 
@@ -107,15 +132,22 @@ it('lays out presenter notes in two full-width columns', function () {
 });
 
 it('exposes first and last slide urls for Home and End', function () {
-    $html = $this->get(route('slides.presenter', 2))->assertOk()->getContent();
+    $presenter = $this->get(route('slides.presenter', 2))->assertOk()->getContent();
+    $audience = $this->get(route('slides.show', 2))->assertOk()->getContent();
 
-    expect($html)->toContain('data-first="'.route('slides.presenter', 1).'"')
-        ->and($html)->toContain('data-last="'.route('slides.presenter', 44).'"');
+    expect($presenter)->toContain('data-first="'.route('slides.presenter', 1).'"')
+        ->and($presenter)->toContain('data-last="'.route('slides.presenter', 44).'"')
+        ->and($presenter)->toContain('href="'.route('slides.presenter', 44).'"')
+        ->and($audience)->toContain('data-first="'.route('slides.show', 1).'"')
+        ->and($audience)->toContain('data-last="'.route('slides.show', 44).'"')
+        ->and($audience)->toContain('href="'.route('slides.show', 44).'"');
 
     $js = file_get_contents(resource_path('js/app.js'));
 
     expect($js)->toContain("event.key === 'End'")
         ->and($js)->toContain("event.code === 'End'")
+        ->and($js)->toContain('event.keyCode === 35')
+        ->and($js)->toContain('event.which === 35')
         ->and($js)->toContain("getAttribute('data-last')")
         ->and($js)->toContain('go(isHome ? first : last)');
 });
@@ -201,13 +233,14 @@ it('ends the deck on Thank You with a repo QR and no appendix', function () {
     $html = $this->get(route('slides.show', 44))->assertOk()->getContent();
 
     expect($html)->toContain('class="close-repo"')
-        ->and($html)->toMatch('/class="close-repo".*close-qr.*github\.com\/tibor-src\/camt-presentation.*The presentation PDF is in the repo\./s')
+        ->and($html)->toMatch('/class="close-repo".*close-qr.*SCAN FOR THE REPO.*github\.com\/tibor-src\/camt-presentation.*The presentation PDF is in the repo\./s')
         ->and($html)->toContain('id="QRcode"')
+        ->and($html)->toContain('SCAN FOR THE REPO')
         ->and($html)->not->toContain('Appendix')
         ->and($html)->not->toContain('Other focus options')
         ->and($html)->not->toContain('Last slide.');
 
-    expect(file_get_contents(resource_path('css/app.css')))->toContain('clamp(11rem, 22vw, 16rem)');
+    expect(file_get_contents(resource_path('css/app.css')))->toContain('clamp(16rem, 32vw, 24rem)');
 
     $this->get(route('slides.presenter', 44))
         ->assertOk()

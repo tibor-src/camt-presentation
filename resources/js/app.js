@@ -195,11 +195,12 @@ document.addEventListener('keydown', (event) => {
 
     const first = deck.getAttribute('data-first') ?? '';
     const last = deck.getAttribute('data-last') ?? '';
-    const isHome = event.key === 'Home' || event.code === 'Home';
-    const isEnd = event.key === 'End' || event.code === 'End';
+    const isHome = event.key === 'Home' || event.code === 'Home' || event.keyCode === 36 || event.which === 36;
+    const isEnd = event.key === 'End' || event.code === 'End' || event.keyCode === 35 || event.which === 35;
 
     if ((isHome || isEnd) && !event.altKey) {
         event.preventDefault();
+        event.stopImmediatePropagation();
         go(isHome ? first : last);
 
         return;
@@ -222,7 +223,6 @@ document.addEventListener('keydown', (event) => {
 
     const prev = deck.dataset.prev ?? '';
     const next = deck.dataset.next ?? '';
-    const toggle = deck.dataset.toggle ?? '';
 
     switch (event.key) {
         case 'ArrowRight':
@@ -238,11 +238,6 @@ document.addEventListener('keydown', (event) => {
         case 'Backspace':
             event.preventDefault();
             go(prev);
-            break;
-        case 'p':
-        case 'P':
-            event.preventDefault();
-            go(toggle);
             break;
         case 'f':
         case 'F': {
