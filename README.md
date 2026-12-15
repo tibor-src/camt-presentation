@@ -14,13 +14,14 @@ cp .env.example .env
 php artisan key:generate
 npm install
 npm run build
-php artisan serve
 ```
 
-On this Mac with Laravel Herd, the app is served at [https://camt-presentation.test](https://camt-presentation.test) after `herd link` and `herd secure` in this directory.
+On this Mac with Laravel Herd, the app is at [https://camt-presentation.test/slides/1](https://camt-presentation.test/slides/1) after `herd link` and `herd secure` in this directory.
 
 Audience slides: `/` or `/slides/1` … `/slides/39`.  
 Presenter view: `/presenter/26` (notes plus the next slide).
+
+For a talk, open presenter on the laptop and audience on the projector. The two windows stay in lockstep on this machine (BroadcastChannel + `localStorage`): next on the laptop advances the projector. Presenter is the control surface; a newly opened audience window jumps to the presenter’s current slide. `P` only toggles the window you are in.
 
 ## Keyboard
 

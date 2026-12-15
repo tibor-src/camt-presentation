@@ -11,6 +11,9 @@
 </head>
 <body
     class="deck {{ $presenter ? 'is-presenter' : 'is-audience' }}"
+    data-slide="{{ $slide->number }}"
+    data-sync-storage="{{ \App\Slides\SlideSync::STORAGE_KEY }}"
+    data-sync-channel="{{ \App\Slides\SlideSync::CHANNEL }}"
     data-prev="{{ $prevUrl }}"
     data-next="{{ $nextUrl }}"
     data-first="{{ $firstUrl }}"

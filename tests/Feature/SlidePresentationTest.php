@@ -1,6 +1,7 @@
 <?php
 
 use App\Slides\Deck;
+use App\Slides\SlideSync;
 
 it('redirects home to the first slide', function () {
     $this->get('/')
@@ -77,6 +78,18 @@ it('renders every visible line from the source deck on the matching slide', func
         foreach ($slide->visibleLines() as $line) {
             expect($html)->toContain(e($line));
         }
+    }
+});
+
+it('exposes the same slide-sync contract on audience and presenter views', function () {
+    $audience = $this->get(route('slides.show', 26))->assertOk();
+    $presenter = $this->get(route('slides.presenter', 26))->assertOk();
+
+    foreach ([$audience, $presenter] as $response) {
+        expect($response->getContent())
+            ->toContain('data-slide="26"')
+            ->toContain('data-sync-storage="'.SlideSync::STORAGE_KEY.'"')
+            ->toContain('data-sync-channel="'.SlideSync::CHANNEL.'"');
     }
 });
 
