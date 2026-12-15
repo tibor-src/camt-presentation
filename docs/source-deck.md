@@ -40,7 +40,7 @@ Say: I have been a software engineer for 28 years, and I have coded with AI for 
 I used to be an engineer at Cursor, and I live here in Chiang Mai.
 From 2000 to 2005 I taught programming as a trainer in Austria. Since then I have done 25 talks,....
 My research interest is human-agent communication: how people give agents intent in natural language, supervise them, and review what they produce. That is why this course is a good fit.
-Transition: Now I want to know who is in the room.
+Transition: Here is the plan for today.
 
 ## Slide 3
 Today, in 2 hours
@@ -59,12 +59,12 @@ Ideas, study + Q&A
 Live demos throughout  ·  break at 0:45
 
 Speaker notes:
-0:07-0:09 | Agenda
+0:04-0:06 | Agenda
 Say: Six blocks. Why now. Language in, code out: a short history of AI, and how the NLP you study powers coding agents. The loop, with your input. After the break: verify and supervise. Then the SDLC and cost. Then your own idea built live, how to study in the AI age, and Q&A.
-Say: The live demos are spread through the whole session, not saved for the end. Five short cases in Grok Build and Grok Bot, each right after the idea it shows.
+Say: The live demos are spread through the whole session, not saved for the end. I run them on this machine. You will not need AI tools today.
 One 10-minute break, at about 0:45.
-Say: You will not run the agents yourselves today. Your part is the ideas: requirements, feature ideas, topics from your senior project. I run them live.
-Transition: Why now?
+Say: Your part is the ideas: requirements, feature ideas, topics from your senior project.
+Transition: Now I want to know who is in the room.
 
 ## Slide 4
 Quick poll: hands up
@@ -77,14 +77,14 @@ Call out the names you use
 No wrong answers. It helps me work with you today.
 
 Speaker notes:
-0:04-0:07 | Quick poll: hands up
+0:06-0:09 | Quick poll: hands up
 Ask, one at a time, and count roughly:
 1. Hands up if you have used a coding AI agent, one that edits code in your project.
 2. Hands up if you use a chat AI assistant, for study or for code questions.
 3. Which ones? Call out the names. Repeat a few out loud so the whole room hears them.
 Say: No wrong answers. This tells me how to pitch today.
 Adapt: if few have used coding agents, spend more time on case 1 (the UI tour). If many have, move faster through slides 9 and 10 and spend the time on failure modes and V&V.
-Transition: Here is the plan for today.
+Transition: Why now?
 
 ## Slide 5
 Generation is cheap.
@@ -108,16 +108,17 @@ Limits of AI
 02
 Foundations still apply
 03
-Catching AI mistakes
+A mistake becomes a check
 04
-An AI software factory
+Lint, types, tests, CI
 
 Speaker notes:
 0:12-0:15 | What SE needs now
 01 Limits of AI: what models invent, omit, or overstate.
 02 Foundations still apply: requirements, verification and validation, testing, process, QA, project management. What you learned in four years is not obsolete. It is the bottleneck now.
-03 Catching AI mistakes: reviewing diffs, tests and intent drift before anything ships.
-04 An AI software factory: spec, agents, review, ship, with a human at each gate.
+03 A caught mistake becomes a check, not a comment. Lee Robinson: "Your agents should never make the same error twice." (https://x.com/leerob/status/2129232421195555192)
+04 Lauren Tan calls "software factory" a "meaningless weasel word" and asks for concrete techniques instead (https://x.com/poteto/status/2130046873268334977): lint, types, tests, CI, architecture you own.
+Demo cue: later, a test that blocks a repeated mistake.
 Transition: By the end of today, you should be able to do six things.
 
 ## Slide 7
@@ -185,7 +186,7 @@ Your words
 prompt, spec, project rules
 →
 Context
-files and docs it reads
+files, plan, AGENTS.md
 →
 Language model
 predicts the next tokens: text, code, tool calls
@@ -195,17 +196,18 @@ read, edit, run tests
 →
 Diff
 for you to review
-Your intent reaches the agent only as text.
+Agents copy whatever patterns are already in the codebase.
 
 Speaker notes:
 0:16-0:19 | How a coding agent works
 Walk left to right.
 Your words: the prompt, the spec, the project rules you wrote.
-Context: the files and docs the agent reads into the conversation.
+Context: the files it reads, the Plan Mode plan, and AGENTS.md (https://docs.grok.com/build/agents-window/rules).
 Language model: it predicts the next tokens. Text, code, and tool calls are all tokens to it.
 Tools: the agent can read files, edit them, and run commands such as tests.
 Diff: what comes back for you to review.
-Key line: your intent reaches the agent only as text. If it is not in the words or the context, the model does not know it.
+Key line: agents copy whatever patterns are already in the codebase. If a workaround is in the tree, the next agent treats it as the pattern.
+Demo cue: open AGENTS.md in the demo repo and show it in context.
 NLP links to name: tokens and tokenisation, context windows, next-token prediction, and retrieval of relevant files.
 Transition: Let me show you that pipeline on a real screen.
 
@@ -262,27 +264,31 @@ The loop
 
 Speaker notes:
 0:24-0:25 | Section: The loop
-Say: Three words to remember from today: spec, delegate, verify.
+Say: Four words to remember from today: spec, plan, verify, ship.
 
 ## Slide 14
-Spec → agents → review → ship
+Spec → plan → agents → review → ship
 Spec
 scope, constraints, acceptance criteria
+→
+Plan
+Plan Mode: questions, then an editable plan
 →
 Agents
 delegate, split the work, supervise
 →
 Review
-diff, tests, intent
+evidence, not every diff line
 →
 Ship
 through a human gate
 A human at every gate.
 
 Speaker notes:
-0:25-0:27 | Spec, agents, review, ship
-Spec: scope, constraints, acceptance criteria. Agents: delegate, split the work, supervise. Review: diff, tests, intent. Ship: only through a human gate.
+0:25-0:27 | Spec, plan, agents, review, ship
+Spec: scope, constraints, acceptance criteria. Plan: Plan Mode researches, asks clarifying questions, and writes a plan you edit before any code (https://docs.grok.com/build/agents-window/agent/plan-mode). Agents: delegate, split the work, supervise. Review: evidence, not every line. Ship: only through a human gate.
 Key line: a human at every gate. The agent can run the loop fast. It cannot own the gates.
+Demo cue: Plan Mode on the room's spec (after slide 16).
 Ask: In your senior project, where is the human gate? Before or after the merge?
 Transition: First gate: the spec.
 
@@ -293,18 +299,18 @@ what is in, what is out
 Constraints
 stack, style, limits
 Acceptance criteria
-checkable, before any code
+a check the agent can run and score
 Example
 Task: add CSV export to the grades report
 In scope: the report module only
 Constraints: no new dependencies, keep the public API
-Done when: totals match the screen, and tests cover an empty report and 1,000 rows
+Done when: tests cover empty and 1,000 rows, and a QA screenshot shows matching totals
 
 Speaker notes:
 0:27-0:29 | A task spec is a requirement
 Say: A prompt to an agent is a requirement written in natural language. Treat it like one.
-Scope: in and out. Constraints: stack, style, limits. Acceptance criteria: checkable, before any code.
-Walk the example. Stress 'Done when'. If I cannot write 'done when', I am not ready to delegate.
+Scope: in and out. Constraints: stack, style, limits. Acceptance criteria: a check the agent can run and score itself, like green tests or a QA screenshot (Eric Zakariasson, Human in the /loop: https://anyblockers.com/posts/human-in-the-loop).
+Walk the example. Stress 'Done when'. If I cannot write a check the agent can score, I am not ready to delegate.
 Ask: What is missing? (Error handling, encoding, who may export, date format, performance.)
 Transition: Now I need your help.
 
@@ -340,19 +346,19 @@ specs, coding, testing
 [SCREENSHOT: Grok Build agent panel]
 Point out in the UI
 The spec, pasted as the prompt
-The files the agent chose to read
-The tests it ran, and their output
+Plan Mode questions, then the editable plan
+Evidence per acceptance criterion
 
 Speaker notes:
 0:39-0:45 | Case 2 (live): spec to code and tests
 Input: the spec the room just wrote in 'Your input' (or the CSV export spec as backup).
 Live steps:
-1. Paste the spec as the prompt. Read it out once.
-2. Delegate to one agent. Narrate what I expect it to ask or guess.
-3. Point at the files it chose to read: that is retrieval, from block 2.
-4. Read the diff together. Point at anything outside scope.
-5. Run the tests. Check one test against the intent, out loud.
-6. Gate: would I merge this?
+1. Paste the spec as the prompt. Switch to Plan Mode (https://docs.grok.com/build/agents-window/agent/plan-mode).
+2. Let the agent ask clarifying questions. Answer them out loud with the room.
+3. Edit the plan before any code. Then build.
+4. Finish with evidence per acceptance criterion: tests, a screenshot, or a QA check. Do not read every diff line.
+5. Gate: would I merge this?
+Demo cue: Agent Review on this case's diff after the break (slide 22).
 SDLC: specs, coding, testing.
 [SCREENSHOT: Grok Build agent panel] Tibor adds before the day.
 Transition: Ten-minute break. We restart with verification.
@@ -372,13 +378,14 @@ Verification
 Did we build it right?
 Validation
 Did we build the right thing?
-Agent tests must check intent, not just pass.  Trace requirement → test → diff.
+Review evidence, not every diff line: videos, screenshots, test output.
 
 Speaker notes:
 0:55-0:58 | Verification and validation
 Verification: did we build it right? Validation: did we build the right thing?
 Say: Agents are very good at making tests pass. A suite the agent wrote for its own code can pass and still miss the intent.
-So: tests must check intent, not just pass. Keep a trace: requirement, test, diff. If part of the diff traces to nothing, ask why it is there.
+Review is looking at verification evidence, not every line of the diff. Lauren Tan: "our code review process has now really shrunk into looking at verification artifacts instead. So things like videos, screenshots, diagrams, formal verification." (https://www.youtube.com/watch?v=O_zcc6Xl12g)
+Demo cue: ask for evidence instead of reading the diff.
 Example: a test that only asserts the CSV file exists. It passes and says nothing about the totals.
 Transition: Where the loop breaks.
 
@@ -390,6 +397,10 @@ False confidence
 Checkpoint: run it yourself, ask for evidence
 Scope creep
 Checkpoint: files touched vs. the agreed scope
+Guessing a fix
+Checkpoint: reproduce it, then read the logs
+A band-aid copied later
+Checkpoint: fix the root cause, then add a check
 Design a checkpoint for each one.
 
 Speaker notes:
@@ -397,9 +408,11 @@ Speaker notes:
 Intent drift: it solves a slightly different problem. Checkpoint: re-read the spec against the diff.
 False confidence: 'all tests pass' when nothing ran. Checkpoint: run it yourself, ask for evidence.
 Scope creep: it refactors files nobody asked about. Checkpoint: files touched vs. agreed scope.
+Guessing a fix: changing code without runtime evidence (Eric Zakariasson: https://anyblockers.com/posts/runtime-context). Checkpoint: reproduce it, then read the logs.
+A band-aid copied later: Lauren Tan: "what seems like a harmless bandaid may lead to that pattern being copied by the next agent." (https://x.com/poteto/status/2121646643124809848)
 NLP link: false confidence is fluent language without grounding. The text sounds right; the evidence is missing.
 [MY STORY] one real case and the checkpoint that caught it.
-Ask: Which of the three have you seen already?
+Ask: Which of these have you seen already?
 Transition: Let me show you one live, and how I recover.
 
 ## Slide 21
@@ -407,23 +420,24 @@ Case 3: failure and recovery
 The case
 the agent gets it wrong
 What I show
-name it, tighten the spec
+reproduce, logs, then a check
 SDLC stage
 testing, review
 [SCREENSHOT: Grok Build failing test]
 Point out in the UI
-Which failure mode it is
-The acceptance criterion that caught it
+The failing run, then the log
+The check added so it cannot come back
 Re-running only the failing part, not starting over
 
 Speaker notes:
 1:01-1:07 | Case 3 (live): failure and recovery
 Live steps:
-1. If a real failure happened in case 1 or 2, use it. If not, show a prepared case of intent drift or false confidence.
+1. If a real failure happened in case 1 or 2, use it. If not, show a prepared case of a guessed fix or a band-aid.
 2. Name the failure mode from 'Where it breaks'.
-3. Point at the acceptance criterion that caught it.
-4. Recover without starting over: tighten the spec, point at the failing criterion, re-run only that part.
-5. Quick look at how many retries it took.
+3. Reproduce the bug. Read the logs. Do not guess a fix (https://anyblockers.com/posts/runtime-context).
+4. Then add a check: a test, lint, or CI so the same mistake cannot come back.
+5. Re-run only the failing part, not the whole task.
+Demo cue: a test that blocks a repeated mistake.
 SDLC: testing, review.
 [SCREENSHOT: Grok Build failing test] Tibor adds before the day.
 Transition: How do I catch these early? By supervising, not spectating.
@@ -433,17 +447,18 @@ In the
 process
 [image: Grok-Bot-Edge-blue.png]
 01
-Quality gates at every step
+Mechanical gates: hooks, permissions, CI
 02
 Supervise, do not spectate
 03
 Know when to step in
 04
-Review it like human code
+First-pass: Agent Review or Bugbot
 
 Speaker notes:
 1:07-1:09 | In the process
-01 Quality gates at every step. 02 Supervise, do not spectate: check the plan and the evidence, not the typing. 03 Step in when it guesses, loops, or leaves scope. 04 Review it like a teammate's code, no discount because a machine wrote it.
+01 Mechanical gates: hooks, permissions, CI (https://docs.grok.com/build/agents-window/hooks). 02 Supervise, do not spectate: set a done check the agent can score, get pinged, step in for decisions (Eric Zakariasson: https://anyblockers.com/posts/human-in-the-loop). 03 Step in when it guesses, loops, or leaves scope. 04 First-pass review: Agent Review locally, Bugbot on a pull request (https://docs.grok.com/build/agents-window/agent/agent-review, https://docs.grok.com/build/agents-window/bugbot). You still own the merge.
+Demo cue: Agent Review on the case 2 diff.
 Transition: Supervision gets harder with several agents at once. Let me show you.
 
 ## Slide 23
@@ -451,23 +466,23 @@ Case 4: several agents, one task
 The case
 a bigger task, split up
 What I show
-parallel agents, then review
+worktrees, then review
 SDLC stage
 design, coding, review
 [SCREENSHOT: several Grok Build agents]
 Point out in the UI
-How the work was split
-Each agent's diff, reviewed on its own
-Tests checked against intent, with the trace
+Separate worktrees (or cloud VMs)
+A strong model on the plan, cheaper models on subtasks
+Each agent's evidence, reviewed on its own
 
 Speaker notes:
 1:09-1:12 | Case 4 (live): several agents, one task
 Live steps:
 1. Take a larger task and split it into two or three parts with clear boundaries.
-2. Start the agents. While they run, explain supervision: what I watch for.
-3. Review each agent's diff on its own.
-4. Show the trace: requirement, test, diff. Check agent-written tests against intent.
-Point out: split the way you split work in a team project. If two agents need the same file, it was a bad split.
+2. Run them in separate git worktrees, or on cloud VMs (https://docs.grok.com/build/agents-window/configuration/worktrees, https://docs.grok.com/build/agents-window/cloud-agent).
+3. Let a strong model write the plan; cheaper models do the scoped subtasks (Eric Zakariasson: https://anyblockers.com/posts/smart-model-delegate).
+4. Review each agent's evidence on its own.
+Demo cue: parallel agents in separate worktrees.
 SDLC: design, coding, review.
 [SCREENSHOT: several Grok Build agents] Tibor adds before the day.
 Transition: None of this is brand new.
@@ -478,11 +493,11 @@ Code from formal specifications
 the spec comes first, the agent writes the code
 Tests from design models
 the model comes first, the agent writes the tests
-Both show up in the live demo.
+Lauren Tan: agents made these old SE ideas cheap again.
 
 Speaker notes:
 1:12-1:14 | Old SE ideas, daily practice
-Code from formal specifications. Tests from design models. Long-standing SE research ideas that agents turn into daily practice.
+Code from formal specifications. Tests from design models. Long-standing SE research ideas that agents turn into daily practice. Lauren Tan's talk "All Code Is Slop (Except Mine)" (https://www.youtube.com/watch?v=O_zcc6Xl12g): none of this is new; agents made the old ideas cheap enough to use every day.
 Say: Spec first, agent writes the code. Model first, agent writes the tests. You saw spec first in case 2.
 Transition: So what can agents do for us across the whole lifecycle?
 
@@ -495,9 +510,9 @@ check a design against constraints, sketch options
 Code + tests
 write the change and its tests in Grok Build or from Grok Bot
 Review
-first-pass review of a diff; a human decides
+Agent Review, Bugbot, then a human decides
 Deploy
-agent proposes, CI checks, a human approves
+automations and Grok Bot as the outer loop
 Maintain + docs
 fix small bugs, update docs, explain old code
 
@@ -507,8 +522,8 @@ Walk the six cards, one sentence each, and say where we see it today:
 Requirements: spot ambiguity and gaps, draft acceptance criteria. We did this by hand in the room; an agent can draft it, you own it.
 Design: check a design against constraints, sketch options. You saw it in case 4, when I split the task.
 Code + tests: write the change and its tests, in Grok Build or from Grok Bot. Case 2, and case 5 next.
-Review: a first-pass review of a diff. A human makes the call. Every case ends with my review.
-Deploy: the agent proposes, CI checks, a human approves. CI/CD is deterministic, agents are not, so the gate stays human.
+Review: Agent Review locally, Bugbot on a pull request. A human makes the call. Every case ends with my review.
+Deploy: automations run cloud agents on a schedule or an event; Grok Bot is the outer loop (https://docs.grok.com/build/agents-window/cloud-agent/automations). CI/CD is deterministic, agents are not, so the gate stays human.
 Maintain + docs: fix small bugs, update docs, explain old code you did not write.
 Key line: agents assist at every stage. A human owns every gate.
 Ask: Which stage of your senior project would you hand to an agent first, and which never?
@@ -531,6 +546,7 @@ Innovate: time to try new ideas.
 Person to person: catching up with colleagues.
 More coding.
 Keep the word 'often'. Not every task shrinks like this, and I do not cite a study for it.
+Notes only: the time you gain depends on how much verification you still do. If review is reading every line, the 2 hours stretch back out.
 Transition: Coding does not only happen in the editor. Let me show you Grok Bot.
 
 ## Slide 27
@@ -561,20 +577,21 @@ Transition: All of that cost tokens. Let us talk about that.
 
 ## Slide 28
 Tokens are a project cost
-Context size
-send what the task needs, not the whole repo
+Long rule files
+cost tokens on every run; lint and types are cheaper
 Retries
 a tight spec beats blind re-runs
 Model choice
 match the model to the task
-Plan it next to effort estimates, as a cost and risk line.
+Lee Robinson: a week-or-two migration in three days, $260 in tokens.
 
 Speaker notes:
 1:23-1:26 | Tokens are a project cost
 NLP link: a token is the unit the model reads and writes. You pay for tokens in and tokens out.
-Drivers: context size, retries, model choice. Send what the task needs, not the whole repo. A tight spec beats blind re-runs. Match the model to the task.
+Long AGENTS.md and rule files are sent on every run. Prefer a lint or type check over another paragraph of rules.
+A tight spec beats blind re-runs. Match the model to the task.
+Lee Robinson migrated a codebase he had estimated at 1-2 weeks in three days with $260 in tokens (https://leerob.com/agents): "I had estimated it would take 1-2 weeks, but was able to finish the migration in three days with $260 in tokens and hundreds of agents."
 Plan it next to effort estimates, as a cost and risk line. For a senior project: a vague spec is a budget risk.
-Do not quote prices. 'Measure it on your own project.'
 
 ## Slide 29
 Act responsibly
@@ -606,7 +623,7 @@ Call out a feature idea or a senior-project requirement
 2
 The room picks one or two
 3
-We shape the spec together
+The agent asks clarifying questions; we shape the spec
 4
 I run it live in Grok Build
 Whole room  ·  10 minutes  ·  you bring the ideas, I run the agent
@@ -615,8 +632,8 @@ Speaker notes:
 1:29-1:39 | Your idea, built live (whole room, 10 min)
 1:29-1:31 Call out feature ideas or senior-project requirements. Write three or four on screen.
 1:31-1:32 The room votes on one (two if time allows).
-1:32-1:34 We shape the spec together: scope, constraints, done when. I ask the room for each line.
-1:34-1:38 I run it live in Grok Build. Narrate: spec, delegate, verify, gate.
+1:32-1:34 Plan Mode first: the agent asks clarifying questions. We answer, then shape the spec: scope, constraints, done when.
+1:34-1:38 I run it live in Grok Build. Narrate: spec, plan, verify, gate.
 1:38-1:39 Review the result together against the room's acceptance criteria.
 Listen for: missing 'done when', unmeasurable criteria, secrets or real data in the request.
 Transition: Last topic before Q&A: studying in the AI age.
@@ -638,6 +655,8 @@ You direct it
 Good specs and splits come from knowing the field.
 You catch it
 Agent mistakes sound fluent. Knowledge spots them.
+You answer it
+The agent asks clarifying questions. You still have to know enough.
 Generation is cheap. Judgment takes study.
 
 Speaker notes:
@@ -646,6 +665,7 @@ Say: A fair question: if an agent can write the code, why study at all? My answe
 You judge it: the agent writes fast. Whether the result is correct, safe, and the right thing is your call. You cannot judge what you do not understand.
 You direct it: a good spec, a clean split of the work, the right acceptance criteria. All of that comes from knowing requirements, design and testing. You saw it in every case today.
 You catch it: agent mistakes sound fluent. Remember ELIZA, and false confidence from 'Where it breaks'. Knowledge is how you catch a confident wrong answer.
+The agent will ask clarifying questions. You still have to know enough to answer them.
 Key line: generation is cheap, judgment takes study. Back to slide 5.
 Ask: In today's cases, where did knowing the fundamentals change what I did?
 Transition: So how should you study now?
@@ -655,7 +675,7 @@ How to study now
 Learn it deeply
 You cannot review what you do not understand
 Learn with AI
-Ask it to explain and quiz you, not to skip the work
+Build something you are excited about; learn the fundamental when you hit a roadblock
 Verify
 Read diffs, write tests from intent, ask for evidence
 Fundamentals are the bottleneck now.
@@ -663,7 +683,7 @@ Fundamentals are the bottleneck now.
 Speaker notes:
 1:43-1:46 | How to study now
 Learn it deeply: fundamentals, design, requirements, testing. You cannot review what you do not understand. Reviewing is harder than writing.
-Learn with AI: ask it to explain, give examples, quiz you, review your own code. Do not let it skip the learning for you. Follow your lecturer's rules on what is allowed in assignments.
+Learn with AI: Lee Robinson (https://x.com/leerob/status/2120182450416500819): "My favorite way of teaching and getting people interested in software is to first help them build something they are excited about. When they hit roadblocks that require a deeper understanding of a CS concept or something related to web development, only then do we take the time to explain what it is and how it solves their problem."
 Verify: read diffs, write tests from intent, ask for evidence. That skill is what you saw in every case today.
 Key line: fundamentals are the bottleneck now. That ties back to slide 6: foundations still apply.
 Ask: What is one thing you will learn deeply this term instead of asking an AI?
@@ -687,15 +707,18 @@ Ask: Which of these would you want to try?
 ## Slide 36
 What you leave with
 Task-spec template
-one page, works with any coding agent
+one page, plus a definition-of-done column
 Review checklist
 for agent-written changes, with token cost notes
+A correction becomes a check
+lint, test, or rule so it cannot come back
 Demo recording
 if the department approves
 
 Speaker notes:
 1:48-1:49 | What you leave with
-Task-spec template, review checklist with token cost notes, and the demo recording if the department approves.
+Task-spec template with a definition-of-done column, review checklist with token cost notes, and the demo recording if the department approves.
+Last step on the checklist: a correction becomes a check, not a comment.
 
 ## Slide 37
 Questions?

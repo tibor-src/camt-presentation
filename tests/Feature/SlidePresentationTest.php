@@ -167,3 +167,134 @@ it('marks the appendix slide as appendix', function () {
         ->assertSee('Appendix', false)
         ->assertSee('Other focus options', false);
 });
+
+it('applies the 15 Dec improvement list on the changed slides', function () {
+    $this->get(route('slides.show', 6))
+        ->assertOk()
+        ->assertSee('A mistake becomes a check', false)
+        ->assertSee('Lint, types, tests, CI', false)
+        ->assertDontSee('An AI software factory', false);
+
+    $this->get(route('slides.presenter', 6))
+        ->assertOk()
+        ->assertSee('Your agents should never make the same error twice.', false)
+        ->assertSee('meaningless weasel word', false);
+
+    $this->get(route('slides.show', 10))
+        ->assertOk()
+        ->assertSee('files, plan, AGENTS.md', false)
+        ->assertSee('Agents copy whatever patterns are already in the codebase.', false);
+
+    $this->get(route('slides.show', 14))
+        ->assertOk()
+        ->assertSee('Spec → plan → agents → review → ship', false)
+        ->assertSee('Plan Mode: questions, then an editable plan', false);
+
+    $this->get(route('slides.show', 15))
+        ->assertOk()
+        ->assertSee('a check the agent can run and score', false)
+        ->assertSee('a QA screenshot shows matching totals', false);
+
+    $this->get(route('slides.show', 17))
+        ->assertOk()
+        ->assertSee('Plan Mode questions, then the editable plan', false)
+        ->assertSee('Evidence per acceptance criterion', false);
+
+    $this->get(route('slides.show', 19))
+        ->assertOk()
+        ->assertSee('Review evidence, not every diff line: videos, screenshots, test output.', false);
+
+    $this->get(route('slides.presenter', 19))
+        ->assertOk()
+        ->assertSee('our code review process has now really shrunk into looking at verification artifacts instead.', false);
+
+    $this->get(route('slides.show', 20))
+        ->assertOk()
+        ->assertSee('Guessing a fix', false)
+        ->assertSee('A band-aid copied later', false);
+
+    $this->get(route('slides.presenter', 20))
+        ->assertOk()
+        ->assertSee('what seems like a harmless bandaid may lead to that pattern being copied by the next agent.', false);
+
+    $this->get(route('slides.show', 21))
+        ->assertOk()
+        ->assertSee('reproduce, logs, then a check', false);
+
+    $this->get(route('slides.show', 22))
+        ->assertOk()
+        ->assertSee('Mechanical gates: hooks, permissions, CI', false)
+        ->assertSee('First-pass: Agent Review or Bugbot', false);
+
+    $this->get(route('slides.show', 23))
+        ->assertOk()
+        ->assertSee('Separate worktrees (or cloud VMs)', false)
+        ->assertSee('A strong model on the plan, cheaper models on subtasks', false);
+
+    $this->get(route('slides.show', 24))
+        ->assertOk()
+        ->assertSee('Lauren Tan: agents made these old SE ideas cheap again.', false);
+
+    $this->get(route('slides.show', 25))
+        ->assertOk()
+        ->assertSee('Agent Review, Bugbot, then a human decides', false)
+        ->assertSee('automations and Grok Bot as the outer loop', false);
+
+    $this->get(route('slides.show', 26))
+        ->assertOk()
+        ->assertSee('8h of work, often 2h with agents', false)
+        ->assertDontSee('the time you gain depends on how much verification you still do', false);
+
+    $this->get(route('slides.presenter', 26))
+        ->assertOk()
+        ->assertSee('the time you gain depends on how much verification you still do', false);
+
+    $this->get(route('slides.show', 28))
+        ->assertOk()
+        ->assertSee('cost tokens on every run; lint and types are cheaper', false)
+        ->assertSee('$260 in tokens', false);
+
+    $this->get(route('slides.presenter', 28))
+        ->assertOk()
+        ->assertSee('I had estimated it would take 1-2 weeks, but was able to finish the migration in three days with $260 in tokens and hundreds of agents.', false);
+
+    $this->get(route('slides.show', 31))
+        ->assertOk()
+        ->assertSee('The agent asks clarifying questions; we shape the spec', false);
+
+    $this->get(route('slides.show', 33))
+        ->assertOk()
+        ->assertSee('The agent asks clarifying questions. You still have to know enough.', false)
+        ->assertSee('Generation is cheap. Judgment takes study.', false);
+
+    $this->get(route('slides.show', 34))
+        ->assertOk()
+        ->assertSee('Build something you are excited about; learn the fundamental when you hit a roadblock', false);
+
+    $this->get(route('slides.presenter', 34))
+        ->assertOk()
+        ->assertSee('first help them build something they are excited about', false);
+
+    $this->get(route('slides.show', 36))
+        ->assertOk()
+        ->assertSee('one page, plus a definition-of-done column', false)
+        ->assertSee('A correction becomes a check', false);
+});
+
+it('keeps agenda on slide 3 and the poll on slide 4', function () {
+    $this->get(route('slides.presenter', 2))
+        ->assertOk()
+        ->assertSee('Transition: Here is the plan for today.', false);
+
+    $this->get(route('slides.presenter', 3))
+        ->assertOk()
+        ->assertSee('0:04-0:06 | Agenda', false)
+        ->assertSee('Transition: Now I want to know who is in the room.', false)
+        ->assertDontSee('0:07-0:09 | Agenda', false);
+
+    $this->get(route('slides.presenter', 4))
+        ->assertOk()
+        ->assertSee('0:06-0:09 | Quick poll: hands up', false)
+        ->assertSee('Transition: Why now?', false)
+        ->assertDontSee('Transition: Here is the plan for today.', false);
+});
