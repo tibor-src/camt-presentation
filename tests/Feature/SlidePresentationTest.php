@@ -121,6 +121,8 @@ it('exposes the same slide-sync contract on audience and presenter views', funct
             ->toContain('data-slide="26"')
             ->toContain('data-sync-storage="'.SlideSync::STORAGE_KEY.'"')
             ->toContain('data-sync-channel="'.SlideSync::CHANNEL.'"')
+            ->toContain('data-sync-url="'.route('slides.sync.show').'"')
+            ->toContain('data-sync-poll="'.SlideSync::POLL_MS.'"');
     }
 });
 

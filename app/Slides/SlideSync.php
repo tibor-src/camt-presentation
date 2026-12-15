@@ -8,6 +8,10 @@ final class SlideSync
 
     public const CHANNEL = 'camt-presentation:sync';
 
+    public const CACHE_KEY = 'camt-presentation:cursor';
+
+    public const POLL_MS = 400;
+
     public static function audiencePath(int $number): string
     {
         return '/slides/'.$number;

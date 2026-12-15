@@ -14,6 +14,8 @@
     data-slide="{{ $slide->number }}"
     data-sync-storage="{{ \App\Slides\SlideSync::STORAGE_KEY }}"
     data-sync-channel="{{ \App\Slides\SlideSync::CHANNEL }}"
+    data-sync-url="{{ route('slides.sync.show') }}"
+    data-sync-poll="{{ \App\Slides\SlideSync::POLL_MS }}"
     data-prev="{{ $prevUrl }}"
     data-next="{{ $nextUrl }}"
     data-first="{{ $firstUrl }}"

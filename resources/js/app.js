@@ -1,12 +1,16 @@
 const deck = document.body;
 const STORAGE_KEY = deck.dataset.syncStorage ?? 'camt-presentation:slide';
 const CHANNEL_NAME = deck.dataset.syncChannel ?? 'camt-presentation:sync';
+const SYNC_URL = deck.dataset.syncUrl ?? '/sync';
+const POLL_MS = Number(deck.dataset.syncPoll ?? 400);
 const MODE = deck.classList.contains('is-presenter') ? 'presenter' : 'audience';
 const CURRENT = Number(deck.dataset.slide);
 
 const channel = typeof BroadcastChannel === 'undefined'
     ? null
     : new BroadcastChannel(CHANNEL_NAME);
+
+let hopping = false;
 
 function pathFor(n) {
     return MODE === 'presenter' ? `/presenter/${n}` : `/slides/${n}`;
@@ -19,11 +23,21 @@ function slideFromUrl(url) {
 }
 
 function follow(n) {
-    if (!Number.isInteger(n) || n < 1 || n === CURRENT) {
+    if (hopping || !Number.isInteger(n) || n < 1 || n === CURRENT) {
         return;
     }
 
+    hopping = true;
     window.location.href = pathFor(n);
+}
+
+function broadcast(n) {
+    if (!Number.isInteger(n) || n < 1) {
+        return;
+    }
+
+    localStorage.setItem(STORAGE_KEY, String(n));
+    channel?.postMessage({ n });
 }
 
 function publish(n) {
@@ -31,8 +45,36 @@ function publish(n) {
         return;
     }
 
-    localStorage.setItem(STORAGE_KEY, String(n));
-    channel?.postMessage({ n });
+    broadcast(n);
+    fetch(SYNC_URL, {
+        method: 'POST',
+        headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest',
+        },
+        body: JSON.stringify({ n }),
+        keepalive: true,
+    }).catch(() => {});
+}
+
+async function pull() {
+    try {
+        const response = await fetch(SYNC_URL, {
+            headers: {
+                Accept: 'application/json',
+                'X-Requested-With': 'XMLHttpRequest',
+            },
+        });
+        const data = await response.json();
+        const n = Number(data?.n);
+
+        if (Number.isInteger(n) && n >= 1) {
+            follow(n);
+        }
+    } catch {
+        // Stay on this slide if the cursor endpoint is unreachable.
+    }
 }
 
 function go(url) {
@@ -49,10 +91,8 @@ function go(url) {
     window.location.href = url;
 }
 
-const stored = Number(localStorage.getItem(STORAGE_KEY));
-
-if (MODE === 'audience' && Number.isInteger(stored) && stored >= 1 && stored !== CURRENT) {
-    follow(stored);
+if (MODE === 'audience') {
+    pull();
 } else {
     publish(CURRENT);
 }
@@ -66,6 +106,8 @@ window.addEventListener('storage', (event) => {
 channel?.addEventListener('message', (event) => {
     follow(Number(event.data?.n));
 });
+
+window.setInterval(pull, Number.isInteger(POLL_MS) && POLL_MS > 0 ? POLL_MS : 400);
 
 document.addEventListener('click', (event) => {
     const link = event.target instanceof Element ? event.target.closest('a[href]') : null;

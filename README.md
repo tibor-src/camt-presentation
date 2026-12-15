@@ -21,7 +21,7 @@ On this Mac with Laravel Herd, the app is at [https://camt-presentation.test/sli
 Audience slides: `/` or `/slides/1` … `/slides/39`.  
 Presenter view: `/presenter/26` (notes plus the next slide).
 
-For a talk, open presenter on the laptop and audience on the projector. The two windows stay in lockstep on this machine (BroadcastChannel + `localStorage`): next on the laptop advances the projector. Presenter is the control surface; a newly opened audience window jumps to the presenter’s current slide. `P` only toggles the window you are in.
+For a talk, open presenter on the laptop and audience on the projector. The two windows stay in lockstep on this machine even across browsers (Cursor’s browser and Chrome): each next posts the current slide to `/sync`, and the other window polls that same-origin cursor. Presenter is the control surface; a newly opened audience window jumps to the presenter’s current slide. `P` only toggles the window you are in.
 
 ## Keyboard
 
