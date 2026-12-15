@@ -8,6 +8,11 @@ cd "${FORGE_SITE_PATH:-$(pwd)}"
 git fetch origin "${FORGE_SITE_BRANCH:-main}"
 git reset --hard "origin/${FORGE_SITE_BRANCH:-main}"
 
+# Forge concatenates an absolute web_directory onto root_path, so nginx
+# looks in current/home/forge/camt/current/public. Point that at Laravel public.
+mkdir -p "$(pwd)/home/forge/camt/current"
+ln -sfn "$(pwd)/public" "$(pwd)/home/forge/camt/current/public"
+
 $FORGE_COMPOSER install --no-dev --optimize-autoloader --no-interaction
 
 if [[ -f package-lock.json ]]; then npm ci; else npm install; fi
