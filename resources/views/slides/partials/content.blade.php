@@ -212,6 +212,15 @@
         @endif
         @break
 
+    @case('prompt')
+        @php($prompt = $slide->promptBlocks())
+        <h1>{{ $title }}</h1>
+        @foreach ($prompt['credit'] as $line)
+            <p class="prompt-credit">{{ $line }}</p>
+        @endforeach
+        <pre class="prompt-body">{{ $prompt['body'] }}</pre>
+        @break
+
     @case('sdlc')
     @case('hours')
     @case('concepts')

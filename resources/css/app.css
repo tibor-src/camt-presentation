@@ -124,6 +124,33 @@
         animation: rise 0.55s ease both;
     }
 
+    .slide.layout-prompt {
+        justify-content: flex-start;
+        gap: 0.55rem;
+    }
+
+    .slide.layout-prompt h1 {
+        font-size: clamp(1.35rem, 2.6vw, 2rem);
+        max-width: none;
+    }
+
+    .prompt-credit {
+        color: var(--color-muted);
+        font-size: clamp(0.85rem, 1.3vw, 1rem);
+    }
+
+    .prompt-body {
+        margin: 0;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+        font-size: clamp(0.62rem, 1.05vw, 0.82rem);
+        line-height: 1.38;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
     .slide h1 {
         font-size: clamp(1.85rem, 4.2vw, 3.35rem);
         max-width: 22ch;

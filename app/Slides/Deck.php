@@ -120,15 +120,26 @@ final class Deck
         }
 
         $rawLines = [];
+        $keepWhitespace = false;
 
         foreach (explode("\n", trim($body)) as $line) {
-            $line = trim($line);
+            $trimmed = trim($line);
 
-            if ($line === '') {
+            if ($rawLines === [] && $trimmed !== '' && str_starts_with($trimmed, 'Try this prompt')) {
+                $keepWhitespace = true;
+            }
+
+            if ($keepWhitespace) {
+                $rawLines[] = rtrim($line);
+
                 continue;
             }
 
-            $rawLines[] = $line;
+            if ($trimmed === '') {
+                continue;
+            }
+
+            $rawLines[] = $trimmed;
         }
 
         $visible = array_values(array_filter(
@@ -136,7 +147,7 @@ final class Deck
             fn (string $line): bool => ! Slide::isMediaPlaceholder($line),
         ));
 
-        $title = $visible[0] ?? "Slide {$number}";
+        $title = ltrim($visible[0] ?? "Slide {$number}");
         $contentLines = array_slice($visible, 1);
 
         return new Slide(
@@ -145,14 +156,18 @@ final class Deck
             title: $title,
             lines: $contentLines,
             notes: $notes,
-            layout: self::layoutFor($number, $inSlideshow),
+            layout: self::layoutFor($number, $inSlideshow, $title),
         );
     }
 
-    private static function layoutFor(int $number, bool $inSlideshow): string
+    private static function layoutFor(int $number, bool $inSlideshow, string $title): string
     {
         if (! $inSlideshow) {
             return 'appendix';
+        }
+
+        if (str_starts_with($title, 'Try this prompt')) {
+            return 'prompt';
         }
 
         return match ($number) {
@@ -163,15 +178,15 @@ final class Deck
             5 => 'statement',
             6, 22 => 'numbered',
             7 => 'verbs',
-            8, 13, 18, 30, 32, 37 => 'section',
+            8, 13, 18, 36, 38, 43 => 'section',
             9 => 'timeline',
             10, 14 => 'pipeline',
-            11, 17, 21, 23, 27 => 'case',
+            11, 17, 21, 23, 33 => 'case',
             15 => 'spec',
-            16, 31 => 'steps',
+            16, 37 => 'steps',
             25 => 'sdlc',
-            26 => 'hours',
-            38 => 'close',
+            32 => 'hours',
+            44 => 'close',
             default => 'concepts',
         };
     }

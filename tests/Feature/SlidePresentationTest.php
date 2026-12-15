@@ -11,7 +11,7 @@ it('redirects home to the first slide', function () {
 it('returns 200 for every slide and presenter route', function () {
     $deck = app(Deck::class);
 
-    expect($deck->count())->toBe(39);
+    expect($deck->count())->toBe(45);
 
     foreach ($deck->slides as $slide) {
         $this->get(route('slides.show', $slide->number))->assertOk();
@@ -21,9 +21,9 @@ it('returns 200 for every slide and presenter route', function () {
 
 it('returns 404 outside navigation bounds', function () {
     $this->get('/slides/0')->assertNotFound();
-    $this->get('/slides/40')->assertNotFound();
+    $this->get('/slides/46')->assertNotFound();
     $this->get('/presenter/0')->assertNotFound();
-    $this->get('/presenter/40')->assertNotFound();
+    $this->get('/presenter/46')->assertNotFound();
 });
 
 it('presents a two-hour agenda with one break', function () {
@@ -53,8 +53,8 @@ it('says 25 talks on slide 2', function () {
         ->assertDontSee('Keep it short.', false);
 });
 
-it('shows slide 26 with the hours line in the audience view', function () {
-    $this->get(route('slides.show', 26))
+it('shows the hours line in the audience view', function () {
+    $this->get(route('slides.show', 32))
         ->assertOk()
         ->assertSee('8h of work, often 2h with agents', false)
         ->assertDontSee('Speaker notes', false);
@@ -94,7 +94,7 @@ it('shows speaker notes and the next slide in presenter view', function () {
 });
 
 it('does not invent a next slide after the last slide', function () {
-    $this->get(route('slides.presenter', 39))
+    $this->get(route('slides.presenter', 45))
         ->assertOk()
         ->assertSee('Last slide.', false)
         ->assertDontSee('data-next="http', false);
@@ -105,7 +105,7 @@ it('exposes empty prev/next urls at navigation bounds', function () {
     expect($first->getContent())->toContain('data-prev=""')
         ->and($first->getContent())->toContain('data-next="');
 
-    $last = $this->get(route('slides.show', 39))->assertOk();
+    $last = $this->get(route('slides.show', 45))->assertOk();
     expect($last->getContent())->toContain('data-next=""')
         ->and($last->getContent())->toContain('data-prev="');
 });
@@ -125,12 +125,12 @@ it('renders every visible line from the source deck on the matching slide', func
 });
 
 it('exposes the same slide-sync contract on audience and presenter views', function () {
-    $audience = $this->get(route('slides.show', 26))->assertOk();
-    $presenter = $this->get(route('slides.presenter', 26))->assertOk();
+    $audience = $this->get(route('slides.show', 32))->assertOk();
+    $presenter = $this->get(route('slides.presenter', 32))->assertOk();
 
     foreach ([$audience, $presenter] as $response) {
         expect($response->getContent())
-            ->toContain('data-slide="26"')
+            ->toContain('data-slide="32"')
             ->toContain('data-sync-storage="'.SlideSync::STORAGE_KEY.'"')
             ->toContain('data-sync-channel="'.SlideSync::CHANNEL.'"')
             ->toContain('data-sync-url="'.route('slides.sync.show').'"')
@@ -158,11 +158,11 @@ it('renders an overview grid of every slide on audience and presenter views', fu
             ->toContain('href="'.route('slides.presenter', $slide->number).'"');
     }
 
-    expect(substr_count($audience, 'data-overview-slide="'))->toBe(39);
+    expect(substr_count($audience, 'data-overview-slide="'))->toBe(45);
 });
 
 it('marks the appendix slide as appendix', function () {
-    $this->get(route('slides.show', 39))
+    $this->get(route('slides.show', 45))
         ->assertOk()
         ->assertSee('Appendix', false)
         ->assertSee('Other focus options', false);
@@ -240,45 +240,68 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
         ->assertSee('Agent Review, Bugbot, then a human decides', false)
         ->assertSee('automations and Grok Bot as the outer loop', false);
 
-    $this->get(route('slides.show', 26))
+    $this->get(route('slides.show', 32))
         ->assertOk()
         ->assertSee('8h of work, often 2h with agents', false)
         ->assertDontSee('the time you gain depends on how much verification you still do', false);
 
-    $this->get(route('slides.presenter', 26))
+    $this->get(route('slides.presenter', 32))
         ->assertOk()
         ->assertSee('the time you gain depends on how much verification you still do', false);
 
-    $this->get(route('slides.show', 28))
+    $this->get(route('slides.show', 34))
         ->assertOk()
         ->assertSee('cost tokens on every run; lint and types are cheaper', false)
         ->assertSee('$260 in tokens', false);
 
-    $this->get(route('slides.presenter', 28))
+    $this->get(route('slides.presenter', 34))
         ->assertOk()
         ->assertSee('I had estimated it would take 1-2 weeks, but was able to finish the migration in three days with $260 in tokens and hundreds of agents.', false);
 
-    $this->get(route('slides.show', 31))
+    $this->get(route('slides.show', 37))
         ->assertOk()
         ->assertSee('The agent asks clarifying questions; we shape the spec', false);
 
-    $this->get(route('slides.show', 33))
+    $this->get(route('slides.show', 39))
         ->assertOk()
         ->assertSee('The agent asks clarifying questions. You still have to know enough.', false)
         ->assertSee('Generation is cheap. Judgment takes study.', false);
 
-    $this->get(route('slides.show', 34))
+    $this->get(route('slides.show', 40))
         ->assertOk()
         ->assertSee('Build something you are excited about; learn the fundamental when you hit a roadblock', false);
 
-    $this->get(route('slides.presenter', 34))
+    $this->get(route('slides.presenter', 40))
         ->assertOk()
         ->assertSee('first help them build something they are excited about', false);
 
-    $this->get(route('slides.show', 36))
+    $this->get(route('slides.show', 42))
         ->assertOk()
         ->assertSee('one page, plus a definition-of-done column', false)
         ->assertSee('A correction becomes a check', false);
+});
+
+it('shows Eric Zakariasson SDLC prompt in full after the SDLC slide', function () {
+    $this->get(route('slides.show', 26))
+        ->assertOk()
+        ->assertSee('Try this prompt (1/6)', false)
+        ->assertSee('Eric Zakariasson · 14 Dec 2026', false)
+        ->assertSee('without requiring a human to babysit every attempt.', false)
+        ->assertSee('(`AGENTS.md`, `.cursor/rules`, `CLAUDE.md`, etc.)', false);
+
+    $this->get(route('slides.presenter', 26))
+        ->assertOk()
+        ->assertSee('https://x.com/ericzakariasson/status/2132605256504955043', false)
+        ->assertSee('https://x.com/build/status/2132587857533690062', false);
+
+    $this->get(route('slides.show', 31))
+        ->assertOk()
+        ->assertSee('Try this prompt (6/6)', false)
+        ->assertSee('Present a concise, file-referenced report covering sections 1 to 5, ending with a prioritized shortlist of the top 3 to 5 concrete tasks to execute first (ordered by leverage vs. effort), and ask which slice to start on unless my mode above says to proceed.', false);
+
+    $this->get(route('slides.show', 30))
+        ->assertOk()
+        ->assertSee('  - A triage-to-evidence loop that ingests bug or feedback reports, has an agent reproduce them via the verification harness, proposes a fix with reviewable evidence, and checks post-release signals.', false);
 });
 
 it('keeps agenda on slide 3 and the poll on slide 4', function () {

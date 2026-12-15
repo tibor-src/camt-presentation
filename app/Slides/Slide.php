@@ -216,6 +216,40 @@ final readonly class Slide
     }
 
     /**
+     * @return array{credit: list<string>, body: string}
+     */
+    public function promptBlocks(): array
+    {
+        $credit = [];
+        $body = [];
+        $inBody = false;
+
+        foreach ($this->lines as $line) {
+            if (! $inBody && str_starts_with($line, 'Eric Zakariasson')) {
+                $credit[] = $line;
+
+                continue;
+            }
+
+            $inBody = true;
+            $body[] = $line;
+        }
+
+        while ($body !== [] && $body[0] === '') {
+            array_shift($body);
+        }
+
+        while ($body !== [] && $body[array_key_last($body)] === '') {
+            array_pop($body);
+        }
+
+        return [
+            'credit' => $credit,
+            'body' => implode("\n", $body),
+        ];
+    }
+
+    /**
      * @return array{pairs: list<array{term: string, text: string}>, kicker: ?string}
      */
     public function conceptBlocks(): array
