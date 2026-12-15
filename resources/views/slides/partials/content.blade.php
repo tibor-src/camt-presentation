@@ -1,0 +1,243 @@
+@php
+    $lines = $slide->lines;
+    $title = $slide->title;
+@endphp
+
+@switch ($slide->layout)
+    @case('title')
+        <p class="eyebrow">{{ $lines[2] ?? '' }}</p>
+        <h1 class="display">
+            <span>{{ $title }}</span>
+            <span>{{ $lines[0] ?? '' }}</span>
+        </h1>
+        <p class="lede">{{ $lines[1] ?? '' }}</p>
+        <p class="meta-line">{{ $lines[3] ?? '' }}</p>
+        <p class="meta-line">{{ $lines[4] ?? '' }}</p>
+        @break
+
+    @case('close')
+        <p class="eyebrow">CMU CAMT · Guest seminar</p>
+        <h1 class="display">{{ $title }}</h1>
+        @foreach ($lines as $line)
+            <p class="lede">{{ $line }}</p>
+        @endforeach
+        @break
+
+    @case('section')
+        <p class="eyebrow">{{ $slide->inSlideshow ? 'Section' : 'Appendix' }}</p>
+        <h1 class="display">{{ $title }}</h1>
+        @foreach ($lines as $line)
+            <p class="lede">{{ $line }}</p>
+        @endforeach
+        @break
+
+    @case('statement')
+        <h1 class="display statement">
+            @foreach ([$title, ...$lines] as $line)
+                <span>{{ $line }}</span>
+            @endforeach
+        </h1>
+        @break
+
+    @case('about')
+        <h1>{{ $title }}</h1>
+        <ul class="stat-grid">
+            @foreach ($slide->pairs() as $pair)
+                @if ($pair['term'] !== '')
+                    <li>
+                        <strong>{{ $pair['term'] }}</strong>
+                        <span>{{ $pair['text'] }}</span>
+                    </li>
+                @else
+                    <li class="stat-kicker">{{ $pair['text'] }}</li>
+                @endif
+            @endforeach
+        </ul>
+        @break
+
+    @case('agenda')
+        <h1>{{ $title }}</h1>
+        <ol class="agenda">
+            @foreach ($slide->pairs() as $pair)
+                @if ($pair['term'] !== '')
+                    <li>
+                        <time>{{ $pair['term'] }}</time>
+                        <span>{{ $pair['text'] }}</span>
+                    </li>
+                @else
+                    <li class="agenda-note">{{ $pair['text'] }}</li>
+                @endif
+            @endforeach
+        </ol>
+        @break
+
+    @case('poll')
+        <h1>{{ $title }}</h1>
+        <ul class="cards">
+            @foreach ($slide->pairs() as $pair)
+                @if ($pair['term'] !== '')
+                    <li class="card">
+                        <h2>{{ $pair['term'] }}</h2>
+                        <p>{{ $pair['text'] }}</p>
+                    </li>
+                @else
+                    <li class="kicker-item">{{ $pair['text'] }}</li>
+                @endif
+            @endforeach
+        </ul>
+        @break
+
+    @case('numbered')
+        <h1>
+            {{ $title }}
+            @foreach ($slide->numberedIntro() as $line)
+                <span class="title-rest">{{ $line }}</span>
+            @endforeach
+        </h1>
+        <ol class="numbered">
+            @foreach ($slide->numberedItems() as $item)
+                <li>
+                    <span class="num">{{ $item['term'] }}</span>
+                    <span>{{ $item['text'] }}</span>
+                </li>
+            @endforeach
+        </ol>
+        @break
+
+    @case('verbs')
+        <h1>{{ $title }}</h1>
+        <ul class="cards cards-3">
+            @foreach ($slide->pairs() as $pair)
+                <li class="card">
+                    <h2>{{ $pair['term'] !== '' ? $pair['term'] : $pair['text'] }}</h2>
+                    @if ($pair['term'] !== '')
+                        <p>{{ $pair['text'] }}</p>
+                    @endif
+                </li>
+            @endforeach
+        </ul>
+        @break
+
+    @case('timeline')
+        <h1>{{ $title }}</h1>
+        <ol class="timeline">
+            @foreach ($slide->pairs() as $pair)
+                @if ($pair['term'] !== '')
+                    <li>
+                        <strong>{{ $pair['term'] }}</strong>
+                        <span>{{ $pair['text'] }}</span>
+                    </li>
+                @else
+                    <li class="timeline-kicker">{{ $pair['text'] }}</li>
+                @endif
+            @endforeach
+        </ol>
+        @break
+
+    @case('pipeline')
+        <h1>{{ $title }}</h1>
+        <ol class="pipeline">
+            @foreach ($slide->pipelineStages() as $index => $stage)
+                @if ($index > 0)
+                    <li class="pipeline-arrow" aria-hidden="true">→</li>
+                @endif
+                <li>
+                    <h2>{{ $stage['term'] }}</h2>
+                    <p>{{ $stage['text'] }}</p>
+                </li>
+            @endforeach
+        </ol>
+        @break
+
+    @case('case')
+        @php($case = $slide->caseBlocks())
+        <h1>{{ $title }}</h1>
+        <ul class="cards cards-3">
+            @foreach ($case['fields'] as $field)
+                <li class="card">
+                    <h2>{{ $field['term'] }}</h2>
+                    <p>{{ $field['text'] }}</p>
+                </li>
+            @endforeach
+        </ul>
+        @if ($case['pointsHeading'])
+            <h2 class="subhead">{{ $case['pointsHeading'] }}</h2>
+            <ul class="plain-list">
+                @foreach ($case['points'] as $point)
+                    <li>{{ $point }}</li>
+                @endforeach
+            </ul>
+        @endif
+        @break
+
+    @case('spec')
+        @php($spec = $slide->specBlocks())
+        <h1>{{ $title }}</h1>
+        <ul class="cards cards-3">
+            @foreach ($spec['pairs'] as $pair)
+                <li class="card">
+                    <h2>{{ $pair['term'] !== '' ? $pair['term'] : $pair['text'] }}</h2>
+                    @if ($pair['term'] !== '')
+                        <p>{{ $pair['text'] }}</p>
+                    @endif
+                </li>
+            @endforeach
+        </ul>
+        @if ($spec['exampleHeading'])
+            <div class="example">
+                <h2>{{ $spec['exampleHeading'] }}</h2>
+                @foreach ($spec['exampleLines'] as $line)
+                    <p>{{ $line }}</p>
+                @endforeach
+            </div>
+        @endif
+        @break
+
+    @case('steps')
+        @php($steps = $slide->stepItems())
+        <h1>{{ $title }}</h1>
+        @foreach ($slide->stepIntro() as $line)
+            <p class="lede">{{ $line }}</p>
+        @endforeach
+        <ol class="steps">
+            @foreach ($steps['items'] as $item)
+                <li>
+                    <span class="num">{{ $item['term'] }}</span>
+                    <span>{{ $item['text'] }}</span>
+                </li>
+            @endforeach
+        </ol>
+        @if ($steps['kicker'])
+            <p class="kicker">{{ $steps['kicker'] }}</p>
+        @endif
+        @break
+
+    @case('sdlc')
+    @case('hours')
+    @case('concepts')
+    @case('appendix')
+        @php($blocks = $slide->conceptBlocks())
+        <h1>{{ $title }}</h1>
+        <ul class="cards">
+            @foreach ($blocks['pairs'] as $pair)
+                @if ($pair['term'] !== '')
+                    <li class="card">
+                        <h2>{{ $pair['term'] }}</h2>
+                        <p>{{ $pair['text'] }}</p>
+                    </li>
+                @else
+                    <li class="kicker-item">{{ $pair['text'] }}</li>
+                @endif
+            @endforeach
+        </ul>
+        @if ($blocks['kicker'])
+            <p class="kicker">{{ $blocks['kicker'] }}</p>
+        @endif
+        @break
+
+    @default
+        <h1>{{ $title }}</h1>
+        @foreach ($lines as $line)
+            <p>{{ $line }}</p>
+        @endforeach
+@endswitch

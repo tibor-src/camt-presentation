@@ -1,0 +1,178 @@
+<?php
+
+namespace App\Slides;
+
+use RuntimeException;
+
+final class Deck
+{
+    /**
+     * @param  list<Slide>  $slides
+     */
+    public function __construct(
+        public readonly array $slides,
+        public readonly string $name,
+        public readonly string $sourceUrl,
+    ) {}
+
+    public static function fromPath(string $path): self
+    {
+        if (! is_readable($path)) {
+            throw new RuntimeException("Slide source not readable: {$path}");
+        }
+
+        return self::fromMarkdown((string) file_get_contents($path));
+    }
+
+    public static function fromMarkdown(string $markdown): self
+    {
+        $markdown = str_replace("\r\n", "\n", $markdown);
+        $header = '';
+        $rest = $markdown;
+
+        if (preg_match('/\A(.*?)\n## Slide /s', $markdown, $headerMatch) === 1) {
+            $header = trim($headerMatch[1]);
+            $rest = substr($markdown, strlen($headerMatch[1]));
+        }
+
+        $name = 'CMU CAMT Guest Seminar';
+        $sourceUrl = '';
+
+        if (preg_match('/^#\s+(.+)$/m', $header, $nameMatch) === 1) {
+            $name = $nameMatch[1];
+        }
+
+        if (preg_match('/https:\/\/docs\.google\.com\/presentation\/[^\s)]+/', $header, $urlMatch) === 1) {
+            $sourceUrl = $urlMatch[0];
+        }
+
+        $chunks = preg_split('/^## Slide /m', $rest) ?: [];
+        $slides = [];
+
+        foreach ($chunks as $chunk) {
+            $chunk = trim($chunk);
+
+            if ($chunk === '') {
+                continue;
+            }
+
+            $slides[] = self::parseSlide($chunk);
+        }
+
+        usort($slides, fn (Slide $a, Slide $b): int => $a->number <=> $b->number);
+
+        return new self(array_values($slides), $name, $sourceUrl);
+    }
+
+    public function count(): int
+    {
+        return count($this->slides);
+    }
+
+    public function find(int $number): ?Slide
+    {
+        foreach ($this->slides as $slide) {
+            if ($slide->number === $number) {
+                return $slide;
+            }
+        }
+
+        return null;
+    }
+
+    public function first(): Slide
+    {
+        return $this->slides[0];
+    }
+
+    public function last(): Slide
+    {
+        return $this->slides[array_key_last($this->slides)];
+    }
+
+    public function previous(Slide $slide): ?Slide
+    {
+        return $this->find($slide->number - 1);
+    }
+
+    public function next(Slide $slide): ?Slide
+    {
+        return $this->find($slide->number + 1);
+    }
+
+    private static function parseSlide(string $chunk): Slide
+    {
+        $lines = explode("\n", $chunk);
+        $heading = array_shift($lines) ?? '';
+        $inSlideshow = ! str_contains($heading, 'skipped in slideshow');
+
+        if (preg_match('/^(\d+)/', $heading, $numberMatch) !== 1) {
+            throw new RuntimeException("Slide heading missing number: {$heading}");
+        }
+
+        $number = (int) $numberMatch[1];
+        $body = implode("\n", $lines);
+        $notes = '';
+
+        if (preg_match('/\nSpeaker notes:\n(.*)\z/s', $body, $notesMatch) === 1) {
+            $notes = trim($notesMatch[1]);
+            $body = substr($body, 0, -strlen($notesMatch[0]));
+        }
+
+        $rawLines = [];
+
+        foreach (explode("\n", trim($body)) as $line) {
+            $line = trim($line);
+
+            if ($line === '') {
+                continue;
+            }
+
+            $rawLines[] = $line;
+        }
+
+        $visible = array_values(array_filter(
+            $rawLines,
+            fn (string $line): bool => ! Slide::isMediaPlaceholder($line),
+        ));
+
+        $title = $visible[0] ?? "Slide {$number}";
+        $contentLines = array_slice($visible, 1);
+
+        return new Slide(
+            number: $number,
+            inSlideshow: $inSlideshow,
+            title: $title,
+            lines: $contentLines,
+            notes: $notes,
+            layout: self::layoutFor($number, $inSlideshow),
+        );
+    }
+
+    private static function layoutFor(int $number, bool $inSlideshow): string
+    {
+        if (! $inSlideshow) {
+            return 'appendix';
+        }
+
+        return match ($number) {
+            1 => 'title',
+            2 => 'about',
+            3 => 'agenda',
+            4 => 'poll',
+            5 => 'statement',
+            6, 22 => 'numbered',
+            7 => 'verbs',
+            8, 13, 18, 30, 32, 37 => 'section',
+            9 => 'timeline',
+            10, 14 => 'pipeline',
+            11, 17, 21, 23, 27 => 'case',
+            15 => 'spec',
+            16, 31 => 'steps',
+            25 => 'sdlc',
+            26 => 'hours',
+            38 => 'close',
+            default => 'concepts',
+        };
+    }
+}
