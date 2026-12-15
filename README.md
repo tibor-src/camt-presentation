@@ -16,8 +16,6 @@ npm install
 npm run build
 ```
 
-
-
 On this Mac with Laravel Herd, the app is at [https://camt-presentation.test/slides/1](https://camt-presentation.test/slides/1) after `herd link` and `herd secure` in this directory.
 
 Audience slides: `/`, `/slides`, or `/slides/1` … `/slides/44`.  
