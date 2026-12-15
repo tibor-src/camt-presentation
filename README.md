@@ -30,10 +30,11 @@ For a talk, open presenter on the laptop and audience on the projector. The two 
 | Right, Down, Space, Page Down | Next slide |
 | Left, Up, Backspace, Page Up | Previous slide |
 | Home / End | First / last slide |
+| O or Escape | Toggle slide overview |
 | P | Toggle presenter and audience views |
 | F | Fullscreen |
 
-Slide number is in the URL. The thin bar at the top is progress. Appendix slides (skipped in the original slideshow) stay in the deck at the end and are labelled Appendix. Speaker notes never appear on the audience view.
+O or Escape opens a grid of every slide. Click a tile to jump; that jump posts to `/sync` so the audience window follows. Slide number is in the URL. The thin bar at the top is progress. Appendix slides (skipped in the original slideshow) stay in the deck at the end and are labelled Appendix. Speaker notes never appear on the audience view.
 
 ## Tests
 

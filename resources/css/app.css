@@ -419,15 +419,19 @@
         gap: 0.9rem;
     }
 
-    .chrome-nav a {
+    .chrome-nav a,
+    .chrome-nav .overview-open {
         color: var(--color-muted);
         text-decoration: none;
         border-bottom: 1px solid transparent;
     }
 
-    .chrome-nav a:hover {
+    .chrome-nav a:hover,
+    .chrome-nav .overview-open:hover {
         color: var(--color-fg);
         border-bottom-color: var(--color-line);
+        text-decoration: none;
+        opacity: 1;
     }
 
     .chrome-meta {
@@ -516,6 +520,97 @@
         padding: 2rem 0.5rem;
     }
 
+    .overview {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        background: color-mix(in oklab, var(--color-bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        overflow: auto;
+        padding: 2rem 1.25rem 4.5rem;
+    }
+
+    .overview-panel {
+        width: min(92rem, 100%);
+        margin: 0 auto;
+    }
+
+    .overview-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .overview-head h2 {
+        font-size: clamp(1.4rem, 3vw, 2rem);
+    }
+
+    .overview-close,
+    .overview-open {
+        font: inherit;
+        color: var(--color-accent);
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        text-underline-offset: 0.15em;
+    }
+
+    .overview-close:hover,
+    .overview-open:hover {
+        opacity: 0.85;
+        text-decoration: underline;
+    }
+
+    .overview-grid {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+        gap: 0.75rem;
+    }
+
+    .overview-tile {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        min-height: 6.5rem;
+        padding: 0.85rem 0.9rem 1rem;
+        border: 1px solid var(--color-line);
+        border-radius: 0.35rem;
+        color: inherit;
+        text-decoration: none;
+        background: color-mix(in oklab, var(--color-bg) 80%, white);
+    }
+
+    .overview-tile:hover,
+    .overview-tile:focus-visible {
+        border-color: var(--color-accent);
+        outline: none;
+    }
+
+    .overview-tile.is-current {
+        border-color: var(--color-accent);
+        background: var(--color-wash);
+    }
+
+    .overview-num {
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-muted);
+    }
+
+    .overview-title {
+        font-family: var(--font-display);
+        font-size: 1.02rem;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+    }
+
     @media (max-width: 52rem) {
         .cards-3,
         .stat-grid,
@@ -548,7 +643,8 @@
 
 @media print {
     .chrome,
-    .progress {
+    .progress,
+    .overview {
         display: none;
     }
 

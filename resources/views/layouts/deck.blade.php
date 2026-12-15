@@ -24,5 +24,6 @@
 >
     <a class="skip-link" href="#slide">Skip to slide</a>
     @yield('body')
+    @include('slides.partials.overview')
 </body>
 </html>

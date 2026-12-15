@@ -11,6 +11,7 @@ const channel = typeof BroadcastChannel === 'undefined'
     : new BroadcastChannel(CHANNEL_NAME);
 
 let hopping = false;
+const overview = document.getElementById('overview');
 
 function pathFor(n) {
     return MODE === 'presenter' ? `/presenter/${n}` : `/slides/${n}`;
@@ -77,6 +78,32 @@ async function pull() {
     }
 }
 
+function overviewIsOpen() {
+    return document.body.classList.contains('is-overview');
+}
+
+function setOverview(open) {
+    document.body.classList.toggle('is-overview', open);
+
+    if (!(overview instanceof HTMLElement)) {
+        return;
+    }
+
+    overview.hidden = !open;
+
+    if (open) {
+        const current = overview.querySelector('[aria-current="page"]');
+
+        if (current instanceof HTMLElement) {
+            current.focus();
+        }
+    }
+}
+
+function toggleOverview() {
+    setOverview(!overviewIsOpen());
+}
+
 function go(url) {
     if (!url) {
         return;
@@ -110,7 +137,23 @@ channel?.addEventListener('message', (event) => {
 window.setInterval(pull, Number.isInteger(POLL_MS) && POLL_MS > 0 ? POLL_MS : 400);
 
 document.addEventListener('click', (event) => {
-    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    const target = event.target instanceof Element ? event.target : null;
+
+    if (target?.closest('[data-overview-toggle]')) {
+        event.preventDefault();
+        toggleOverview();
+
+        return;
+    }
+
+    if (target?.closest('[data-overview-close]') || target === overview) {
+        event.preventDefault();
+        setOverview(false);
+
+        return;
+    }
+
+    const link = target?.closest('a[href]');
 
     if (!(link instanceof HTMLAnchorElement)) {
         return;
@@ -118,9 +161,18 @@ document.addEventListener('click', (event) => {
 
     const n = slideFromUrl(link.href);
 
-    if (n) {
-        publish(n);
+    if (!n) {
+        return;
     }
+
+    if (link.hasAttribute('data-overview-slide') && n === CURRENT) {
+        event.preventDefault();
+        setOverview(false);
+
+        return;
+    }
+
+    publish(n);
 });
 
 document.addEventListener('keydown', (event) => {
@@ -136,6 +188,17 @@ document.addEventListener('keydown', (event) => {
         if (tag === 'INPUT' || tag === 'TEXTAREA' || target.isContentEditable) {
             return;
         }
+    }
+
+    if (event.key === 'Escape' || event.key === 'o' || event.key === 'O') {
+        event.preventDefault();
+        toggleOverview();
+
+        return;
+    }
+
+    if (overviewIsOpen()) {
+        return;
     }
 
     const prev = deck.dataset.prev ?? '';

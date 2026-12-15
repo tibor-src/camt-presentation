@@ -126,6 +126,29 @@ it('exposes the same slide-sync contract on audience and presenter views', funct
     }
 });
 
+it('renders an overview grid of every slide on audience and presenter views', function () {
+    $deck = app(Deck::class);
+    $audience = $this->get(route('slides.show', 1))->assertOk()->getContent();
+    $presenter = $this->get(route('slides.presenter', 1))->assertOk()->getContent();
+
+    foreach ([$audience, $presenter] as $html) {
+        expect($html)->toContain('id="overview"')
+            ->toContain('data-overview-toggle')
+            ->toContain('O overview');
+    }
+
+    foreach ($deck->slides as $slide) {
+        expect($audience)->toContain('data-overview-slide="'.$slide->number.'"')
+            ->toContain(e($slide->title))
+            ->toContain('href="'.route('slides.show', $slide->number).'"');
+
+        expect($presenter)->toContain('data-overview-slide="'.$slide->number.'"')
+            ->toContain('href="'.route('slides.presenter', $slide->number).'"');
+    }
+
+    expect(substr_count($audience, 'data-overview-slide="'))->toBe(39);
+});
+
 it('marks the appendix slide as appendix', function () {
     $this->get(route('slides.show', 39))
         ->assertOk()
