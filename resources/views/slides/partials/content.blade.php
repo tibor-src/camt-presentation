@@ -62,26 +62,19 @@
         @endforeach
         @break
 
-    @case('statement')
-        @php
-            $statementLines = [];
-            $leadIn = null;
-
-            foreach ([$title, ...$lines] as $line) {
-                if ($leadIn === null && strcasecmp($line, 'Why now') === 0) {
-                    $leadIn = $line;
-
-                    continue;
-                }
-
-                $statementLines[] = $line;
-            }
-        @endphp
-        @if ($leadIn)
-            <p class="eyebrow">{{ $leadIn }}</p>
+    @case('why-now')
+        <h1 class="display">{{ $title }}</h1>
+        @if (($lines[0] ?? '') !== '')
+            <h2 class="why-now-sub">{{ $lines[0] }}</h2>
         @endif
+        @foreach (array_slice($lines, 1) as $line)
+            <p class="lede">{{ $line }}</p>
+        @endforeach
+        @break
+
+    @case('statement')
         <h1 class="display statement">
-            @foreach ($statementLines as $line)
+            @foreach ([$title, ...$lines] as $line)
                 <span>{{ $line }}</span>
             @endforeach
         </h1>

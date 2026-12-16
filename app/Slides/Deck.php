@@ -152,11 +152,6 @@ final class Deck
         $title = ltrim($visible[0] ?? "Slide {$number}");
         $contentLines = array_slice($visible, 1);
 
-        if (strcasecmp($title, 'Why now') === 0 && $contentLines !== []) {
-            $title = $contentLines[0];
-            $contentLines = array_merge(['Why now'], array_slice($contentLines, 1));
-        }
-
         return new Slide(
             number: $number,
             inSlideshow: $inSlideshow,
@@ -169,27 +164,26 @@ final class Deck
 
     private static function layoutFor(int $number, string $title): string
     {
-        if (str_starts_with($title, 'Try this prompt')) {
-            return 'prompt';
+        if (strcasecmp($title, 'Why now') === 0) {
+            return 'why-now';
         }
 
         return match ($number) {
             1 => 'title',
             2 => 'about',
             3 => 'agenda',
-            4 => 'poll',
-            5 => 'statement',
-            6, 22 => 'numbered',
-            7 => 'verbs',
-            8, 13, 18, 36, 38, 43 => 'section',
+            4 => 'verbs',
+            6 => 'poll',
+            7, 21 => 'numbered',
+            8, 13, 29, 31, 36 => 'section',
             9 => 'timeline',
             10, 14 => 'pipeline',
-            11, 17, 21, 23, 33 => 'case',
+            11, 17, 20, 22, 26 => 'case',
             15 => 'spec',
-            16, 37 => 'steps',
-            25 => 'sdlc',
-            32 => 'hours',
-            44 => 'close',
+            16, 30 => 'steps',
+            24 => 'sdlc',
+            25 => 'hours',
+            37 => 'close',
             default => 'concepts',
         };
     }

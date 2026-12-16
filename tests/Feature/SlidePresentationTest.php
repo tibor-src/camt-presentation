@@ -36,7 +36,7 @@ it('does not expose a presenter audience switch on the public chrome', function 
 it('returns 200 for every slide and presenter route', function () {
     $deck = app(Deck::class);
 
-    expect($deck->count())->toBe(44);
+    expect($deck->count())->toBe(37);
 
     foreach ($deck->slides as $slide) {
         $this->get(route('slides.show', $slide->number))->assertOk();
@@ -46,26 +46,30 @@ it('returns 200 for every slide and presenter route', function () {
 
 it('returns 404 outside navigation bounds', function () {
     $this->get('/slides/0')->assertNotFound();
-    $this->get('/slides/45')->assertNotFound();
+    $this->get('/slides/38')->assertNotFound();
     $this->get('/presenter/0')->assertNotFound();
-    $this->get('/presenter/45')->assertNotFound();
+    $this->get('/presenter/38')->assertNotFound();
 });
 
-it('presents a two-hour agenda with one break', function () {
+it('presents a two-hour agenda without a break', function () {
     $this->get(route('slides.show', 3))
         ->assertOk()
         ->assertSee('Today, in 2 hours', false)
         ->assertSee('Live demos throughout', false)
         ->assertSee('FRD live, study', false)
+        ->assertSee('>01</time>', false)
+        ->assertSee('>Why now</span>', false)
         ->assertDontSee('break at 0:45', false)
+        ->assertDontSee('>0:09</time>', false)
         ->assertDontSee('Ideas, study', false)
         ->assertDontSee('Today, in 3 hours', false)
         ->assertDontSee('breaks at 0:57 and 1:55', false);
 
     $this->get(route('slides.presenter', 1))
         ->assertOk()
-        ->assertSee('Two hours, one break', false)
+        ->assertSee('Two hours.', false)
         ->assertSee('We build Space Invaders live from a written FRD', false)
+        ->assertDontSee('Two hours, one break', false)
         ->assertDontSee('You bring ideas and requirements', false)
         ->assertDontSee('Three hours, two breaks', false)
         ->assertDontSee('credits', false);
@@ -129,7 +133,7 @@ it('composes slide 2 as a stats grid with a small footer', function () {
 });
 
 it('shows the hours line in the audience view', function () {
-    $this->get(route('slides.show', 32))
+    $this->get(route('slides.show', 25))
         ->assertOk()
         ->assertSee('8h of work, often 2h with agents', false)
         ->assertDontSee('Speaker notes', false);
@@ -186,11 +190,11 @@ it('exposes first and last slide urls for Home and End', function () {
     $audience = $this->get(route('slides.show', 2))->assertOk()->getContent();
 
     expect($presenter)->toContain('data-first="'.route('slides.presenter', 1).'"')
-        ->and($presenter)->toContain('data-last="'.route('slides.presenter', 44).'"')
-        ->and($presenter)->toContain('href="'.route('slides.presenter', 44).'"')
+        ->and($presenter)->toContain('data-last="'.route('slides.presenter', 37).'"')
+        ->and($presenter)->toContain('href="'.route('slides.presenter', 37).'"')
         ->and($audience)->toContain('data-first="'.route('slides.show', 1).'"')
-        ->and($audience)->toContain('data-last="'.route('slides.show', 44).'"')
-        ->and($audience)->toContain('href="'.route('slides.show', 44).'"');
+        ->and($audience)->toContain('data-last="'.route('slides.show', 37).'"')
+        ->and($audience)->toContain('href="'.route('slides.show', 37).'"');
 
     $js = file_get_contents(resource_path('js/app.js'));
 
@@ -203,7 +207,7 @@ it('exposes first and last slide urls for Home and End', function () {
 });
 
 it('does not invent a next slide after the last slide', function () {
-    $this->get(route('slides.presenter', 44))
+    $this->get(route('slides.presenter', 37))
         ->assertOk()
         ->assertSee('Thank You', false)
         ->assertDontSee('Last slide.', false)
@@ -216,7 +220,7 @@ it('exposes empty prev/next urls at navigation bounds', function () {
     expect($first->getContent())->toContain('data-prev=""')
         ->and($first->getContent())->toContain('data-next="');
 
-    $last = $this->get(route('slides.show', 44))->assertOk();
+    $last = $this->get(route('slides.show', 37))->assertOk();
     expect($last->getContent())->toContain('data-next=""')
         ->and($last->getContent())->toContain('data-prev="');
 });
@@ -236,12 +240,12 @@ it('renders every visible line from the source deck on the matching slide', func
 });
 
 it('exposes the same slide-sync contract on audience and presenter views', function () {
-    $audience = $this->get(route('slides.show', 32))->assertOk();
-    $presenter = $this->get(route('slides.presenter', 32))->assertOk();
+    $audience = $this->get(route('slides.show', 25))->assertOk();
+    $presenter = $this->get(route('slides.presenter', 25))->assertOk();
 
     foreach ([$audience, $presenter] as $response) {
         expect($response->getContent())
-            ->toContain('data-slide="32"')
+            ->toContain('data-slide="25"')
             ->toContain('data-sync-storage="'.SlideSync::STORAGE_KEY.'"')
             ->toContain('data-sync-channel="'.SlideSync::CHANNEL.'"')
             ->toContain('data-sync-url="'.route('slides.sync.show').'"')
@@ -269,46 +273,49 @@ it('renders an overview grid of every slide on audience and presenter views', fu
             ->toContain('href="'.route('slides.presenter', $slide->number).'"');
     }
 
-    expect(substr_count($audience, 'data-overview-slide="'))->toBe(44);
+    expect(substr_count($audience, 'data-overview-slide="'))->toBe(37);
 });
 
 it('keeps Thank You as the last slide with a repo QR', function () {
     $deck = app(Deck::class);
 
-    expect($deck->find(44)?->title)->toBe('Thank You')
-        ->and($deck->find(44)?->layout)->toBe('close')
-        ->and($deck->last()->number)->toBe(44)
+    expect($deck->find(37)?->title)->toBe('Thank You')
+        ->and($deck->find(37)?->layout)->toBe('close')
+        ->and($deck->last()->number)->toBe(37)
         ->and($deck->last()->title)->toBe('Thank You');
 
-    $html = $this->get(route('slides.show', 44))->assertOk()->getContent();
+    $html = $this->get(route('slides.show', 37))->assertOk()->getContent();
 
     expect($html)->toContain('class="close-repo"')
-        ->and($html)->toMatch('/class="close-repo".*close-qr.*SCAN FOR THE REPO.*github\.com\/tibor-src\/camt-presentation.*The presentation PDF is in the repo\./s')
+        ->and($html)->toMatch('/class="close-repo".*close-qr.*SCAN FOR THE REPO.*github\.com\/tibor-src\/camt-presentation/s')
         ->and($html)->toContain('id="QRcode"')
         ->and($html)->toContain('SCAN FOR THE REPO')
+        ->and($html)->not->toContain('The presentation PDF is in the repo.')
         ->and($html)->not->toContain('Other focus options')
         ->and($html)->not->toContain('Last slide.')
         ->and($html)->not->toContain('Space Invaders spec');
 
     expect(file_get_contents(resource_path('css/app.css')))->toContain('clamp(16rem, 32vw, 24rem)');
 
-    $this->get(route('slides.presenter', 44))
+    $this->get(route('slides.presenter', 37))
         ->assertOk()
-        ->assertSee('Say: Thank you, Dr. Pree, and thank you to the department.', false)
-        ->assertSee('Say: The Space Invaders FRD is in the repo as prompts/SPEC.md.', false)
+        ->assertSee('Thank you, Dr. Pree, and thank you to the department.', false)
+        ->assertSee('The Space Invaders FRD is in the repo as prompts/SPEC.md.', false)
+        ->assertDontSee('Say: ', false)
+        ->assertDontSee('presentation PDF', false)
         ->assertDontSee('an appendix FRD you can photograph', false)
         ->assertDontSee('Thank Dr. Pree and the department.', false)
         ->assertDontSee('Last slide.', false);
 });
 
 it('applies the 15 Dec improvement list on the changed slides', function () {
-    $this->get(route('slides.show', 6))
+    $this->get(route('slides.show', 7))
         ->assertOk()
         ->assertSee('A mistake becomes a check', false)
         ->assertSee('Lint, types, tests, CI', false)
         ->assertDontSee('An AI software factory', false);
 
-    $this->get(route('slides.presenter', 6))
+    $this->get(route('slides.presenter', 7))
         ->assertOk()
         ->assertSee('Your agents should never make the same error twice.', false)
         ->assertSee('meaningless weasel word', false);
@@ -333,70 +340,70 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
         ->assertSee('Plan Mode questions, then the editable plan', false)
         ->assertSee('Evidence per acceptance criterion', false);
 
-    $this->get(route('slides.show', 19))
+    $this->get(route('slides.show', 18))
         ->assertOk()
         ->assertSee('Review evidence, not every diff line: videos, screenshots, test output.', false);
 
-    $this->get(route('slides.presenter', 19))
+    $this->get(route('slides.presenter', 18))
         ->assertOk()
         ->assertSee('our code review process has now really shrunk into looking at verification artifacts instead.', false);
 
-    $this->get(route('slides.show', 20))
+    $this->get(route('slides.show', 19))
         ->assertOk()
         ->assertSee('Guessing a fix', false)
         ->assertSee('A band-aid copied later', false);
 
-    $this->get(route('slides.presenter', 20))
+    $this->get(route('slides.presenter', 19))
         ->assertOk()
         ->assertSee('what seems like a harmless bandaid may lead to that pattern being copied by the next agent.', false);
 
-    $this->get(route('slides.show', 21))
+    $this->get(route('slides.show', 20))
         ->assertOk()
         ->assertSee('reproduce, logs, then a check', false);
 
-    $this->get(route('slides.show', 22))
+    $this->get(route('slides.show', 21))
         ->assertOk()
         ->assertSee('Mechanical gates: hooks, permissions, CI', false)
         ->assertSee('First-pass: Agent Review or Bugbot', false);
 
-    $this->get(route('slides.show', 23))
+    $this->get(route('slides.show', 22))
         ->assertOk()
         ->assertSee('Separate worktrees (or cloud VMs)', false)
         ->assertSee('A strong model on the plan, cheaper models on subtasks', false);
 
-    $this->get(route('slides.show', 24))
+    $this->get(route('slides.show', 23))
         ->assertOk()
         ->assertSee('Lauren Tan: agents made these old SE ideas cheap again.', false);
 
-    $this->get(route('slides.show', 25))
+    $this->get(route('slides.show', 24))
         ->assertOk()
         ->assertSee('Agent Review, Bugbot, then a human decides', false)
         ->assertSee('automations and Grok Bot as the outer loop', false);
 
-    $this->get(route('slides.show', 32))
+    $this->get(route('slides.show', 25))
         ->assertOk()
         ->assertSee('8h of work, often 2h with agents', false)
         ->assertDontSee('the time you gain depends on how much verification you still do', false);
 
-    $this->get(route('slides.presenter', 32))
+    $this->get(route('slides.presenter', 25))
         ->assertOk()
         ->assertSee('the time you gain depends on how much verification you still do', false);
 
-    $this->get(route('slides.show', 34))
+    $this->get(route('slides.show', 27))
         ->assertOk()
         ->assertSee('cost tokens on every run; lint and types are cheaper', false)
         ->assertSee('$260 in tokens', false);
 
-    $this->get(route('slides.presenter', 34))
+    $this->get(route('slides.presenter', 27))
         ->assertOk()
         ->assertSee('I had estimated it would take 1-2 weeks, but was able to finish the migration in three days with $260 in tokens and hundreds of agents.', false);
 
-    $this->get(route('slides.show', 36))
+    $this->get(route('slides.show', 29))
         ->assertOk()
         ->assertSee('Space Invaders, live', false)
         ->assertDontSee('Bring one idea', false);
 
-    $this->get(route('slides.show', 37))
+    $this->get(route('slides.show', 30))
         ->assertOk()
         ->assertSee('The FRD, built live', false)
         ->assertSee('Open prompts/SPEC.md', false)
@@ -405,20 +412,20 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
         ->assertDontSee('The agent asks clarifying questions; we shape the spec', false)
         ->assertDontSee('The room picks one or two', false);
 
-    $this->get(route('slides.show', 39))
+    $this->get(route('slides.show', 32))
         ->assertOk()
         ->assertSee('The agent asks clarifying questions. You still have to know enough.', false)
         ->assertSee('Generation is cheap. Judgment takes study.', false);
 
-    $this->get(route('slides.show', 40))
+    $this->get(route('slides.show', 33))
         ->assertOk()
         ->assertSee('Build something you are excited about; learn the fundamental when you hit a roadblock', false);
 
-    $this->get(route('slides.presenter', 40))
+    $this->get(route('slides.presenter', 33))
         ->assertOk()
         ->assertSee('first help them build something they are excited about', false);
 
-    $this->get(route('slides.show', 41))
+    $this->get(route('slides.show', 34))
         ->assertOk()
         ->assertSee('Spec template', false)
         ->assertSee('Review checklist', false)
@@ -426,7 +433,7 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
         ->assertDontSee('Research ideas', false)
         ->assertDontSee('Co-op and first job', false);
 
-    $this->get(route('slides.show', 42))
+    $this->get(route('slides.show', 35))
         ->assertOk()
         ->assertSee('one page, plus a definition-of-done column', false)
         ->assertSee('A correction becomes a check', false)
@@ -472,7 +479,7 @@ it('uses Space Invaders examples instead of a CSV export or student search', fun
         ->assertSee('three-lives spec as backup', false)
         ->assertDontSee('CSV export spec', false);
 
-    $this->get(route('slides.presenter', 19))
+    $this->get(route('slides.presenter', 18))
         ->assertOk()
         ->assertSee('a test that only asserts the HUD element exists', false)
         ->assertDontSee('CSV file exists', false);
@@ -486,35 +493,25 @@ it('uses Space Invaders examples instead of a CSV export or student search', fun
         ->not->toContain('Space Invaders spec (1/6)')
         ->not->toContain('## Slide 45');
 
-    $this->get(route('slides.show', 37))
+    $this->get(route('slides.show', 30))
         ->assertOk()
         ->assertSee('Open prompts/SPEC.md', false)
         ->assertSee('Paste it into Grok Build', false);
 
-    $this->get(route('slides.show', 45))->assertNotFound();
+    $this->get(route('slides.show', 38))->assertNotFound();
 });
 
-it('shows Eric Zakariasson SDLC prompt in full after the SDLC slide', function () {
+it('does not keep the Eric Zakariasson SDLC prompt on the deck', function () {
+    $this->get(route('slides.show', 24))
+        ->assertOk()
+        ->assertSee('What agents can do across the SDLC', false)
+        ->assertDontSee('Try this prompt', false);
+
     $this->get(route('slides.show', 26))
         ->assertOk()
-        ->assertSee('Try this prompt (1/6)', false)
-        ->assertSee('Eric Zakariasson · 14 Dec 2026', false)
-        ->assertSee('without requiring a human to babysit every attempt.', false)
-        ->assertSee('(`AGENTS.md`, `.cursor/rules`, `CLAUDE.md`, etc.)', false);
-
-    $this->get(route('slides.presenter', 26))
-        ->assertOk()
-        ->assertSee('https://x.com/ericzakariasson/status/2132605256504955043', false)
-        ->assertSee('https://x.com/build/status/2132587857533690062', false);
-
-    $this->get(route('slides.show', 31))
-        ->assertOk()
-        ->assertSee('Try this prompt (6/6)', false)
-        ->assertSee('Present a concise, file-referenced report covering sections 1 to 5, ending with a prioritized shortlist of the top 3 to 5 concrete tasks to execute first (ordered by leverage vs. effort), and ask which slice to start on unless my mode above says to proceed.', false);
-
-    $this->get(route('slides.show', 30))
-        ->assertOk()
-        ->assertSee('  - A triage-to-evidence loop that ingests bug or feedback reports, has an agent reproduce them via the verification harness, proposes a fix with reviewable evidence, and checks post-release signals.', false);
+        ->assertSee('Case 5: coding from Grok Bot', false)
+        ->assertDontSee('Try this prompt (1/6)', false)
+        ->assertDontSee('Eric Zakariasson · 14 Dec 2026', false);
 });
 
 it('drops the three-minute walk cue from the AI history notes', function () {
@@ -529,28 +526,30 @@ it('drops the three-minute walk cue from the AI history notes', function () {
         ->assertDontSee('Walk left to right, one sentence each. Keep it to three minutes.', false);
 });
 
-it('frames the cheap-generation slide with a Why now lead-in', function () {
+it('renders Why now as a three-level heading on slide 5', function () {
     $html = $this->get(route('slides.show', 5))->assertOk()->getContent();
 
     expect($html)
-        ->toContain('class="eyebrow"')
-        ->toContain('>Why now</p>')
-        ->toContain('>Generation is cheap.</span>')
-        ->toContain('>Judgment is scarce.</span>')
-        ->toContain('>And so is your token budget.</span>');
-
-    expect($html)->not->toMatch('/<h1 class="display statement">\s*<span>Why now<\/span>/');
+        ->toContain('>Why now</h1>')
+        ->toContain('class="why-now-sub"')
+        ->toContain('>Generation is cheap. Judgment is scarce.</h2>')
+        ->toContain('>And so is your token budget.</p>')
+        ->not->toContain('class="eyebrow">Why now')
+        ->not->toContain('class="display statement"');
 });
 
-it('points the agenda Why now bullet at 0:09', function () {
+it('numbers agenda items without clock times', function () {
     $this->get(route('slides.show', 3))
         ->assertOk()
-        ->assertSee('>0:09</time>', false)
+        ->assertSee('>01</time>', false)
         ->assertSee('>Why now</span>', false)
+        ->assertSee('>02</time>', false)
+        ->assertSee('>Language in, code out</span>', false)
+        ->assertDontSee('>0:09</time>', false)
         ->assertDontSee('>0:00</time>', false);
 });
 
-it('keeps agenda on slide 3 and the poll on slide 4', function () {
+it('keeps agenda, goals, Why now, and the poll in opening order', function () {
     $this->get(route('slides.presenter', 2))
         ->assertOk()
         ->assertSee('Transition: Here is the plan for today.', false);
@@ -558,12 +557,21 @@ it('keeps agenda on slide 3 and the poll on slide 4', function () {
     $this->get(route('slides.presenter', 3))
         ->assertOk()
         ->assertSee('0:04-0:06 | Agenda', false)
-        ->assertSee('Transition: Now I want to know who is in the room.', false)
+        ->assertSee('Transition: By the end of today, you should be able to do six things.', false)
         ->assertDontSee('0:07-0:09 | Agenda', false);
 
     $this->get(route('slides.presenter', 4))
         ->assertOk()
-        ->assertSee('0:06-0:09 | Quick poll: hands up', false)
+        ->assertSee('By the end, you can', false)
         ->assertSee('Transition: Why now?', false)
         ->assertDontSee('Transition: Here is the plan for today.', false);
+
+    $this->get(route('slides.presenter', 5))
+        ->assertOk()
+        ->assertSee('Transition: Now I want to know who is in the room.', false);
+
+    $this->get(route('slides.presenter', 6))
+        ->assertOk()
+        ->assertSee('0:06-0:09 | Quick poll: hands up', false)
+        ->assertSee('Transition: So what does a software engineer need now?', false);
 });
