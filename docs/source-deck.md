@@ -53,11 +53,11 @@ Verify + supervise
 05
 SDLC + cost
 06
-FRD live, study + Q&A
+Study + Q&A
 Live demos throughout
 
 Speaker notes:
-Six blocks. Why now. Language in, code out: a short history of AI, and how the NLP you study powers coding agents. The loop, with your input. Then verify and supervise. Then the SDLC and cost. Then we implement Space Invaders live from the FRD, how to study in the AI age, and Q&A.
+Six blocks. Why now. Language in, code out: a short history of AI, and how the NLP you study powers coding agents. The loop, with your input. Then verify and supervise. Then the SDLC and cost. Then how to study in the AI age, and Q&A.
 The live demos are spread through the whole session, not saved for the end. I run them on this machine. You will not need AI tools today.
 Transition: By the end of today, you should be able to do six things.
 
