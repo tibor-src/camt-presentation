@@ -110,7 +110,10 @@ it('says 25 talks on slide 2', function () {
     $this->get(route('slides.presenter', 2))
         ->assertOk()
         ->assertSee('25 talks,....', false)
-        ->assertSee('Since then I have done 25 talks,....', false)
+        ->assertSee('and I have coded exclusively with AI for the last 3.', false)
+        ->assertDontSee('and I have coded with AI for the last 3.', false)
+        ->assertSee('From 2000 to 2005 I taught programming in Austria. Since then I have done 25 talks, presentations and Q&amp;As sessions.', false)
+        ->assertDontSee('as a trainer in Austria', false)
         ->assertDontSee('Keep it short.', false);
 });
 
