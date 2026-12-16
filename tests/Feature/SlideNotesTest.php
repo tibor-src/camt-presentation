@@ -58,7 +58,9 @@ it('does not start speaker notes with a timing marker or a repeated title', func
     }
 
     expect($deck->find(3)?->notes)
-        ->toStartWith('Seven blocks.')
+        ->toStartWith('Six blocks.')
+        ->not->toContain('Seven blocks.')
+        ->not->toContain('Cost of AI agents')
         ->not->toContain('0:04-0:06 | Agenda')
         ->and($deck->find(1)?->notes)->toStartWith('Hello everyone.')
         ->and($deck->find(31)?->notes)->toContain('1:29-1:31 Open prompts/SPEC.md');

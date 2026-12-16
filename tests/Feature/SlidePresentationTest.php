@@ -607,11 +607,17 @@ it('numbers agenda items without clock times', function () {
         ->assertSee('>01</time>', false)
         ->assertSee('>Why now</span>', false)
         ->assertSee('>02</time>', false)
-        ->assertSee('>Cost of AI agents</span>', false)
-        ->assertSee('>03</time>', false)
         ->assertSee('>Language in, code out</span>', false)
-        ->assertSee('>07</time>', false)
+        ->assertSee('>03</time>', false)
+        ->assertSee('>The loop + your input</span>', false)
+        ->assertSee('>04</time>', false)
+        ->assertSee('>Verify + supervise</span>', false)
+        ->assertSee('>05</time>', false)
+        ->assertSee('>SDLC + cost</span>', false)
+        ->assertSee('>06</time>', false)
         ->assertSee('>FRD live, study + Q&amp;A</span>', false)
+        ->assertDontSee('<span>Cost of AI agents</span>', false)
+        ->assertDontSee('>07</time>', false)
         ->assertDontSee('>0:09</time>', false)
         ->assertDontSee('>0:00</time>', false);
 });
@@ -624,7 +630,9 @@ it('keeps agenda, goals, Why now, cost, and the poll in opening order', function
     $this->get(route('slides.presenter', 3))
         ->assertOk()
         ->assertDontSee('0:04-0:06 | Agenda', false)
-        ->assertSee('Seven blocks.', false)
+        ->assertSee('Six blocks.', false)
+        ->assertDontSee('Seven blocks.', false)
+        ->assertDontSee('Cost of AI agents.', false)
         ->assertSee('Transition: By the end of today, you should be able to do six things.', false)
         ->assertDontSee('0:07-0:09 | Agenda', false);
 

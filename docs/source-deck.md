@@ -45,21 +45,19 @@ Today, in 2 hours
 01
 Why now
 02
-Cost of AI agents
-03
 Language in, code out
-04
+03
 The loop + your input
-05
+04
 Verify + supervise
-06
+05
 SDLC + cost
-07
+06
 FRD live, study + Q&A
 Live demos throughout
 
 Speaker notes:
-Seven blocks. Why now. Cost of AI agents. Language in, code out: a short history of AI, and how the NLP you study powers coding agents. The loop, with your input. Then verify and supervise. Then the SDLC and cost. Then we implement Space Invaders live from the FRD, how to study in the AI age, and Q&A.
+Six blocks. Why now. Language in, code out: a short history of AI, and how the NLP you study powers coding agents. The loop, with your input. Then verify and supervise. Then the SDLC and cost. Then we implement Space Invaders live from the FRD, how to study in the AI age, and Q&A.
 The live demos are spread through the whole session, not saved for the end. I run them on this machine. You will not need AI tools today.
 Transition: By the end of today, you should be able to do six things.
 
