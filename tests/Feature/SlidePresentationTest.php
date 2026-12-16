@@ -424,9 +424,10 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
     $css = file_get_contents(resource_path('css/app.css'));
     expect($css)
         ->toContain('.slide.layout-case-tour .card')
-        ->toContain('border-radius: 1.7rem 0.45rem 1.25rem 0.7rem')
-        ->toContain('border-radius: 0.55rem 1.65rem 0.5rem 1.4rem')
-        ->toContain('border-radius: 1.35rem 0.6rem 1.7rem 0.4rem')
+        ->toMatch('/\.slide\.layout-case-tour \.card \{[^}]*border-radius: 0\.9rem/s')
+        ->not->toContain('border-radius: 1.7rem 0.45rem 1.25rem 0.7rem')
+        ->not->toContain('border-radius: 0.55rem 1.65rem 0.5rem 1.4rem')
+        ->not->toContain('border-radius: 1.35rem 0.6rem 1.7rem 0.4rem')
         ->toContain('border-radius: 80% 20% 80% 20% / 60% 40% 60% 40%')
         ->toMatch('/\.slide\.layout-case-tour \.card h2 \{[^}]*font-size: clamp\(1\.35rem, 2\.5vw, 1\.9rem\)/s')
         ->toMatch('/\.slide\.layout-case-tour \.card::before \{[^}]*background: var\(--color-accent\)/s');
@@ -437,8 +438,9 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
         ->assertDontSee('>Your prompt is natural language</h1>', false);
 
     expect($css)
-        ->toMatch('/\.pipeline > li:not\(\.pipeline-arrow\) \{[^}]*border-radius: 0\.35rem/s')
+        ->toMatch('/\.pipeline > li:not\(\.pipeline-arrow\) \{[^}]*border-radius: 0\.9rem/s')
         ->toMatch('/\.slide\.layout-pipeline-coding \.pipeline > li:not\(\.pipeline-arrow\) \{[^}]*border-radius: 0\.9rem/s')
+        ->not->toMatch('/\.pipeline > li:not\(\.pipeline-arrow\) \{[^}]*border-radius: 0\.35rem/s')
         ->not->toMatch('/\.slide\.layout-pipeline-coding \.pipeline > li:not\(\.pipeline-arrow\) \{[^}]*border-radius: 0\.35rem/s');
 
     $this->get(route('slides.show', 15))
@@ -798,4 +800,50 @@ it('renders cost of AI agents as three card tables', function () {
         ->toContain('my own estimate, not a web source')
         ->not->toContain('Grok Build is included')
         ->not->toContain('Say: ');
+});
+
+it('rounds every box and card to 0.9rem and leaves pills as 999px', function () {
+    $css = file_get_contents(resource_path('css/app.css'));
+
+    expect($css)
+        ->toMatch('/\.close-qr svg \{[^}]*border-radius: 0\.9rem/s')
+        ->toMatch('/\.slide\.layout-case-tour \.card \{[^}]*border-radius: 0\.9rem/s')
+        ->toMatch('/\.pipeline > li:not\(\.pipeline-arrow\) \{[^}]*border-radius: 0\.9rem/s')
+        ->toMatch('/\.slide\.layout-pipeline-coding \.pipeline > li:not\(\.pipeline-arrow\) \{[^}]*border-radius: 0\.9rem/s')
+        ->toMatch('/\.presenter-current,\s*\n\s*\.presenter-upcoming \{[^}]*border-radius: 0\.9rem/s')
+        ->toMatch('/\.overview-tile \{[^}]*border-radius: 0\.9rem/s')
+        ->toMatch('/\.badge \{[^}]*border-radius: 999px/s')
+        ->toMatch('/\.plain-list li::before \{[^}]*border-radius: 999px/s')
+        ->toMatch('/\.slide\.layout-case-tour \.card::after \{[^}]*border-radius: 999px/s')
+        ->not->toContain('border-radius: 0.3rem')
+        ->not->toContain('border-radius: 0.35rem')
+        ->not->toContain('border-radius: 0.4rem')
+        ->not->toContain('border-radius: 1.7rem 0.45rem 1.25rem 0.7rem');
+
+    $this->get(route('slides.show', 10))
+        ->assertOk()
+        ->assertSee('class="slide layout-pipeline"', false);
+    $this->get(route('slides.presenter', 10))
+        ->assertOk()
+        ->assertSee('class="presenter-current"', false)
+        ->assertSee('class="slide is-preview layout-pipeline"', false);
+    $this->get(route('slides.show', 11))
+        ->assertOk()
+        ->assertSee('class="slide layout-pipeline-coding"', false);
+    $this->get(route('slides.show', 12))
+        ->assertOk()
+        ->assertSee('class="slide layout-case-tour"', false);
+    $this->get(route('slides.show', 15))
+        ->assertOk()
+        ->assertSee('class="slide layout-pipeline"', false);
+    $this->get(route('slides.show', 39))
+        ->assertOk()
+        ->assertSee('class="slide layout-close"', false)
+        ->assertSee('class="close-qr"', false);
+
+    expect(app(SlidePdfExporter::class)->html())
+        ->toContain('class="slide layout-pipeline"')
+        ->toContain('class="slide layout-pipeline-coding"')
+        ->toContain('class="slide layout-case-tour"')
+        ->toContain('class="slide layout-close"');
 });
