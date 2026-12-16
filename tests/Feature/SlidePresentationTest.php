@@ -327,55 +327,55 @@ it('keeps Thank You as the last slide with a repo QR', function () {
 });
 
 it('applies the 15 Dec improvement list on the changed slides', function () {
-    $this->get(route('slides.show', 7))
+    $this->get(route('slides.show', 20))
         ->assertOk()
         ->assertSee('A mistake becomes a check', false)
         ->assertSee('Lint, types, tests, CI', false)
         ->assertDontSee('An AI software factory', false);
 
-    $this->get(route('slides.presenter', 7))
+    $this->get(route('slides.presenter', 20))
         ->assertOk()
         ->assertSee('Your agents should never make the same error twice.', false)
         ->assertSee('meaningless weasel word', false);
 
-    $this->get(route('slides.show', 10))
+    $this->get(route('slides.show', 9))
         ->assertOk()
         ->assertSee('files, plan, AGENTS.md', false)
         ->assertSee('Agents copy whatever patterns are already in the codebase.', false);
 
-    $this->get(route('slides.show', 14))
+    $this->get(route('slides.show', 13))
         ->assertOk()
         ->assertSee('Spec → plan → agents → review → ship', false)
         ->assertSee('Plan Mode: questions, then an editable plan', false);
 
-    $this->get(route('slides.show', 15))
+    $this->get(route('slides.show', 14))
         ->assertOk()
         ->assertSee('a check the agent can run and score', false)
         ->assertSee('a QA screenshot shows the HUD matching remaining lives', false);
 
-    $this->get(route('slides.show', 17))
+    $this->get(route('slides.show', 16))
         ->assertOk()
         ->assertSee('Plan Mode questions, then the editable plan', false)
         ->assertSee('Evidence per acceptance criterion', false);
 
-    $this->get(route('slides.show', 18))
+    $this->get(route('slides.show', 17))
         ->assertOk()
         ->assertSee('Review evidence, not every diff line: videos, screenshots, test output.', false);
 
-    $this->get(route('slides.presenter', 18))
+    $this->get(route('slides.presenter', 17))
         ->assertOk()
         ->assertSee('our code review process has now really shrunk into looking at verification artifacts instead.', false);
 
-    $this->get(route('slides.show', 19))
+    $this->get(route('slides.show', 18))
         ->assertOk()
         ->assertSee('Guessing a fix', false)
         ->assertSee('A band-aid copied later', false);
 
-    $this->get(route('slides.presenter', 19))
+    $this->get(route('slides.presenter', 18))
         ->assertOk()
         ->assertSee('what seems like a harmless bandaid may lead to that pattern being copied by the next agent.', false);
 
-    $this->get(route('slides.show', 20))
+    $this->get(route('slides.show', 19))
         ->assertOk()
         ->assertSee('reproduce, logs, then a check', false);
 
@@ -469,35 +469,35 @@ it('uses Space Invaders examples instead of a CSV export or student search', fun
         ->not->toContain('Add a search feature')
         ->not->toContain('Sort the students');
 
-    $this->get(route('slides.show', 12))
+    $this->get(route('slides.show', 11))
         ->assertOk()
         ->assertSee('Make the aliens faster.', false)
         ->assertDontSee('Sort the students.', false);
 
-    $this->get(route('slides.presenter', 12))
+    $this->get(route('slides.presenter', 11))
         ->assertOk()
         ->assertSee('Make the aliens faster.', false);
 
-    $this->get(route('slides.show', 15))
+    $this->get(route('slides.show', 14))
         ->assertOk()
         ->assertSee('add three lives to Space Invaders', false)
         ->assertDontSee('CSV export', false);
 
-    $this->get(route('slides.show', 16))
+    $this->get(route('slides.show', 15))
         ->assertOk()
         ->assertSee('Add a score to Space Invaders.', false)
         ->assertDontSee('student app', false);
 
-    $this->get(route('slides.presenter', 16))
+    $this->get(route('slides.presenter', 15))
         ->assertOk()
         ->assertSee('score for what? per alien type?', false);
 
-    $this->get(route('slides.presenter', 17))
+    $this->get(route('slides.presenter', 16))
         ->assertOk()
         ->assertSee('three-lives spec as backup', false)
         ->assertDontSee('CSV export spec', false);
 
-    $this->get(route('slides.presenter', 18))
+    $this->get(route('slides.presenter', 17))
         ->assertOk()
         ->assertSee('a test that only asserts the HUD element exists', false)
         ->assertDontSee('CSV file exists', false);
@@ -533,7 +533,7 @@ it('does not keep the Eric Zakariasson SDLC prompt on the deck', function () {
 });
 
 it('drops the three-minute walk cue from the AI history notes', function () {
-    $this->get(route('slides.presenter', 9))
+    $this->get(route('slides.presenter', 8))
         ->assertOk()
         ->assertSee('0:13-0:16 | A brief history of AI', false)
         ->assertSee('1956: the Dartmouth workshop', false)
@@ -609,5 +609,5 @@ it('keeps agenda, goals, Why now, and the poll in opening order', function () {
     $this->get(route('slides.presenter', 6))
         ->assertOk()
         ->assertSee('0:06-0:09 | Quick poll: hands up', false)
-        ->assertSee('Transition: So what does a software engineer need now?', false);
+        ->assertSee('Transition: Let us start with the part that connects to this course: language.', false);
 });

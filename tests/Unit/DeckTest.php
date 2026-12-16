@@ -24,7 +24,11 @@ it('loads 37 talk slides ending on Thank You', function () {
             'And so is your token budget.',
         ])
         ->and($deck->find(6)?->title)->toBe('Quick poll: hands up')
-        ->and($deck->find(7)?->title)->toBe('What SE')
+        ->and($deck->find(7)?->title)->toBe('Language in, code out')
+        ->and($deck->find(19)?->title)->toBe('Case 3: failure and recovery')
+        ->and($deck->find(20)?->title)->toBe('What SE')
+        ->and($deck->find(20)?->layout)->toBe('numbered')
+        ->and($deck->find(21)?->title)->toBe('In the')
         ->and($deck->find(25)?->title)->toBe('8h of work, often 2h with agents')
         ->and($deck->find(29)?->title)->toBe('Space Invaders, live')
         ->and($deck->find(29)?->layout)->toBe('section')

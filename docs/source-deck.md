@@ -113,30 +113,9 @@ Hands up if you have used a coding AI agent, one that edits code in your project
 Hands up if you use a chat AI assistant, for study or for code questions.
 Which ones? Call out the names.
 No wrong answers. This tells me how to pitch today.
-Transition: So what does a software engineer need now?
-
-## Slide 7
-What SE
-needs now
-[image: Grok-Bot-Edge-blue.png]
-01
-Limits of AI
-02
-Foundations still apply
-03
-A mistake becomes a check
-04
-Lint, types, tests, CI
-
-Speaker notes:
-0:12-0:15 | What SE needs now
-01 Limits of AI: what models invent, omit, or overstate.
-02 Foundations still apply: requirements, verification and validation, testing, process, QA, project management. What you learned in four years is not obsolete. It is the bottleneck now.
-03 A caught mistake becomes a check, not a comment. Lee Robinson: "Your agents should never make the same error twice." (https://x.com/leerob/status/2129232421195555192)
-04 Lauren Tan calls "software factory" a "meaningless weasel word" and asks for concrete techniques instead (https://x.com/poteto/status/2130046873268334977): lint, types, tests, CI, architecture you own.
 Transition: Let us start with the part that connects to this course: language.
 
-## Slide 8
+## Slide 7
 Language in, code out
 [image: Cloud-with-alpha.gif]
 
@@ -145,7 +124,7 @@ Speaker notes:
 You are in an NLP in Software Engineering course. A coding agent is NLP applied to software engineering. Everything starts as language.
 Transition: First, two minutes on how we got here.
 
-## Slide 9
+## Slide 8
 A brief history of AI
 1956
 AI gets a name
@@ -173,7 +152,7 @@ Key line: from rules, to learning from data, to language models that act. Each s
 Ask: Who here has heard of ELIZA?
 Transition: So how does a coding agent actually work?
 
-## Slide 10
+## Slide 9
 How a coding agent works
 Your words
 prompt, spec, project rules
@@ -201,7 +180,7 @@ Diff: what comes back for you to review.
 Key line: agents copy whatever patterns are already in the codebase. If a workaround is in the tree, the next agent treats it as the pattern.
 Transition: Let me show you that pipeline on a real screen.
 
-## Slide 11
+## Slide 10
 Case 1: a tour of Grok Build
 The case
 first look at the workspace
@@ -228,7 +207,7 @@ Keep it to five minutes, then back to the slides.
 [SCREENSHOT: Grok Build main window] Tibor adds a screenshot to the slide before the day.
 Transition: Back to the slides. Your prompt is natural language, with all the problems you study in this course.
 
-## Slide 12
+## Slide 11
 Your prompt is natural language
 Ambiguity
 "Make the aliens faster." All of them? After which wave? Player shots too?
@@ -248,7 +227,7 @@ Key line: a spec turns language into checkable requirements.
 Ask: Give me another one-sentence request that an agent would misread.
 Transition: That brings us to the loop.
 
-## Slide 13
+## Slide 12
 The loop
 [image: Cloud-with-alpha.gif]
 
@@ -256,7 +235,7 @@ Speaker notes:
 0:24-0:25 | Section: The loop
 Four words to remember from today: spec, plan, verify, ship.
 
-## Slide 14
+## Slide 13
 Spec → plan → agents → review → ship
 Spec
 scope, constraints, acceptance criteria
@@ -281,7 +260,7 @@ Key line: a human at every gate. The agent can run the loop fast. It cannot own 
 Ask: In your senior project, where is the human gate? Before or after the merge?
 Transition: First gate: the spec.
 
-## Slide 15
+## Slide 14
 A task spec is a requirement
 Scope
 what is in, what is out
@@ -303,7 +282,7 @@ If I cannot write a check the agent can score, I am not ready to delegate.
 Ask: What is missing?
 Transition: Now I need your help.
 
-## Slide 16
+## Slide 15
 Your input: vague to verifiable
 "Add a score to Space Invaders."
 1
@@ -323,7 +302,7 @@ Then you critique: what would an agent still guess?
 You just did manual ambiguity detection on a requirement.
 Transition: Now let us give your spec to an agent.
 
-## Slide 17
+## Slide 16
 Case 2: spec to code and tests
 The case
 one task, one agent
@@ -351,7 +330,7 @@ SDLC: specs, coding, testing.
 [SCREENSHOT: Grok Build agent panel] Tibor adds before the day.
 Transition: We restart with verification.
 
-## Slide 18
+## Slide 17
 Verification and validation
 Verification
 Did we build it right?
@@ -367,7 +346,7 @@ Review is looking at verification evidence, not every line of the diff. Lauren T
 Example: a test that only asserts the HUD element exists. It passes and says nothing about remaining lives.
 Transition: Where the loop breaks.
 
-## Slide 19
+## Slide 18
 Where it breaks
 Intent drift
 Checkpoint: re-read the spec against the diff
@@ -392,7 +371,7 @@ False confidence is fluent language without grounding. The text sounds right; th
 Ask: Which of these have you seen already?
 Transition: Let me show you one live, and how I recover.
 
-## Slide 20
+## Slide 19
 Case 3: failure and recovery
 The case
 the agent gets it wrong
@@ -417,6 +396,27 @@ Live steps:
 Demo cue: a test that blocks a repeated mistake.
 SDLC: testing, review.
 [SCREENSHOT: Grok Build failing test] Tibor adds before the day.
+Transition: So what does a software engineer need now?
+
+## Slide 20
+What SE
+needs now
+[image: Grok-Bot-Edge-blue.png]
+01
+Limits of AI
+02
+Foundations still apply
+03
+A mistake becomes a check
+04
+Lint, types, tests, CI
+
+Speaker notes:
+0:12-0:15 | What SE needs now
+01 Limits of AI: what models invent, omit, or overstate.
+02 Foundations still apply: requirements, verification and validation, testing, process, QA, project management. What you learned in four years is not obsolete. It is the bottleneck now.
+03 A caught mistake becomes a check, not a comment. Lee Robinson: "Your agents should never make the same error twice." (https://x.com/leerob/status/2129232421195555192)
+04 Lauren Tan calls "software factory" a "meaningless weasel word" and asks for concrete techniques instead (https://x.com/poteto/status/2130046873268334977): lint, types, tests, CI, architecture you own.
 Transition: How do I catch these early? By supervising, not spectating.
 
 ## Slide 21

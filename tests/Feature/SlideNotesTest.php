@@ -4,7 +4,7 @@ use App\Slides\Deck;
 
 it('writes presenter notes as spoken lines rather than action cues', function () {
     $deck = app(Deck::class);
-    $demoSlides = [11, 17, 20, 22, 26];
+    $demoSlides = [10, 16, 19, 22, 26];
 
     foreach ($deck->slides as $slide) {
         expect($slide->notes)
@@ -50,7 +50,7 @@ it('keeps screenshot placeholders on case slide bodies', function () {
     $source = file_get_contents(base_path('docs/source-deck.md'));
     $deck = app(Deck::class);
 
-    foreach ([11, 17, 20, 22, 26] as $number) {
+    foreach ([10, 16, 19, 22, 26] as $number) {
         $chunk = str($source)->after("## Slide {$number}\n")->before('## Slide '.($number + 1))->toString();
         $body = str($chunk)->before('Speaker notes:')->toString();
 
