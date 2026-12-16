@@ -85,6 +85,13 @@ it('loads 39 talk slides ending on Thank You', function () {
         ])
         ->and($deck->find(12)?->pairs())->toHaveCount(3)
         ->and($deck->find(21)?->title)->toBe('Case 3: failure and recovery')
+        ->and($deck->find(21)?->layout)->toBe('case-tour')
+        ->and($deck->find(21)?->layout)->not->toBe('case')
+        ->and($deck->find(21)?->pairs())->toBe([
+            ['term' => 'The failing run', 'text' => 'the red test or wrong HUD in Grok Build'],
+            ['term' => 'The logs', 'text' => 'runtime evidence before any fix'],
+            ['term' => 'The check', 'text' => 'a new test that blocks the mistake, re-running only the failing part'],
+        ])
         ->and($deck->find(22)?->title)->toBe('What SE')
         ->and($deck->find(22)?->layout)->toBe('numbered')
         ->and($deck->find(23)?->title)->toBe('In the')

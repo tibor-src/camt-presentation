@@ -511,7 +511,39 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
 
     $this->get(route('slides.show', 21))
         ->assertOk()
-        ->assertSee('reproduce, logs, then a check', false);
+        ->assertSee('Case 3: failure and recovery', false)
+        ->assertSee('class="slide layout-case-tour"', false)
+        ->assertSee('class="cards cards-3"', false)
+        ->assertSee('>The failing run</h2>', false)
+        ->assertSee('the red test or wrong HUD in Grok Build', false)
+        ->assertSee('>The logs</h2>', false)
+        ->assertSee('runtime evidence before any fix', false)
+        ->assertSee('>The check</h2>', false)
+        ->assertSee('a new test that blocks the mistake, re-running only the failing part', false)
+        ->assertDontSee('The case', false)
+        ->assertDontSee('SDLC stage', false)
+        ->assertDontSee('Point out in the UI', false)
+        ->assertDontSee('reproduce, logs, then a check', false)
+        ->assertDontSee('[SCREENSHOT', false)
+        ->assertDontSee('class="slide layout-case"', false);
+
+    $this->get(route('slides.presenter', 21))
+        ->assertOk()
+        ->assertSee('class="slide is-preview layout-case-tour"', false)
+        ->assertSee('>The failing run</h2>', false)
+        ->assertSee('>The logs</h2>', false)
+        ->assertSee('>The check</h2>', false)
+        ->assertSee('four-lives spec is the backup failure scenario', false)
+        ->assertDontSee('[SCREENSHOT', false)
+        ->assertDontSee('three-lives', false)
+        ->assertDontSee('Tibor adds', false);
+
+    expect(app(SlidePdfExporter::class)->html())
+        ->toContain('>The failing run</h2>')
+        ->toContain('the red test or wrong HUD in Grok Build')
+        ->toContain('>The logs</h2>')
+        ->toContain('>The check</h2>')
+        ->toContain('a new test that blocks the mistake, re-running only the failing part');
 
     $this->get(route('slides.show', 23))
         ->assertOk()

@@ -400,28 +400,18 @@ Transition: Let me show you one live, and how I recover.
 
 ## Slide 21
 Case 3: failure and recovery
-The case
-the agent gets it wrong
-What I show
-reproduce, logs, then a check
-SDLC stage
-testing, review
-[SCREENSHOT: Grok Build failing test]
-Point out in the UI
-The failing run, then the log
-The check added so it cannot come back
-Re-running only the failing part, not starting over
+The failing run
+the red test or wrong HUD in Grok Build
+The logs
+runtime evidence before any fix
+The check
+a new test that blocks the mistake, re-running only the failing part
 
 Speaker notes:
-Live steps:
-1. If a real failure happened in case 1 or 2, use it. If not, show a prepared case of a guessed fix or a band-aid.
-2. Name the failure mode from 'Where it breaks'.
-3. Reproduce the bug. Read the logs. Do not guess a fix (https://anyblockers.com/posts/runtime-context).
-4. Then add a check: a test, lint, or CI so the same mistake cannot come back.
-5. Re-run only the failing part, not the whole task.
-Demo cue: a test that blocks a repeated mistake.
-SDLC: testing, review.
-[SCREENSHOT: Grok Build failing test] Tibor adds before the day.
+If a real failure happened in case 1 or 2, I use it. If not, the four-lives spec is the backup failure scenario.
+The failing run: the red test or wrong HUD in Grok Build. I point at that on the slide. Then I switch to Grok Build and show you the failing run.
+The logs: runtime evidence before any fix. I point at that on the slide. Then I switch to Grok Build and show you the logs (https://anyblockers.com/posts/runtime-context).
+The check: a new test that blocks the mistake, re-running only the failing part. I point at that on the slide. Then I switch to Grok Build and show you the check, then re-run only the failing part.
 Transition: So what does a software engineer need now?
 
 ## Slide 22

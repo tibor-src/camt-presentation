@@ -177,7 +177,8 @@ final class Deck
         }
 
         if (strcasecmp($title, 'Case 1: a tour of Grok Build') === 0
-            || strcasecmp($title, 'Case 2: spec to code and tests') === 0) {
+            || strcasecmp($title, 'Case 2: spec to code and tests') === 0
+            || strcasecmp($title, 'Case 3: failure and recovery') === 0) {
             return 'case-tour';
         }
 
@@ -196,7 +197,7 @@ final class Deck
             7 => 'poll',
             8, 14, 31, 33, 38 => 'section',
             9 => 'timeline',
-            21, 24, 28 => 'case',
+            24, 28 => 'case',
             16 => 'spec',
             17, 32 => 'steps',
             22, 23 => 'numbered',
