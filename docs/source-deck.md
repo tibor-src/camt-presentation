@@ -314,7 +314,7 @@ Example
 Task: Space Invaders should have a total of four lives
 In scope: the player ship and HUD only
 Constraints: no new dependencies, keep the existing controls
-Done when: tests cover 0, 1, and 3 lives, and a QA screenshot shows the HUD matching remaining lives
+Done when: tests cover 0, 1, 3 and 4 lives, and a QA screenshot shows the HUD matching remaining lives
 
 Speaker notes:
 A prompt to an agent is a requirement written in natural language. Treat it like one.

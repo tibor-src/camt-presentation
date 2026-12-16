@@ -451,6 +451,7 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
     $this->get(route('slides.show', 16))
         ->assertOk()
         ->assertSee('a check the agent can run and score', false)
+        ->assertSee('tests cover 0, 1, 3 and 4 lives', false)
         ->assertSee('a QA screenshot shows the HUD matching remaining lives', false);
 
     $this->get(route('slides.show', 18))
@@ -581,6 +582,7 @@ it('uses Space Invaders examples instead of a CSV export or student search', fun
     $this->get(route('slides.show', 16))
         ->assertOk()
         ->assertSee('Space Invaders should have a total of four lives', false)
+        ->assertSee('tests cover 0, 1, 3 and 4 lives', false)
         ->assertDontSee('CSV export', false);
 
     $this->get(route('slides.show', 17))
