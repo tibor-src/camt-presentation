@@ -15,7 +15,7 @@ Thursday 17 December 2026
 Speaker notes:
 Hello everyone. Thank you, Dr. Pree and Dr. Chartchai, for inviting me into the Natural Language Processing in Software Engineering course, and thank you all for coming.
 Today is about one question: when an AI agent writes the code, what is left for the software engineer? My answer: the spec, the verification, and the judgment.
-Two hours. We build Space Invaders live from a written FRD. Things may break. That is part of the lesson.
+Two hours. Things may break. That is part of the lesson.
 Transition: First, a minute on who I am.
 
 ## Slide 2
@@ -527,7 +527,7 @@ fix small bugs, update docs, explain old code
 Speaker notes:
 Requirements: spot ambiguity and gaps, draft acceptance criteria. We did this by hand in the room; an agent can draft it, you own it.
 Design: check a design against constraints, sketch options. You saw it in case 4, when I split the task.
-Code + tests: write the change and its tests, in Grok Build or from Grok Bot. Case 2, and case 5 next.
+Code + tests: write the change and its tests, in Grok Build or from Grok Bot. Case 2.
 Review: Agent Review locally, Bugbot on a pull request. A human makes the call. Every case ends with my review.
 Deploy: automations run cloud agents on a schedule or an event; Grok Bot is the outer loop (https://docs.grok.com/build/agents-window/cloud-agent/automations). CI/CD is deterministic, agents are not, so the gate stays human.
 Maintain + docs: fix small bugs, update docs, explain old code you did not write.
@@ -552,7 +552,7 @@ Person to person: catching up with colleagues.
 More coding.
 Not every task shrinks like this, and I do not cite a study for it.
 the time you gain depends on how much verification you still do. If review is reading every line, the 2 hours stretch back out.
-Transition: Coding does not only happen in the editor. Let me show you Grok Bot.
+Transition: Tokens are a project cost.
 
 ## Slide 30
 Tokens are a project cost
@@ -570,6 +570,7 @@ Long AGENTS.md and rule files are sent on every run. Prefer a lint or type check
 A tight spec beats blind re-runs. Match the model to the task.
 Lee Robinson migrated a codebase he had estimated at 1-2 weeks in three days with $260 in tokens (https://leerob.com/agents): "I had estimated it would take 1-2 weeks, but was able to finish the migration in three days with $260 in tokens and hundreds of agents."
 Plan it next to effort estimates, as a cost and risk line. For a senior project: a vague spec is a budget risk.
+Transition: Act responsibly.
 
 ## Slide 31
 Act responsibly
@@ -582,7 +583,7 @@ what leaves your machine inside a prompt
 
 Speaker notes:
 Ethics: a person stays accountable for what ships. IP: ownership and licensing of generated code; check the university's and your co-op company's policy. Data leakage: whatever is in the prompt or context leaves your machine. No secrets, no real user data.
-Transition: Space Invaders, live from the FRD.
+Transition: Studying in the AI age.
 
 ## Slide 32
 Studying in the AI age
@@ -630,6 +631,7 @@ Learn with AI: Lee Robinson (https://x.com/leerob/status/2120182450416500819): "
 Verify: read diffs, write tests from intent, ask for evidence. That skill is what you saw in every case today.
 Key line: fundamentals are the bottleneck now. Foundations still apply.
 Ask: What is one thing you will learn deeply this term instead of asking an AI?
+Transition: Questions?
 
 ## Slide 35
 Questions?

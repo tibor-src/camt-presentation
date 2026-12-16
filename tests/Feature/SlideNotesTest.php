@@ -180,3 +180,30 @@ it('keeps screenshot placeholders on case slide bodies', function () {
         ->and($deck->find(26)?->notes)->not->toContain('[SCREENSHOT')
         ->and($deck->find(26)?->notes)->not->toContain('Live steps:');
 });
+
+it('points leftover notes at the slides that still follow', function () {
+    $deck = app(Deck::class);
+
+    expect($deck->find(29)?->notes)
+        ->toContain('Transition: Tokens are a project cost.')
+        ->not->toContain('Let me show you Grok Bot')
+        ->not->toContain('Coding does not only happen in the editor.');
+
+    expect($deck->find(31)?->notes)
+        ->toContain('Transition: Studying in the AI age.')
+        ->not->toContain('Space Invaders, live from the FRD');
+
+    expect($deck->find(28)?->notes)
+        ->toContain('Grok Build or from Grok Bot. Case 2.')
+        ->not->toContain('case 5 next');
+
+    expect($deck->find(1)?->notes)
+        ->toContain('Two hours. Things may break. That is part of the lesson.')
+        ->not->toContain('We build Space Invaders live from a written FRD.');
+
+    expect($deck->find(30)?->notes)
+        ->toContain('Transition: Act responsibly.');
+
+    expect($deck->find(34)?->notes)
+        ->toContain('Transition: Questions?');
+});
