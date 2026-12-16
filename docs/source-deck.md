@@ -482,27 +482,18 @@ Transition: Supervision gets harder with several agents at once. Let me show you
 
 ## Slide 26
 Case 4: several agents, one task
-The case
-a bigger task, split up
-What I show
-worktrees, then review
-SDLC stage
-design, coding, review
-[SCREENSHOT: several Grok Build agents]
-Point out in the UI
-Separate worktrees (or cloud VMs)
-A strong model on the plan, cheaper models on subtasks
-Each agent's evidence, reviewed on its own
+The spec file
+SPEC.md in the prompts folder, a Space Invaders requirements doc the agent implements straight from, no clarifying questions, no Plan Mode
+Parallel agents
+each running in its own worktree or cloud VM on scoped subtasks
+The merged result
+each agent's output reviewed on its own before a human merges, with the human merge as the ship gate
 
 Speaker notes:
-Live steps:
-1. Take a larger task and split it into two or three parts with clear boundaries.
-2. Run them in separate git worktrees, or on cloud VMs (https://docs.grok.com/build/agents-window/configuration/worktrees, https://docs.grok.com/build/agents-window/cloud-agent).
-3. Let a strong model write the plan; cheaper models do the scoped subtasks (Eric Zakariasson: https://anyblockers.com/posts/smart-model-delegate).
-4. Review each agent's evidence on its own.
-Demo cue: parallel agents in separate worktrees.
-SDLC: design, coding, review.
-[SCREENSHOT: several Grok Build agents] Tibor adds before the day.
+This is a Grok Build project. I point at it on the slide. Then I switch to Grok Build and show you the project.
+The spec file: SPEC.md in the prompts folder, a Space Invaders requirements doc the agent implements straight from, no clarifying questions, no Plan Mode. I point at that on the slide. Then I switch to Grok Build and show you the spec file.
+Parallel agents: each running in its own worktree or cloud VM on scoped subtasks. I point at that on the slide. Then I switch to Grok Build and show you the parallel agents (https://docs.grok.com/build/agents-window/configuration/worktrees, https://docs.grok.com/build/agents-window/cloud-agent).
+The merged result: each agent's output reviewed on its own before a human merges, with the human merge as the ship gate. I point at that on the slide. Then I switch to Grok Build and show you the merged result.
 Transition: None of this is brand new.
 
 ## Slide 27

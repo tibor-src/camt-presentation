@@ -108,6 +108,14 @@ it('loads 41 talk slides ending on Thank You', function () {
         ])
         ->and($deck->find(25)?->title)->toBe('In the')
         ->and($deck->find(25)?->layout)->toBe('numbered')
+        ->and($deck->find(26)?->title)->toBe('Case 4: several agents, one task')
+        ->and($deck->find(26)?->layout)->toBe('case-tour')
+        ->and($deck->find(26)?->layout)->not->toBe('case')
+        ->and($deck->find(26)?->pairs())->toBe([
+            ['term' => 'The spec file', 'text' => 'SPEC.md in the prompts folder, a Space Invaders requirements doc the agent implements straight from, no clarifying questions, no Plan Mode'],
+            ['term' => 'Parallel agents', 'text' => 'each running in its own worktree or cloud VM on scoped subtasks'],
+            ['term' => 'The merged result', 'text' => "each agent's output reviewed on its own before a human merges, with the human merge as the ship gate"],
+        ])
         ->and($deck->find(29)?->title)->toBe('8h of work, often 2h with agents')
         ->and($deck->find(33)?->title)->toBe('Space Invaders, live')
         ->and($deck->find(33)?->layout)->toBe('section')

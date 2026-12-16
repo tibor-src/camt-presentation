@@ -591,8 +591,39 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
 
     $this->get(route('slides.show', 26))
         ->assertOk()
-        ->assertSee('Separate worktrees (or cloud VMs)', false)
-        ->assertSee('A strong model on the plan, cheaper models on subtasks', false);
+        ->assertSee('Case 4: several agents, one task', false)
+        ->assertSee('class="slide layout-case-tour"', false)
+        ->assertSee('class="cards cards-3"', false)
+        ->assertSee('>The spec file</h2>', false)
+        ->assertSee('SPEC.md in the prompts folder, a Space Invaders requirements doc the agent implements straight from, no clarifying questions, no Plan Mode', false)
+        ->assertSee('>Parallel agents</h2>', false)
+        ->assertSee('each running in its own worktree or cloud VM on scoped subtasks', false)
+        ->assertSee('>The merged result</h2>', false)
+        ->assertSee("each agent's output reviewed on its own before a human merges, with the human merge as the ship gate")
+        ->assertDontSee('The case', false)
+        ->assertDontSee('SDLC stage', false)
+        ->assertDontSee('Point out in the UI', false)
+        ->assertDontSee('Separate worktrees (or cloud VMs)', false)
+        ->assertDontSee('A strong model on the plan, cheaper models on subtasks', false)
+        ->assertDontSee('[SCREENSHOT', false)
+        ->assertDontSee('class="slide layout-case"', false);
+
+    $this->get(route('slides.presenter', 26))
+        ->assertOk()
+        ->assertSee('class="slide is-preview layout-case-tour"', false)
+        ->assertSee('>The spec file</h2>', false)
+        ->assertSee('>Parallel agents</h2>', false)
+        ->assertSee('>The merged result</h2>', false)
+        ->assertSee('This is a Grok Build project.', false)
+        ->assertDontSee('[SCREENSHOT', false)
+        ->assertDontSee('Tibor adds', false)
+        ->assertDontSee('Say: ', false);
+
+    expect(app(SlidePdfExporter::class)->html())
+        ->toContain('>The spec file</h2>')
+        ->toContain('>Parallel agents</h2>')
+        ->toContain('>The merged result</h2>')
+        ->toContain('each running in its own worktree or cloud VM on scoped subtasks');
 
     $this->get(route('slides.show', 27))
         ->assertOk()

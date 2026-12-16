@@ -4,7 +4,7 @@ use App\Slides\Deck;
 
 it('writes presenter notes as spoken lines rather than action cues', function () {
     $deck = app(Deck::class);
-    $demoSlides = [26, 30];
+    $demoSlides = [30];
 
     foreach ($deck->slides as $slide) {
         expect($slide->notes)
@@ -123,13 +123,26 @@ it('does not start speaker notes with a timing marker or a repeated title', func
         ->not->toContain('Live steps:')
         ->not->toContain('Say: ')
         ->not->toContain('SDLC:');
+
+    expect($deck->find(26)?->notes)
+        ->toStartWith('This is a Grok Build project.')
+        ->toContain('The spec file: SPEC.md in the prompts folder, a Space Invaders requirements doc the agent implements straight from, no clarifying questions, no Plan Mode. I point at that on the slide. Then I switch to Grok Build and show you the spec file.')
+        ->toContain('Parallel agents: each running in its own worktree or cloud VM on scoped subtasks. I point at that on the slide. Then I switch to Grok Build and show you the parallel agents (https://docs.grok.com/build/agents-window/configuration/worktrees, https://docs.grok.com/build/agents-window/cloud-agent).')
+        ->toContain("The merged result: each agent's output reviewed on its own before a human merges, with the human merge as the ship gate. I point at that on the slide. Then I switch to Grok Build and show you the merged result.")
+        ->toContain('None of this is brand new.')
+        ->not->toContain('[SCREENSHOT')
+        ->not->toContain('Tibor')
+        ->not->toContain('Live steps:')
+        ->not->toContain('Demo cue:')
+        ->not->toContain('Say: ')
+        ->not->toContain('SDLC:');
 });
 
 it('keeps screenshot placeholders on case slide bodies', function () {
     $source = file_get_contents(base_path('docs/source-deck.md'));
     $deck = app(Deck::class);
 
-    foreach ([26, 30] as $number) {
+    foreach ([30] as $number) {
         $chunk = str($source)->after("## Slide {$number}\n")->before('## Slide '.($number + 1))->toString();
         $body = str($chunk)->before('Speaker notes:')->toString();
 
@@ -157,4 +170,13 @@ it('keeps screenshot placeholders on case slide bodies', function () {
         ->not->toContain('Point out in the UI')
         ->and($deck->find(24)?->notes)->not->toContain('[SCREENSHOT')
         ->and($deck->find(24)?->notes)->not->toContain('three-lives');
+
+    $case4 = str($source)->after("## Slide 26\n")->before('## Slide 27')->toString();
+
+    expect($case4)
+        ->not->toContain('[SCREENSHOT')
+        ->not->toContain('SDLC stage')
+        ->not->toContain('Point out in the UI')
+        ->and($deck->find(26)?->notes)->not->toContain('[SCREENSHOT')
+        ->and($deck->find(26)?->notes)->not->toContain('Live steps:');
 });
