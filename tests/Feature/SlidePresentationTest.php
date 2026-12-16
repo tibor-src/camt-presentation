@@ -438,7 +438,7 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
 
     expect($css)
         ->toMatch('/\.pipeline > li:not\(\.pipeline-arrow\) \{[^}]*border-radius: 0\.35rem/s')
-        ->toMatch('/\.slide\.layout-pipeline-coding \.pipeline > li:not\(\.pipeline-arrow\) \{[^}]*border-radius: 0\.45rem/s')
+        ->toMatch('/\.slide\.layout-pipeline-coding \.pipeline > li:not\(\.pipeline-arrow\) \{[^}]*border-radius: 0\.9rem/s')
         ->not->toMatch('/\.slide\.layout-pipeline-coding \.pipeline > li:not\(\.pipeline-arrow\) \{[^}]*border-radius: 0\.35rem/s');
 
     $this->get(route('slides.show', 15))

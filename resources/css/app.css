@@ -617,7 +617,7 @@
     }
 
     .slide.layout-pipeline-coding .pipeline > li:not(.pipeline-arrow) {
-        border-radius: 0.45rem;
+        border-radius: 0.9rem;
     }
 
     @media (prefers-color-scheme: dark) {
