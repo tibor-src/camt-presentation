@@ -2,18 +2,18 @@
 
 use App\Slides\Deck;
 
-it('loads 40 talk slides ending on Thank You', function () {
+it('loads 41 talk slides ending on Thank You', function () {
     $deck = Deck::fromPath(base_path('docs/source-deck.md'));
     $appendix = array_filter($deck->slides, fn ($slide) => ! $slide->inSlideshow);
 
-    expect($deck->count())->toBe(40)
+    expect($deck->count())->toBe(41)
         ->and($deck->first()->number)->toBe(1)
-        ->and($deck->find(40)?->title)->toBe('Thank You')
-        ->and($deck->find(40)?->layout)->toBe('close')
-        ->and($deck->find(40)?->inSlideshow)->toBeTrue()
-        ->and($deck->last()->number)->toBe(40)
+        ->and($deck->find(41)?->title)->toBe('Thank You')
+        ->and($deck->find(41)?->layout)->toBe('close')
+        ->and($deck->find(41)?->inSlideshow)->toBeTrue()
+        ->and($deck->last()->number)->toBe(41)
         ->and($deck->last()->title)->toBe('Thank You')
-        ->and($deck->find(41))->toBeNull()
+        ->and($deck->find(42))->toBeNull()
         ->and($appendix)->toBeEmpty()
         ->and($deck->find(4)?->title)->toBe('By the end, you can')
         ->and($deck->find(4)?->layout)->toBe('verbs')
@@ -89,25 +89,28 @@ it('loads 40 talk slides ending on Thank You', function () {
         ->and($deck->find(20)?->title)->toBe('Limits of AI')
         ->and($deck->find(20)?->layout)->toBe('concepts')
         ->and($deck->find(20)?->conceptBlocks()['kicker'])->toBe('Models invent, omit, and overstate.')
-        ->and($deck->find(21)?->title)->toBe('Verification and validation')
-        ->and($deck->find(22)?->title)->toBe('Where it breaks')
-        ->and($deck->find(23)?->title)->toBe('Case 3: failure and recovery')
-        ->and($deck->find(23)?->layout)->toBe('case-tour')
-        ->and($deck->find(23)?->layout)->not->toBe('case')
-        ->and($deck->find(23)?->pairs())->toBe([
+        ->and($deck->find(21)?->title)->toBe('Foundations still apply')
+        ->and($deck->find(21)?->layout)->toBe('concepts')
+        ->and($deck->find(21)?->conceptBlocks()['kicker'])->toBe('Four years of SE still apply.')
+        ->and($deck->find(22)?->title)->toBe('Verification and validation')
+        ->and($deck->find(23)?->title)->toBe('Where it breaks')
+        ->and($deck->find(24)?->title)->toBe('Case 3: failure and recovery')
+        ->and($deck->find(24)?->layout)->toBe('case-tour')
+        ->and($deck->find(24)?->layout)->not->toBe('case')
+        ->and($deck->find(24)?->pairs())->toBe([
             ['term' => 'The failing run', 'text' => 'the red test or wrong HUD in Grok Build'],
             ['term' => 'The logs', 'text' => 'runtime evidence before any fix'],
             ['term' => 'The check', 'text' => 'a new test that blocks the mistake, re-running only the failing part'],
         ])
-        ->and($deck->find(24)?->title)->toBe('In the')
-        ->and($deck->find(24)?->layout)->toBe('numbered')
-        ->and($deck->find(28)?->title)->toBe('8h of work, often 2h with agents')
-        ->and($deck->find(32)?->title)->toBe('Space Invaders, live')
-        ->and($deck->find(32)?->layout)->toBe('section')
-        ->and($deck->find(33)?->title)->toBe('The FRD, built live')
-        ->and($deck->find(33)?->layout)->toBe('steps')
-        ->and($deck->find(37)?->title)->toBe('After today')
-        ->and($deck->find(38)?->title)->toBe('What you leave with');
+        ->and($deck->find(25)?->title)->toBe('In the')
+        ->and($deck->find(25)?->layout)->toBe('numbered')
+        ->and($deck->find(29)?->title)->toBe('8h of work, often 2h with agents')
+        ->and($deck->find(33)?->title)->toBe('Space Invaders, live')
+        ->and($deck->find(33)?->layout)->toBe('section')
+        ->and($deck->find(34)?->title)->toBe('The FRD, built live')
+        ->and($deck->find(34)?->layout)->toBe('steps')
+        ->and($deck->find(38)?->title)->toBe('After today')
+        ->and($deck->find(39)?->title)->toBe('What you leave with');
 });
 
 it('composes the about slide into six stats and a location footer', function () {
@@ -157,7 +160,7 @@ it('keeps the Space Invaders FRD in prompts/SPEC.md, not on slides', function ()
     expect($source)
         ->not->toContain('Space Invaders spec (1/6)')
         ->not->toContain('## Slide 46')
-        ->not->toContain('## Slide 41')
+        ->not->toContain('## Slide 42')
         ->not->toContain('skipped in slideshow')
         ->not->toContain('Try this prompt')
         ->and($spec)->toContain('# Space Invaders — Functional Requirements Document')
@@ -171,7 +174,7 @@ it('does not keep the Eric Zakariasson SDLC prompt on slides', function () {
     expect($source)
         ->not->toContain('Try this prompt (1/6)')
         ->not->toContain('## Slide 43')
-        ->and($deck->find(29)?->title)->toBe('Case 5: coding from Grok Bot')
-        ->and($deck->find(38)?->title)->toBe('What you leave with')
-        ->and($deck->find(38)?->notes)->not->toContain('Eric Zakariasson');
+        ->and($deck->find(30)?->title)->toBe('Case 5: coding from Grok Bot')
+        ->and($deck->find(39)?->title)->toBe('What you leave with')
+        ->and($deck->find(39)?->notes)->not->toContain('Eric Zakariasson');
 });

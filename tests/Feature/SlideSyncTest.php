@@ -14,17 +14,17 @@ it('starts with no shared cursor', function () {
 });
 
 it('stores the current slide so another browser can follow', function () {
-    $this->postJson(route('slides.sync.update'), ['n' => 26])
+    $this->postJson(route('slides.sync.update'), ['n' => 27])
         ->assertOk()
-        ->assertExactJson(['n' => 26]);
+        ->assertExactJson(['n' => 27]);
 
     $this->getJson(route('slides.sync.show'))
         ->assertOk()
-        ->assertExactJson(['n' => 26]);
+        ->assertExactJson(['n' => 27]);
 });
 
 it('rejects a slide outside the deck', function () {
-    $this->postJson(route('slides.sync.update'), ['n' => 41])
+    $this->postJson(route('slides.sync.update'), ['n' => 42])
         ->assertUnprocessable();
 
     $this->getJson(route('slides.sync.show'))

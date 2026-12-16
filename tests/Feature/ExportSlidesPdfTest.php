@@ -12,7 +12,7 @@ it('renders audience export html for every slide without notes or an end card', 
         ->and($html)->toContain('slide.scrollHeight')
         ->and($html)->toContain("transformOrigin = 'top center'")
         ->and($html)->toContain("transform = 'scale('")
-        ->and(substr_count($html, 'class="export-page"'))->toBe(40)
+        ->and(substr_count($html, 'class="export-page"'))->toBe(41)
         ->and($html)->toContain('Thank You')
         ->and($html)->not->toContain('Space Invaders spec (1/6)')
         ->and($html)->toContain('The FRD, built live')

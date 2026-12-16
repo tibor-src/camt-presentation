@@ -196,7 +196,10 @@ final class Deck
             return 'numbered';
         }
 
-        if (strcasecmp($title, 'Limits of AI') === 0) {
+        if (in_array($title, [
+            'Limits of AI',
+            'Foundations still apply',
+        ], true)) {
             return 'concepts';
         }
 
@@ -206,14 +209,14 @@ final class Deck
             3 => 'agenda',
             4 => 'verbs',
             7 => 'poll',
-            8, 14, 32, 34, 39 => 'section',
+            8, 14, 33, 35, 40 => 'section',
             9 => 'timeline',
-            25, 29 => 'case',
+            26, 30 => 'case',
             16 => 'spec',
-            17, 33 => 'steps',
-            27 => 'sdlc',
-            28 => 'hours',
-            40 => 'close',
+            17, 34 => 'steps',
+            28 => 'sdlc',
+            29 => 'hours',
+            41 => 'close',
             default => 'concepts',
         };
     }
