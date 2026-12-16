@@ -544,6 +544,24 @@ it('drops the three-minute walk cue from the AI history notes', function () {
         ->assertDontSee('Walk left to right, one sentence each. Keep it to three minutes.', false);
 });
 
+it('keeps the Why now subheading on one line', function () {
+    $source = file_get_contents(base_path('docs/source-deck.md'));
+    $slide = str($source)->after('## Slide 5')->before('Speaker notes:')->toString();
+    $css = file_get_contents(resource_path('css/app.css'));
+    $html = $this->get(route('slides.show', 5))->assertOk()->getContent();
+    $export = app(SlidePdfExporter::class)->html();
+
+    expect($slide)->toContain("Generation is cheap. Judgment is scarce.\n")
+        ->and($html)
+        ->toContain('class="why-now-sub">Generation is cheap. Judgment is scarce.</h2>')
+        ->and($export)
+        ->toContain('class="why-now-sub">Generation is cheap. Judgment is scarce.</h2>')
+        ->and($css)
+        ->toContain('.slide.layout-why-now h2.why-now-sub')
+        ->toMatch('/\.slide\.layout-why-now h2\.why-now-sub \{[^}]*white-space: nowrap/s')
+        ->toMatch('/\.slide\.layout-why-now h2\.why-now-sub \{[^}]*max-width: none/s');
+});
+
 it('renders Why now as a three-level heading on slide 5', function () {
     $html = $this->get(route('slides.show', 5))->assertOk()->getContent();
 

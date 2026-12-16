@@ -201,6 +201,11 @@
         margin: 0;
     }
 
+    .slide.layout-why-now h2.why-now-sub {
+        max-width: none;
+        white-space: nowrap;
+    }
+
     .lede {
         font-size: clamp(1.15rem, 2.2vw, 1.7rem);
         color: var(--color-muted);
@@ -850,6 +855,11 @@ body.deck.is-export .prompt-body {
 }
 
 body.deck.is-export .slide.layout-title .lede {
+    max-width: none;
+    white-space: nowrap;
+}
+
+body.deck.is-export .slide.layout-why-now h2.why-now-sub {
     max-width: none;
     white-space: nowrap;
 }
