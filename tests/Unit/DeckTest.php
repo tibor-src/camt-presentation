@@ -2,18 +2,18 @@
 
 use App\Slides\Deck;
 
-it('loads 37 talk slides ending on Thank You', function () {
+it('loads 38 talk slides ending on Thank You', function () {
     $deck = Deck::fromPath(base_path('docs/source-deck.md'));
     $appendix = array_filter($deck->slides, fn ($slide) => ! $slide->inSlideshow);
 
-    expect($deck->count())->toBe(37)
+    expect($deck->count())->toBe(38)
         ->and($deck->first()->number)->toBe(1)
-        ->and($deck->find(37)?->title)->toBe('Thank You')
-        ->and($deck->find(37)?->layout)->toBe('close')
-        ->and($deck->find(37)?->inSlideshow)->toBeTrue()
-        ->and($deck->last()->number)->toBe(37)
+        ->and($deck->find(38)?->title)->toBe('Thank You')
+        ->and($deck->find(38)?->layout)->toBe('close')
+        ->and($deck->find(38)?->inSlideshow)->toBeTrue()
+        ->and($deck->last()->number)->toBe(38)
         ->and($deck->last()->title)->toBe('Thank You')
-        ->and($deck->find(38))->toBeNull()
+        ->and($deck->find(39))->toBeNull()
         ->and($appendix)->toBeEmpty()
         ->and($deck->find(4)?->title)->toBe('By the end, you can')
         ->and($deck->find(4)?->layout)->toBe('verbs')
@@ -23,19 +23,51 @@ it('loads 37 talk slides ending on Thank You', function () {
             'Generation is cheap. Judgment is scarce.',
             'And so is your token budget.',
         ])
-        ->and($deck->find(6)?->title)->toBe('Quick poll: hands up')
-        ->and($deck->find(7)?->title)->toBe('Language in, code out')
-        ->and($deck->find(19)?->title)->toBe('Case 3: failure and recovery')
-        ->and($deck->find(20)?->title)->toBe('What SE')
-        ->and($deck->find(20)?->layout)->toBe('numbered')
-        ->and($deck->find(21)?->title)->toBe('In the')
-        ->and($deck->find(25)?->title)->toBe('8h of work, often 2h with agents')
-        ->and($deck->find(29)?->title)->toBe('Space Invaders, live')
-        ->and($deck->find(29)?->layout)->toBe('section')
-        ->and($deck->find(30)?->title)->toBe('The FRD, built live')
-        ->and($deck->find(30)?->layout)->toBe('steps')
-        ->and($deck->find(34)?->title)->toBe('After today')
-        ->and($deck->find(35)?->title)->toBe('What you leave with');
+        ->and($deck->find(6)?->title)->toBe('Cost of AI agents')
+        ->and($deck->find(6)?->layout)->toBe('cost')
+        ->and($deck->find(6)?->lines)->toBe([
+            'Model cost',
+            'Model',
+            'Price per million tokens',
+            'Grok 4.7',
+            '$2 (≈68 THB) in / $6 (≈204 THB) out',
+            'Claude Sonnet 5.5',
+            '$2 (≈68 THB) in / $10 (≈340 THB) out',
+            'GPT-6.2 Sol',
+            '$2 (≈68 THB) in / $10 (≈340 THB) out',
+            'Plan cost',
+            'Plan',
+            'Monthly price',
+            'Grok Premium',
+            '$30 (≈1,019 THB)',
+            'Grok Super',
+            '$100 (≈3,396 THB)',
+            'Grok Ultra',
+            '$200 (≈6,793 THB)',
+            'Grok Plus',
+            '$8 (≈272 THB)',
+            'ChatGPT Plus',
+            '$20 (≈679 THB)',
+            'Claude Pro',
+            '$20 (≈679 THB)',
+            'Copilot Pro',
+            '$10 (≈340 THB)',
+            'Engineer cost',
+            '25,000 to 100,000+ baht per month',
+        ])
+        ->and($deck->find(7)?->title)->toBe('Quick poll: hands up')
+        ->and($deck->find(8)?->title)->toBe('Language in, code out')
+        ->and($deck->find(20)?->title)->toBe('Case 3: failure and recovery')
+        ->and($deck->find(21)?->title)->toBe('What SE')
+        ->and($deck->find(21)?->layout)->toBe('numbered')
+        ->and($deck->find(22)?->title)->toBe('In the')
+        ->and($deck->find(26)?->title)->toBe('8h of work, often 2h with agents')
+        ->and($deck->find(30)?->title)->toBe('Space Invaders, live')
+        ->and($deck->find(30)?->layout)->toBe('section')
+        ->and($deck->find(31)?->title)->toBe('The FRD, built live')
+        ->and($deck->find(31)?->layout)->toBe('steps')
+        ->and($deck->find(35)?->title)->toBe('After today')
+        ->and($deck->find(36)?->title)->toBe('What you leave with');
 });
 
 it('composes the about slide into six stats and a location footer', function () {
@@ -52,14 +84,40 @@ it('composes the about slide into six stats and a location footer', function () 
         ]);
 });
 
+it('parses the cost slide into three table sections', function () {
+    $slide = Deck::fromPath(base_path('docs/source-deck.md'))->find(6);
+    $sections = $slide?->costSections();
+
+    expect($slide)->not->toBeNull()
+        ->and($sections)->toHaveCount(3)
+        ->and($sections[0]['heading'])->toBe('Model cost')
+        ->and($sections[0]['columns'])->toBe(['Model', 'Price per million tokens'])
+        ->and($sections[0]['rows'])->toBe([
+            ['Grok 4.7', '$2 (≈68 THB) in / $6 (≈204 THB) out'],
+            ['Claude Sonnet 5.5', '$2 (≈68 THB) in / $10 (≈340 THB) out'],
+            ['GPT-6.2 Sol', '$2 (≈68 THB) in / $10 (≈340 THB) out'],
+        ])
+        ->and($sections[1]['heading'])->toBe('Plan cost')
+        ->and($sections[1]['columns'])->toBe(['Plan', 'Monthly price'])
+        ->and($sections[1]['rows'])->toHaveCount(7)
+        ->and($sections[1]['rows'][0])->toBe(['Grok Premium', '$30 (≈1,019 THB)'])
+        ->and($sections[1]['rows'][3])->toBe(['Grok Plus', '$8 (≈272 THB)'])
+        ->and($sections[1]['rows'][6])->toBe(['Copilot Pro', '$10 (≈340 THB)'])
+        ->and($sections[2]['heading'])->toBe('Engineer cost')
+        ->and($sections[2]['highlight'])->toBeTrue()
+        ->and($sections[2]['rows'])->toBe([
+            ['25,000 to 100,000+ baht per month'],
+        ]);
+});
+
 it('keeps the Space Invaders FRD in prompts/SPEC.md, not on slides', function () {
     $source = file_get_contents(base_path('docs/source-deck.md'));
     $spec = file_get_contents(base_path('prompts/SPEC.md'));
 
     expect($source)
         ->not->toContain('Space Invaders spec (1/6)')
-        ->not->toContain('## Slide 45')
-        ->not->toContain('## Slide 38')
+        ->not->toContain('## Slide 46')
+        ->not->toContain('## Slide 39')
         ->not->toContain('skipped in slideshow')
         ->not->toContain('Try this prompt')
         ->and($spec)->toContain('# Space Invaders — Functional Requirements Document')
@@ -72,8 +130,8 @@ it('does not keep the Eric Zakariasson SDLC prompt on slides', function () {
 
     expect($source)
         ->not->toContain('Try this prompt (1/6)')
-        ->not->toContain('## Slide 42')
-        ->and($deck->find(26)?->title)->toBe('Case 5: coding from Grok Bot')
-        ->and($deck->find(35)?->title)->toBe('What you leave with')
-        ->and($deck->find(35)?->notes)->not->toContain('Eric Zakariasson');
+        ->not->toContain('## Slide 43')
+        ->and($deck->find(27)?->title)->toBe('Case 5: coding from Grok Bot')
+        ->and($deck->find(36)?->title)->toBe('What you leave with')
+        ->and($deck->find(36)?->notes)->not->toContain('Eric Zakariasson');
 });

@@ -43,6 +43,64 @@ final readonly class Slide
     }
 
     /**
+     * @return list<array{heading: string, columns: list<string>, rows: list<list<string>>, highlight: bool}>
+     */
+    public function costSections(): array
+    {
+        $headings = ['Model cost', 'Plan cost', 'Engineer cost'];
+        $sections = [];
+        $current = null;
+        $buffer = [];
+
+        $flush = function () use (&$sections, &$current, &$buffer): void {
+            if ($current === null) {
+                return;
+            }
+
+            if ($current === 'Engineer cost') {
+                $sections[] = [
+                    'heading' => $current,
+                    'columns' => [],
+                    'rows' => array_map(fn (string $line): array => [$line], $buffer),
+                    'highlight' => true,
+                ];
+            } else {
+                $columns = array_slice($buffer, 0, 2);
+                $rest = array_slice($buffer, 2);
+                $rows = [];
+
+                for ($i = 0, $count = count($rest); $i < $count; $i += 2) {
+                    $rows[] = [$rest[$i], $rest[$i + 1] ?? ''];
+                }
+
+                $sections[] = [
+                    'heading' => $current,
+                    'columns' => $columns,
+                    'rows' => $rows,
+                    'highlight' => false,
+                ];
+            }
+
+            $buffer = [];
+        };
+
+        foreach ($this->visibleLines() as $line) {
+            if (in_array($line, $headings, true)) {
+                $flush();
+                $current = $line;
+
+                continue;
+            }
+
+            $buffer[] = $line;
+        }
+
+        $flush();
+
+        return $sections;
+    }
+
+    /**
      * @return array{stats: list<array{term: string, text: string}>, footers: list<string>}
      */
     public function aboutBlocks(): array

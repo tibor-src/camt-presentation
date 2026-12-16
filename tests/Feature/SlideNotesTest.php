@@ -4,7 +4,7 @@ use App\Slides\Deck;
 
 it('writes presenter notes as spoken lines rather than action cues', function () {
     $deck = app(Deck::class);
-    $demoSlides = [10, 16, 19, 22, 26];
+    $demoSlides = [11, 17, 20, 23, 27];
 
     foreach ($deck->slides as $slide) {
         expect($slide->notes)
@@ -40,7 +40,7 @@ it('writes presenter notes as spoken lines rather than action cues', function ()
         }
     }
 
-    expect($deck->find(37)?->notes)
+    expect($deck->find(38)?->notes)
         ->toContain('Thank you, Dr. Pree, and thank you to the department.')
         ->toContain('The slides are at github.com/tibor-src/camt-presentation.')
         ->not->toContain('presentation PDF');
@@ -50,7 +50,7 @@ it('keeps screenshot placeholders on case slide bodies', function () {
     $source = file_get_contents(base_path('docs/source-deck.md'));
     $deck = app(Deck::class);
 
-    foreach ([10, 16, 19, 22, 26] as $number) {
+    foreach ([11, 17, 20, 23, 27] as $number) {
         $chunk = str($source)->after("## Slide {$number}\n")->before('## Slide '.($number + 1))->toString();
         $body = str($chunk)->before('Speaker notes:')->toString();
 

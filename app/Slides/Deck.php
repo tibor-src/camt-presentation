@@ -168,22 +168,26 @@ final class Deck
             return 'why-now';
         }
 
+        if (strcasecmp($title, 'Cost of AI agents') === 0) {
+            return 'cost';
+        }
+
         return match ($number) {
             1 => 'title',
             2 => 'about',
             3 => 'agenda',
             4 => 'verbs',
-            6 => 'poll',
-            7, 12, 29, 31, 36 => 'section',
-            8 => 'timeline',
-            9, 13 => 'pipeline',
-            10, 16, 19, 22, 26 => 'case',
-            14 => 'spec',
-            15, 30 => 'steps',
-            20, 21 => 'numbered',
-            24 => 'sdlc',
-            25 => 'hours',
-            37 => 'close',
+            7 => 'poll',
+            8, 13, 30, 32, 37 => 'section',
+            9 => 'timeline',
+            10, 14 => 'pipeline',
+            11, 17, 20, 23, 27 => 'case',
+            15 => 'spec',
+            16, 31 => 'steps',
+            21, 22 => 'numbered',
+            25 => 'sdlc',
+            26 => 'hours',
+            38 => 'close',
             default => 'concepts',
         };
     }

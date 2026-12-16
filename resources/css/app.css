@@ -313,6 +313,72 @@
         font-size: clamp(0.95rem, 1.4vw, 1.12rem);
     }
 
+    .slide.layout-cost {
+        justify-content: flex-start;
+        gap: 0.7rem;
+    }
+
+    .slide.layout-cost h1 {
+        font-size: clamp(1.55rem, 3.2vw, 2.45rem);
+        max-width: none;
+    }
+
+    .slide.layout-cost .cards {
+        flex: 1;
+        min-height: 0;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    .slide.layout-cost .card {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding: 0.65rem 0.75rem 0.75rem;
+    }
+
+    .slide.layout-cost .card h2 {
+        font-size: clamp(1rem, 1.7vw, 1.28rem);
+        margin-bottom: 0.4rem;
+    }
+
+    .slide.layout-cost .cost-table {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+        font-size: clamp(0.7rem, 1.12vw, 0.92rem);
+        line-height: 1.28;
+    }
+
+    .slide.layout-cost .cost-table th,
+    .slide.layout-cost .cost-table td {
+        text-align: left;
+        padding: 0.22rem 0.3rem 0.22rem 0;
+        border-bottom: 1px solid var(--color-line);
+        vertical-align: top;
+        overflow-wrap: anywhere;
+    }
+
+    .slide.layout-cost .cost-table th {
+        color: var(--color-muted);
+        font-weight: 600;
+        font-size: 0.82em;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        border-bottom-color: var(--color-accent);
+    }
+
+    .slide.layout-cost .cost-highlight td {
+        color: var(--color-accent);
+        font-family: var(--font-display);
+        font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+        font-weight: 600;
+        line-height: 1.25;
+        border-bottom: 0;
+        padding-top: 0.35rem;
+    }
+
     .kicker,
     .kicker-item {
         color: var(--color-muted);
@@ -874,6 +940,14 @@ body.deck.is-export .slide.layout-title .lede {
 body.deck.is-export .slide.layout-why-now h2.why-now-sub {
     max-width: none;
     white-space: nowrap;
+}
+
+body.deck.is-export .slide.layout-cost {
+    gap: 0.45rem;
+}
+
+body.deck.is-export .slide.layout-cost .cost-table {
+    font-size: 0.78rem;
 }
 
 body.deck.is-export .close-qr svg {

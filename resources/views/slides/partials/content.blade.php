@@ -114,6 +114,37 @@
         </ol>
         @break
 
+    @case('cost')
+        <h1>{{ $title }}</h1>
+        <ul class="cards cards-3">
+            @foreach ($slide->costSections() as $section)
+                <li class="card">
+                    <h2>{{ $section['heading'] }}</h2>
+                    <table class="cost-table{{ $section['highlight'] ? ' cost-highlight' : '' }}">
+                        @if ($section['columns'] !== [])
+                            <thead>
+                                <tr>
+                                    @foreach ($section['columns'] as $column)
+                                        <th>{{ $column }}</th>
+                                    @endforeach
+                                </tr>
+                            </thead>
+                        @endif
+                        <tbody>
+                            @foreach ($section['rows'] as $row)
+                                <tr>
+                                    @foreach ($row as $cell)
+                                        <td>{{ $cell }}</td>
+                                    @endforeach
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </li>
+            @endforeach
+        </ul>
+        @break
+
     @case('poll')
         <h1>{{ $title }}</h1>
         <ul class="cards">
