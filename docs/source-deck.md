@@ -44,7 +44,7 @@ Transition: Here is the plan for today.
 
 ## Slide 3
 Today, in 2 hours
-0:00
+0:09
 Why now
 0:12
 Language in, code out
@@ -83,6 +83,7 @@ Say: No wrong answers. This tells me how to pitch today.
 Transition: Why now?
 
 ## Slide 5
+Why now
 Generation is cheap.
 Judgment is scarce.
 And so is your token budget.

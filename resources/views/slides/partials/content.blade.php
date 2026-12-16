@@ -63,8 +63,25 @@
         @break
 
     @case('statement')
+        @php
+            $statementLines = [];
+            $leadIn = null;
+
+            foreach ([$title, ...$lines] as $line) {
+                if ($leadIn === null && strcasecmp($line, 'Why now') === 0) {
+                    $leadIn = $line;
+
+                    continue;
+                }
+
+                $statementLines[] = $line;
+            }
+        @endphp
+        @if ($leadIn)
+            <p class="eyebrow">{{ $leadIn }}</p>
+        @endif
         <h1 class="display statement">
-            @foreach ([$title, ...$lines] as $line)
+            @foreach ($statementLines as $line)
                 <span>{{ $line }}</span>
             @endforeach
         </h1>

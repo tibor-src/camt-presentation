@@ -152,6 +152,11 @@ final class Deck
         $title = ltrim($visible[0] ?? "Slide {$number}");
         $contentLines = array_slice($visible, 1);
 
+        if (strcasecmp($title, 'Why now') === 0 && $contentLines !== []) {
+            $title = $contentLines[0];
+            $contentLines = array_merge(['Why now'], array_slice($contentLines, 1));
+        }
+
         return new Slide(
             number: $number,
             inSlideshow: $inSlideshow,

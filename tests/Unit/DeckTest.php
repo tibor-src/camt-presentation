@@ -21,7 +21,14 @@ it('loads 44 talk slides ending on Thank You', function () {
         ->and($deck->find(37)?->title)->toBe('The FRD, built live')
         ->and($deck->find(37)?->layout)->toBe('steps')
         ->and($deck->find(41)?->title)->toBe('After today')
-        ->and($deck->find(42)?->title)->toBe('What you leave with');
+        ->and($deck->find(42)?->title)->toBe('What you leave with')
+        ->and($deck->find(5)?->title)->toBe('Generation is cheap.')
+        ->and($deck->find(5)?->layout)->toBe('statement')
+        ->and($deck->find(5)?->lines)->toBe([
+            'Why now',
+            'Judgment is scarce.',
+            'And so is your token budget.',
+        ]);
 });
 
 it('composes the about slide into six stats and a location footer', function () {

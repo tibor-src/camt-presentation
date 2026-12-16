@@ -529,6 +529,27 @@ it('drops the three-minute walk cue from the AI history notes', function () {
         ->assertDontSee('Walk left to right, one sentence each. Keep it to three minutes.', false);
 });
 
+it('frames the cheap-generation slide with a Why now lead-in', function () {
+    $html = $this->get(route('slides.show', 5))->assertOk()->getContent();
+
+    expect($html)
+        ->toContain('class="eyebrow"')
+        ->toContain('>Why now</p>')
+        ->toContain('>Generation is cheap.</span>')
+        ->toContain('>Judgment is scarce.</span>')
+        ->toContain('>And so is your token budget.</span>');
+
+    expect($html)->not->toMatch('/<h1 class="display statement">\s*<span>Why now<\/span>/');
+});
+
+it('points the agenda Why now bullet at 0:09', function () {
+    $this->get(route('slides.show', 3))
+        ->assertOk()
+        ->assertSee('>0:09</time>', false)
+        ->assertSee('>Why now</span>', false)
+        ->assertDontSee('>0:00</time>', false);
+});
+
 it('keeps agenda on slide 3 and the poll on slide 4', function () {
     $this->get(route('slides.presenter', 2))
         ->assertOk()
