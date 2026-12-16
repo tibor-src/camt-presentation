@@ -179,6 +179,7 @@ document.addEventListener('click', (event) => {
         return;
     }
 
+    if (link.textContent.trim() === 'End') console.log('[end-click]', new Date().toISOString(), {current: CURRENT, target: n, view: MODE});
     publish(n);
 });
 

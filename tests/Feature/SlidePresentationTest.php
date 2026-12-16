@@ -251,7 +251,8 @@ it('exposes first and last slide urls for Home and End', function () {
         ->and($js)->toContain('event.keyCode === 35')
         ->and($js)->toContain('event.which === 35')
         ->and($js)->toContain("getAttribute('data-last')")
-        ->and($js)->toContain('go(isHome ? first : last)');
+        ->and($js)->toContain('go(isHome ? first : last)')
+        ->and($js)->toContain("if (link.textContent.trim() === 'End') console.log('[end-click]', new Date().toISOString(), {current: CURRENT, target: n, view: MODE});");
 });
 
 it('does not invent a next slide after the last slide', function () {
