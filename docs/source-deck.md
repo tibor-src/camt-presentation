@@ -80,7 +80,6 @@ Say: Hands up if you have used a coding AI agent, one that edits code in your pr
 Say: Hands up if you use a chat AI assistant, for study or for code questions.
 Say: Which ones? Call out the names.
 Say: No wrong answers. This tells me how to pitch today.
-Adapt: if few have used coding agents, spend more time on case 1 (the UI tour). If many have, move faster through slides 9 and 10 and spend the time on failure modes and V&V.
 Transition: Why now?
 
 ## Slide 5
@@ -93,7 +92,6 @@ Speaker notes:
 Say: Generation is cheap. Anyone with a coding agent can get a thousand lines of code in a minute.
 Judgment is scarce: is it correct, is it the right thing, should it ship?
 And so is token budget. Every retry and every huge context costs money and time.
-Pause after each line.
 Transition: So what does a software engineer need now?
 
 ## Slide 6
@@ -115,7 +113,6 @@ Speaker notes:
 02 Foundations still apply: requirements, verification and validation, testing, process, QA, project management. What you learned in four years is not obsolete. It is the bottleneck now.
 03 A caught mistake becomes a check, not a comment. Lee Robinson: "Your agents should never make the same error twice." (https://x.com/leerob/status/2129232421195555192)
 04 Lauren Tan calls "software factory" a "meaningless weasel word" and asks for concrete techniques instead (https://x.com/poteto/status/2130046873268334977): lint, types, tests, CI, architecture you own.
-Demo cue: later, a test that blocks a repeated mistake.
 Transition: By the end of today, you should be able to do six things.
 
 ## Slide 7
@@ -173,7 +170,7 @@ Speaker notes:
 2022: ChatGPT, released in November 2022. Chat with a language model goes mainstream.
 2025: agentic engineering. The model does not only answer. It reads files, edits code, runs tests, and hands you a diff to review.
 Key line: from rules, to learning from data, to language models that act. Each step moved more of the work into language.
-Ask: Who here has heard of ELIZA? (Quick hands, no pressure.)
+Ask: Who here has heard of ELIZA?
 Transition: So how does a coding agent actually work?
 
 ## Slide 10
@@ -196,15 +193,12 @@ Agents copy whatever patterns are already in the codebase.
 
 Speaker notes:
 0:16-0:19 | How a coding agent works
-Walk left to right.
 Your words: the prompt, the spec, the project rules you wrote.
 Context: the files it reads, the Plan Mode plan, and AGENTS.md (https://docs.grok.com/build/agents-window/rules).
 Language model: it predicts the next tokens. Text, code, and tool calls are all tokens to it.
 Tools: the agent can read files, edit them, and run commands such as tests.
 Diff: what comes back for you to review.
 Key line: agents copy whatever patterns are already in the codebase. If a workaround is in the tree, the next agent treats it as the pattern.
-Demo cue: open AGENTS.md in the demo repo and show it in context.
-NLP links to name: tokens and tokenisation, context windows, next-token prediction, and retrieval of relevant files.
 Transition: Let me show you that pipeline on a real screen.
 
 ## Slide 11
@@ -223,16 +217,8 @@ Where the diff and test results come back for review
 
 Speaker notes:
 0:19-0:23 | Case 1 (live): a tour of Grok Build
-Goal: the room knows what the screen shows before any coding.
-Live steps:
-1. Open the demo repo in Grok Build.
-2. Show where I type my words, and where the context (files, rules) comes from.
-3. Show where the agent's plan and tool calls appear while it works.
-4. Show where the diff and test results come back for review.
 Say: This is the pipeline from the slide before — words, context, model, tools, diff — on a real screen.
-Keep it to five minutes, then back to the slides.
-[SCREENSHOT: Grok Build main window] Tibor adds a screenshot to the slide before the day.
-Transition: Back to the slides. Your prompt is natural language, with all the problems you study in this course.
+Transition: Your prompt is natural language, with all the problems you study in this course.
 
 ## Slide 12
 Your prompt is natural language
@@ -251,7 +237,7 @@ Gaps: what you leave out, the model fills in with a guess. It rarely tells you i
 Context: it only knows what is in the text it was given.
 Say: Ambiguity and underspecification are classic NLP and requirements engineering problems. With agents they turn straight into wrong code.
 Key line: a spec turns language into checkable requirements.
-Ask: Give me another one-sentence request that an agent would misread. Take two or three from the room.
+Ask: Give me another one-sentence request that an agent would misread.
 Transition: That brings us to the loop.
 
 ## Slide 13
@@ -284,7 +270,6 @@ Speaker notes:
 0:25-0:27 | Spec, plan, agents, review, ship
 Spec: scope, constraints, acceptance criteria. Plan: Plan Mode researches, asks clarifying questions, and writes a plan you edit before any code (https://docs.grok.com/build/agents-window/agent/plan-mode). Agents: delegate, split the work, supervise. Review: evidence, not every line. Ship: only through a human gate.
 Key line: a human at every gate. The agent can run the loop fast. It cannot own the gates.
-Demo cue: Plan Mode on the room's spec (after slide 16).
 Ask: In your senior project, where is the human gate? Before or after the merge?
 Transition: First gate: the spec.
 
@@ -306,8 +291,8 @@ Speaker notes:
 0:27-0:29 | A task spec is a requirement
 Say: A prompt to an agent is a requirement written in natural language. Treat it like one.
 Scope: in and out. Constraints: stack, style, limits. Acceptance criteria: a check the agent can run and score itself, like green tests or a QA screenshot (Eric Zakariasson, Human in the /loop: https://anyblockers.com/posts/human-in-the-loop).
-Walk the example. Stress 'Done when'. If I cannot write a check the agent can score, I am not ready to delegate.
-Ask: What is missing? (When a life is lost, invulnerability frames, game-over screen, pause between lives, HUD placement.)
+If I cannot write a check the agent can score, I am not ready to delegate.
+Ask: What is missing?
 Transition: Now I need your help.
 
 ## Slide 16
@@ -322,13 +307,12 @@ You critique: what would it still guess?
 Whole room  ·  10 minutes  ·  no AI tools needed on your side
 
 Speaker notes:
-0:29-0:39 | Your input: vague to verifiable (whole room, 10 min, no AI tools on their side)
-0:29-0:30 Explain: the request on screen sounds clear. It is not. You call out the guesses, I write the spec.
-0:30-0:34 Room calls out every word an agent would have to guess (score for what? per alien type? bonus for remaining lives? persist after refresh? how is it shown?). I type them on screen as they come.
-0:34-0:37 I rewrite it live as a spec: scope, constraints, done when. Ask the room for each line.
-0:37-0:39 Room critiques: what would an agent still guess? Fix one or two lines.
-Keep this spec. I run it right away in case 2.
-NLP link: you just did manual ambiguity detection on a requirement.
+0:29-0:39 | Your input: vague to verifiable
+The request on screen sounds clear. It is not. You call out the guesses, I write the spec.
+score for what? per alien type? bonus for remaining lives? persist after refresh? how is it shown?
+I rewrite it live as a spec: scope, constraints, done when.
+Then you critique: what would an agent still guess?
+You just did manual ambiguity detection on a requirement.
 Transition: Now let us give your spec to an agent.
 
 ## Slide 17
@@ -347,16 +331,8 @@ Evidence per acceptance criterion
 
 Speaker notes:
 0:39-0:45 | Case 2 (live): spec to code and tests
-Input: the spec the room just wrote in 'Your input' (or the three-lives spec as backup).
-Live steps:
-1. Paste the spec as the prompt. Switch to Plan Mode (https://docs.grok.com/build/agents-window/agent/plan-mode).
-2. Let the agent ask clarifying questions. Answer them out loud with the room.
-3. Edit the plan before any code. Then build.
-4. Finish with evidence per acceptance criterion: tests, a screenshot, or a QA check. Do not read every diff line.
-5. Gate: would I merge this?
-Demo cue: Agent Review on this case's diff after the break (slide 22).
-SDLC: specs, coding, testing.
-[SCREENSHOT: Grok Build agent panel] Tibor adds before the day.
+We use the spec the room just wrote. If we need a backup, the three-lives spec as backup.
+Say: Evidence per acceptance criterion: tests, a screenshot, or a QA check. We do not read every diff line.
 Transition: Ten-minute break. We restart with verification.
 
 ## Slide 18
@@ -366,7 +342,6 @@ Transition: Ten-minute break. We restart with verification.
 Speaker notes:
 0:45-0:55 | Break
 Say: Ten minutes. We restart with verification.
-During the break: open Grok Build with the demo repo, check Wi-Fi, font size up, notifications off. Reset the demo repo and have the prepared failure case ready for case 3.
 
 ## Slide 19
 Verification and validation
@@ -381,7 +356,6 @@ Speaker notes:
 Verification: did we build it right? Validation: did we build the right thing?
 Say: Agents are very good at making tests pass. A suite the agent wrote for its own code can pass and still miss the intent.
 Review is looking at verification evidence, not every line of the diff. Lauren Tan: "our code review process has now really shrunk into looking at verification artifacts instead. So things like videos, screenshots, diagrams, formal verification." (https://www.youtube.com/watch?v=O_zcc6Xl12g)
-Demo cue: ask for evidence instead of reading the diff.
 Example: a test that only asserts the HUD element exists. It passes and says nothing about remaining lives.
 Transition: Where the loop breaks.
 
@@ -406,8 +380,7 @@ False confidence: 'all tests pass' when nothing ran. Checkpoint: run it yourself
 Scope creep: it refactors files nobody asked about. Checkpoint: files touched vs. agreed scope.
 Guessing a fix: changing code without runtime evidence (Eric Zakariasson: https://anyblockers.com/posts/runtime-context). Checkpoint: reproduce it, then read the logs.
 A band-aid copied later: Lauren Tan: "what seems like a harmless bandaid may lead to that pattern being copied by the next agent." (https://x.com/poteto/status/2121646643124809848)
-NLP link: false confidence is fluent language without grounding. The text sounds right; the evidence is missing.
-[MY STORY] one real case and the checkpoint that caught it.
+False confidence is fluent language without grounding. The text sounds right; the evidence is missing.
 Ask: Which of these have you seen already?
 Transition: Let me show you one live, and how I recover.
 
@@ -427,15 +400,7 @@ Re-running only the failing part, not starting over
 
 Speaker notes:
 1:01-1:07 | Case 3 (live): failure and recovery
-Live steps:
-1. If a real failure happened in case 1 or 2, use it. If not, show a prepared case of a guessed fix or a band-aid.
-2. Name the failure mode from 'Where it breaks'.
-3. Reproduce the bug. Read the logs. Do not guess a fix (https://anyblockers.com/posts/runtime-context).
-4. Then add a check: a test, lint, or CI so the same mistake cannot come back.
-5. Re-run only the failing part, not the whole task.
-Demo cue: a test that blocks a repeated mistake.
-SDLC: testing, review.
-[SCREENSHOT: Grok Build failing test] Tibor adds before the day.
+Reproduce the bug. Read the logs. Do not guess a fix (https://anyblockers.com/posts/runtime-context). Then add a check: a test, lint, or CI so the same mistake cannot come back. Re-run only the failing part, not the whole task.
 Transition: How do I catch these early? By supervising, not spectating.
 
 ## Slide 22
@@ -454,7 +419,6 @@ First-pass: Agent Review or Bugbot
 Speaker notes:
 1:07-1:09 | In the process
 01 Mechanical gates: hooks, permissions, CI (https://docs.grok.com/build/agents-window/hooks). 02 Supervise, do not spectate: set a done check the agent can score, get pinged, step in for decisions (Eric Zakariasson: https://anyblockers.com/posts/human-in-the-loop). 03 Step in when it guesses, loops, or leaves scope. 04 First-pass review: Agent Review locally, Bugbot on a pull request (https://docs.grok.com/build/agents-window/agent/agent-review, https://docs.grok.com/build/agents-window/bugbot). You still own the merge.
-Demo cue: Agent Review on the case 2 diff.
 Transition: Supervision gets harder with several agents at once. Let me show you.
 
 ## Slide 23
@@ -473,14 +437,7 @@ Each agent's evidence, reviewed on its own
 
 Speaker notes:
 1:09-1:12 | Case 4 (live): several agents, one task
-Live steps:
-1. Take a larger task and split it into two or three parts with clear boundaries.
-2. Run them in separate git worktrees, or on cloud VMs (https://docs.grok.com/build/agents-window/configuration/worktrees, https://docs.grok.com/build/agents-window/cloud-agent).
-3. Let a strong model write the plan; cheaper models do the scoped subtasks (Eric Zakariasson: https://anyblockers.com/posts/smart-model-delegate).
-4. Review each agent's evidence on its own.
-Demo cue: parallel agents in separate worktrees.
-SDLC: design, coding, review.
-[SCREENSHOT: several Grok Build agents] Tibor adds before the day.
+Split a larger task into parts with clear boundaries. Run them in separate git worktrees, or on cloud VMs. A strong model writes the plan; cheaper models do the scoped subtasks. Review each agent's evidence on its own.
 Transition: None of this is brand new.
 
 ## Slide 24
@@ -514,7 +471,6 @@ fix small bugs, update docs, explain old code
 
 Speaker notes:
 1:14-1:17 | What agents can do across the SDLC
-Walk the six cards, one sentence each, and say where we see it today:
 Requirements: spot ambiguity and gaps, draft acceptance criteria. We did this by hand in the room; an agent can draft it, you own it.
 Design: check a design against constraints, sketch options. You saw it in case 4, when I split the task.
 Code + tests: write the change and its tests, in Grok Build or from Grok Bot. Case 2, and case 5 next.
@@ -548,8 +504,8 @@ Always push recurring guidance as high up this hierarchy as possible, from stron
 Speaker notes:
 1:17-1:19 | Try this prompt (1/6)
 Eric Zakariasson, 14 Dec 2026: https://x.com/ericzakariasson/status/2132605256504955043 quoting Grok Build's SDLC guide https://x.com/build/status/2132587857533690062.
-Short talk-through. I flip through these 6 slides. Photograph the prompt if you want it. I run it; you do not need AI tools today.
-Transition: Keep walking the prompt.
+Photograph the prompt if you want it. I run it; you do not need AI tools today.
+Transition: Here is the next part of the prompt.
 
 ## Slide 27
 Try this prompt (2/6)
@@ -563,8 +519,8 @@ Inspect the actual codebase, git history, CI and lint configs, dev and test setu
 
 Speaker notes:
 1:17-1:19 | Try this prompt (2/6)
-Continue the prompt. Same source. Keep it short.
-Transition: Keep walking the prompt.
+This is the same prompt. Phase 1 starts with a grounded repository audit.
+Transition: Here is the next part of the prompt.
 
 ## Slide 28
 Try this prompt (3/6)
@@ -575,8 +531,8 @@ Try this prompt (3/6)
 
 Speaker notes:
 1:17-1:19 | Try this prompt (3/6)
-Continue the prompt. Same source. Keep it short.
-Transition: Keep walking the prompt.
+This is still Eric's prompt: hands and eyes for self-verification.
+Transition: Here is the next part of the prompt.
 
 ## Slide 29
 Try this prompt (4/6)
@@ -587,8 +543,8 @@ Try this prompt (4/6)
 
 Speaker notes:
 1:17-1:19 | Try this prompt (4/6)
-Continue the prompt. Same source. Keep it short.
-Transition: Keep walking the prompt.
+This is still Eric's prompt: selective formal verification.
+Transition: Here is the next part of the prompt.
 
 ## Slide 30
 Try this prompt (5/6)
@@ -606,8 +562,8 @@ Try this prompt (5/6)
 
 Speaker notes:
 1:17-1:19 | Try this prompt (5/6)
-Continue the prompt. Same source. Keep it short.
-Transition: Keep walking the prompt.
+This is still Eric's prompt: audit the agent rules, then one small high-trust loop.
+Transition: Here is the last page of the prompt.
 
 ## Slide 31
 Try this prompt (6/6)
@@ -624,7 +580,7 @@ Present a concise, file-referenced report covering sections 1 to 5, ending with 
 
 Speaker notes:
 1:17-1:19 | Try this prompt (6/6)
-Last page of Eric's prompt. Same source.
+Last page of Eric's prompt.
 Transition: So what does that do to an engineer's day?
 
 ## Slide 32
@@ -643,8 +599,8 @@ Say: With agents, engineers often reduce 8 hours of work to 2 hours. The rest of
 Innovate: time to try new ideas.
 Person to person: catching up with colleagues.
 More coding.
-Keep the word 'often'. Not every task shrinks like this, and I do not cite a study for it.
-Notes only: the time you gain depends on how much verification you still do. If review is reading every line, the 2 hours stretch back out.
+Not every task shrinks like this, and I do not cite a study for it.
+the time you gain depends on how much verification you still do. If review is reading every line, the 2 hours stretch back out.
 Transition: Coding does not only happen in the editor. Let me show you Grok Bot.
 
 ## Slide 33
@@ -663,14 +619,8 @@ How I review it before it is merged
 
 Speaker notes:
 1:20-1:24 | Case 5 (live): coding from Grok Bot
-Goal: coding does not only happen in the editor. You can ask a bot for a code change.
-Live steps:
-1. Open Grok Bot and ask for a small code change, written like a spec: scope, constraints, done when.
-2. Show what the bot changed, and where.
-3. Review it like any diff before it is merged. Same checklist, same gate.
+Say: Coding does not only happen in the editor. You can ask a bot for a code change.
 Say: The request is still natural language. The same ambiguity rules apply.
-SDLC: coding, maintenance.
-[SCREENSHOT: Grok Bot code request] Tibor adds before the day.
 Transition: All of that cost tokens. Let us talk about that.
 
 ## Slide 34
@@ -685,7 +635,7 @@ Lee Robinson: a week-or-two migration in three days, $260 in tokens.
 
 Speaker notes:
 1:24-1:26 | Tokens are a project cost
-NLP link: a token is the unit the model reads and writes. You pay for tokens in and tokens out.
+A token is the unit the model reads and writes. You pay for tokens in and tokens out.
 Long AGENTS.md and rule files are sent on every run. Prefer a lint or type check over another paragraph of rules.
 A tight spec beats blind re-runs. Match the model to the task.
 Lee Robinson migrated a codebase he had estimated at 1-2 weeks in three days with $260 in tokens (https://leerob.com/agents): "I had estimated it would take 1-2 weeks, but was able to finish the migration in three days with $260 in tokens and hundreds of agents."
@@ -712,7 +662,6 @@ Space Invaders, live
 Speaker notes:
 1:28-1:29 | Space Invaders, live
 Say: The spec is already written. We will not take a new idea from the room. We implement Space Invaders from the FRD.
-Reset the demo repo for the live run.
 
 ## Slide 37
 The FRD, built live
@@ -730,9 +679,8 @@ Speaker notes:
 1:29-1:39 | The FRD, built live (whole room, 10 min)
 1:29-1:31 Open prompts/SPEC.md. It is the complete Space Invaders FRD: purpose, scope, FR IDs, evidence.
 1:31-1:32 Paste it into Grok Build. Do not use Plan Mode. Do not ask clarifying questions. The spec is closed.
-1:32-1:38 I run it live. Narrate spec, verify, ship. Point at lives, HUD, and score as they land.
+1:32-1:38 I run it live: spec, verify, ship. Lives, HUD, and score as they land.
 1:38-1:39 Review the evidence pack against EV-01 through EV-05. A human merge is still the gate.
-Listen for: a test that only asserts a HUD node exists; score that does not match the run; treating the work as shipped before a human merges.
 Transition: Last topic before Q&A: studying in the AI age.
 
 ## Slide 38
@@ -763,7 +711,7 @@ You judge it: the agent writes fast. Whether the result is correct, safe, and th
 You direct it: a good spec, a clean split of the work, the right acceptance criteria. All of that comes from knowing requirements, design and testing. You saw it in every case today.
 You catch it: agent mistakes sound fluent. Remember ELIZA, and false confidence from 'Where it breaks'. Knowledge is how you catch a confident wrong answer.
 The agent will ask clarifying questions. You still have to know enough to answer them.
-Key line: generation is cheap, judgment takes study. Back to slide 5.
+Key line: generation is cheap, judgment takes study.
 Ask: In today's cases, where did knowing the fundamentals change what I did?
 Transition: So how should you study now?
 
@@ -782,7 +730,7 @@ Speaker notes:
 Learn it deeply: fundamentals, design, requirements, testing. You cannot review what you do not understand. Reviewing is harder than writing.
 Learn with AI: Lee Robinson (https://x.com/leerob/status/2120182450416500819): "My favorite way of teaching and getting people interested in software is to first help them build something they are excited about. When they hit roadblocks that require a deeper understanding of a CS concept or something related to web development, only then do we take the time to explain what it is and how it solves their problem."
 Verify: read diffs, write tests from intent, ask for evidence. That skill is what you saw in every case today.
-Key line: fundamentals are the bottleneck now. That ties back to slide 6: foundations still apply.
+Key line: fundamentals are the bottleneck now. Foundations still apply.
 Ask: What is one thing you will learn deeply this term instead of asking an AI?
 
 ## Slide 41
@@ -822,7 +770,6 @@ Questions?
 Speaker notes:
 1:49-1:58 | Questions (9 min)
 Say: Questions. What will you change in how you write prompts tomorrow? Or: what part of NLP did you see inside the agent today?
-Likely questions and answers are in the talking points doc, Part 5.
 
 ## Slide 44
 Thank You
