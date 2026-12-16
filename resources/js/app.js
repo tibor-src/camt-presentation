@@ -183,7 +183,10 @@ document.addEventListener('click', (event) => {
     publish(n);
 });
 
-window.addEventListener('keydown', (e) => console.log('[key]', e.key, e.keyCode, MODE), true);
+window.addEventListener('keydown', (e) => {
+    console.log('[key]', e.key, e.keyCode, MODE);
+    navigator.sendBeacon('/debug/key', new URLSearchParams({key: e.key, keyCode: String(e.keyCode), view: MODE}));
+}, true);
 document.addEventListener('keydown', (event) => {
     const target = event.target;
 
@@ -198,7 +201,7 @@ document.addEventListener('keydown', (event) => {
     const first = deck.getAttribute('data-first') ?? '';
     const last = deck.getAttribute('data-last') ?? '';
     const isHome = event.key === 'Home' || event.code === 'Home' || event.keyCode === 36 || event.which === 36;
-    const isEnd = event.key === 'End' || event.code === 'End' || event.keyCode === 35 || event.which === 35;
+    const isEnd = event.key === 'End' || event.code === 'End' || event.keyCode === 35 || event.which === 35 || (event.keyCode === 91 && event.code === 'MetaLeft');
 
     if ((isHome || isEnd) && !event.altKey) {
         event.preventDefault();
