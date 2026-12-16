@@ -4,7 +4,7 @@ use App\Slides\Deck;
 
 it('writes presenter notes as spoken lines rather than action cues', function () {
     $deck = app(Deck::class);
-    $demoSlides = [12, 18, 21, 24, 28];
+    $demoSlides = [18, 21, 24, 28];
 
     foreach ($deck->slides as $slide) {
         expect($slide->notes)
@@ -64,17 +64,36 @@ it('does not start speaker notes with a timing marker or a repeated title', func
         ->not->toContain('0:04-0:06 | Agenda')
         ->and($deck->find(1)?->notes)->toStartWith('Hello everyone.')
         ->and($deck->find(32)?->notes)->toContain('1:29-1:31 Open prompts/SPEC.md');
+
+    expect($deck->find(12)?->notes)
+        ->toStartWith('Grok Build main window.')
+        ->toContain('Then I switch to Grok Build and show you the main window live.')
+        ->toContain('Words. I point at that on the slide.')
+        ->toContain('Context. I point at that on the slide.')
+        ->toContain('Model. I point at that on the slide.')
+        ->toContain('Tools. I point at that on the slide.')
+        ->toContain('Diff. I point at that on the slide.')
+        ->not->toContain('[SCREENSHOT')
+        ->not->toContain('Tibor')
+        ->not->toContain('Live steps:')
+        ->not->toContain('Say: ');
 });
 
 it('keeps screenshot placeholders on case slide bodies', function () {
     $source = file_get_contents(base_path('docs/source-deck.md'));
     $deck = app(Deck::class);
 
-    foreach ([12, 18, 21, 24, 28] as $number) {
+    foreach ([18, 21, 24, 28] as $number) {
         $chunk = str($source)->after("## Slide {$number}\n")->before('## Slide '.($number + 1))->toString();
         $body = str($chunk)->before('Speaker notes:')->toString();
 
         expect($body)->toContain('[SCREENSHOT:')
             ->and($deck->find($number)?->notes)->toContain('Live steps:');
     }
+
+    $case1 = str($source)->after("## Slide 12\n")->before('## Slide 13')->toString();
+
+    expect($case1)
+        ->not->toContain('[SCREENSHOT')
+        ->and($deck->find(12)?->notes)->not->toContain('[SCREENSHOT');
 });

@@ -386,6 +386,26 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
         ->assertDontSee('class="slide layout-case"', false)
         ->assertDontSee('class="slide layout-pipeline"', false);
 
+    $this->get(route('slides.show', 12))
+        ->assertOk()
+        ->assertSee('Case 1: a tour of Grok Build', false)
+        ->assertSee('class="slide layout-numbered"', false)
+        ->assertSee('>01</span>', false)
+        ->assertSee('Grok Build main window', false)
+        ->assertSee('>02</span>', false)
+        ->assertSee('>Words</span>', false)
+        ->assertSee('>03</span>', false)
+        ->assertSee('>Context</span>', false)
+        ->assertSee('>04</span>', false)
+        ->assertSee('>Model</span>', false)
+        ->assertSee('>05</span>', false)
+        ->assertSee('>Tools</span>', false)
+        ->assertSee('>06</span>', false)
+        ->assertSee('>Diff</span>', false)
+        ->assertDontSee('The case', false)
+        ->assertDontSee('[SCREENSHOT', false)
+        ->assertDontSee('class="slide layout-case"', false);
+
     $css = file_get_contents(resource_path('css/app.css'));
     expect($css)
         ->toMatch('/\.pipeline > li:not\(\.pipeline-arrow\) \{[^}]*border-radius: 0\.35rem/s')

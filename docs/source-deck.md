@@ -238,28 +238,26 @@ Transition: Let me show you that pipeline on a real screen.
 
 ## Slide 12
 Case 1: a tour of Grok Build
-The case
-first look at the workspace
-What I show
-where I type, what returns
-SDLC stage
-every stage
-[SCREENSHOT: Grok Build main window]
-Point out in the UI
-Where my words and the context go in
-Where the agent's plan and tool calls show up
-Where the diff and test results come back for review
+01
+Grok Build main window
+02
+Words
+03
+Context
+04
+Model
+05
+Tools
+06
+Diff
 
 Speaker notes:
-Goal: the room knows what the screen shows before any coding.
-Live steps:
-1. Open the demo repo in Grok Build.
-2. Show where I type my words, and where the context (files, rules) comes from.
-3. Show where the agent's plan and tool calls appear while it works.
-4. Show where the diff and test results come back for review.
-This is the pipeline from the slide before — words, context, model, tools, diff — on a real screen.
-Keep it to five minutes, then back to the slides.
-[SCREENSHOT: Grok Build main window] Tibor adds a screenshot to the slide before the day.
+Grok Build main window. I point at it on the slide. Then I switch to Grok Build and show you the main window live.
+Words. I point at that on the slide. Then I switch to Grok Build and show you where I type.
+Context. I point at that on the slide. Then I switch to Grok Build and show you where the context comes from.
+Model. I point at that on the slide. Then I switch to Grok Build and show you where the model is working.
+Tools. I point at that on the slide. Then I switch to Grok Build and show you the tool calls.
+Diff. I point at that on the slide. Then I switch to Grok Build and show you the diff and the test results.
 Transition: Back to the slides. Your prompt is natural language, with all the problems you study in this course.
 
 ## Slide 13
