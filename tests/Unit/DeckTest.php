@@ -75,6 +75,14 @@ it('loads 39 talk slides ending on Thank You', function () {
         ->and($deck->find(13)?->title)->toBe('Your prompt is natural language programming')
         ->and($deck->find(15)?->title)->toBe('Spec → plan → agents → review → ship')
         ->and($deck->find(15)?->layout)->toBe('pipeline')
+        ->and($deck->find(18)?->title)->toBe('Case 2: spec to code and tests')
+        ->and($deck->find(18)?->layout)->toBe('case-tour')
+        ->and($deck->find(18)?->layout)->not->toBe('case')
+        ->and($deck->find(18)?->pairs())->toBe([
+            ['term' => 'Paste the spec', 'text' => 'and switch to Plan Mode'],
+            ['term' => 'Walk through the questions', 'text' => 'and the plan it drafts, live with the room'],
+            ['term' => 'Build after sign-off', 'text' => 'only after the plan is reviewed'],
+        ])
         ->and($deck->find(21)?->title)->toBe('Case 3: failure and recovery')
         ->and($deck->find(22)?->title)->toBe('What SE')
         ->and($deck->find(22)?->layout)->toBe('numbered')

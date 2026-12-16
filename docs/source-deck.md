@@ -344,29 +344,19 @@ Transition: Now let us give your spec to an agent.
 
 ## Slide 18
 Case 2: spec to code and tests
-The case
-one task, one agent
-What I show
-a room spec becomes code
-SDLC stage
-specs, coding, testing
-[SCREENSHOT: Grok Build agent panel]
-Point out in the UI
-The spec, pasted as the prompt
-Plan Mode questions, then the editable plan
-Evidence per acceptance criterion
+Paste the spec
+and switch to Plan Mode
+Walk through the questions
+and the plan it drafts, live with the room
+Build after sign-off
+only after the plan is reviewed
 
 Speaker notes:
-Input: the spec the room just wrote in 'Your input' (or the three-lives spec as backup).
-Live steps:
-1. Paste the spec as the prompt. Switch to Plan Mode (https://docs.grok.com/build/agents-window/agent/plan-mode).
-2. Let the agent ask clarifying questions. Answer them out loud with the room.
-3. Edit the plan before any code. Then build.
-4. Finish with evidence per acceptance criterion: tests, a screenshot, or a QA check. Do not read every diff line.
-5. Gate: would I merge this?
-Demo cue: Agent Review on this case's diff (slide 21).
+The spec is the one the room just wrote, or the four-lives spec as backup.
+Paste the spec: and switch to Plan Mode. I point at that on the slide. Then I switch to Grok Build and paste the spec and switch to Plan Mode (https://docs.grok.com/build/agents-window/agent/plan-mode).
+Walk through the questions: and the plan it drafts, live with the room. I point at that on the slide. Then I switch to Grok Build and walk through the questions and the plan live with the room.
+Build after sign-off: only after the plan is reviewed. I point at that on the slide. Then I switch to Grok Build and we build only after the plan is reviewed and signed off.
 SDLC: specs, coding, testing.
-[SCREENSHOT: Grok Build agent panel] Tibor adds before the day.
 Transition: We restart with verification.
 
 ## Slide 19

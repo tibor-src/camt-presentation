@@ -456,8 +456,36 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
 
     $this->get(route('slides.show', 18))
         ->assertOk()
-        ->assertSee('Plan Mode questions, then the editable plan', false)
-        ->assertSee('Evidence per acceptance criterion', false);
+        ->assertSee('Case 2: spec to code and tests', false)
+        ->assertSee('class="slide layout-case-tour"', false)
+        ->assertSee('class="cards cards-3"', false)
+        ->assertSee('>Paste the spec</h2>', false)
+        ->assertSee('and switch to Plan Mode', false)
+        ->assertSee('>Walk through the questions</h2>', false)
+        ->assertSee('and the plan it drafts, live with the room', false)
+        ->assertSee('>Build after sign-off</h2>', false)
+        ->assertSee('only after the plan is reviewed', false)
+        ->assertDontSee('The case', false)
+        ->assertDontSee('Evidence per acceptance criterion', false)
+        ->assertDontSee('[SCREENSHOT', false)
+        ->assertDontSee('class="slide layout-case"', false);
+
+    $this->get(route('slides.presenter', 18))
+        ->assertOk()
+        ->assertSee('class="slide is-preview layout-case-tour"', false)
+        ->assertSee('>Paste the spec</h2>', false)
+        ->assertSee('>Walk through the questions</h2>', false)
+        ->assertSee('>Build after sign-off</h2>', false)
+        ->assertSee('four-lives spec as backup', false)
+        ->assertSee('We restart with verification.', false)
+        ->assertDontSee('[SCREENSHOT', false)
+        ->assertDontSee('three-lives', false);
+
+    expect(app(SlidePdfExporter::class)->html())
+        ->toContain('>Paste the spec</h2>')
+        ->toContain('and switch to Plan Mode')
+        ->toContain('>Walk through the questions</h2>')
+        ->toContain('>Build after sign-off</h2>');
 
     $this->get(route('slides.show', 19))
         ->assertOk()
@@ -599,7 +627,8 @@ it('uses Space Invaders examples instead of a CSV export or student search', fun
 
     $this->get(route('slides.presenter', 18))
         ->assertOk()
-        ->assertSee('three-lives spec as backup', false)
+        ->assertSee('four-lives spec as backup', false)
+        ->assertDontSee('three-lives spec as backup', false)
         ->assertDontSee('CSV export spec', false);
 
     $this->get(route('slides.presenter', 19))
