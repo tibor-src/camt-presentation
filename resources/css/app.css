@@ -197,7 +197,8 @@
         font-size: clamp(1.7rem, 3.6vw, 2.6rem);
         font-weight: 600;
         line-height: 1.2;
-        max-width: 22ch;
+        max-width: none;
+        white-space: nowrap;
         margin: 0;
     }
 
@@ -850,6 +851,11 @@ body.deck.is-export .prompt-body {
 }
 
 body.deck.is-export .slide.layout-title .lede {
+    max-width: none;
+    white-space: nowrap;
+}
+
+body.deck.is-export .slide.layout-why-now .why-now-sub {
     max-width: none;
     white-space: nowrap;
 }
