@@ -580,7 +580,7 @@ it('uses Space Invaders examples instead of a CSV export or student search', fun
 
     $this->get(route('slides.show', 16))
         ->assertOk()
-        ->assertSee('add three lives to Space Invaders', false)
+        ->assertSee('Space Invaders should have a total of four lives', false)
         ->assertDontSee('CSV export', false);
 
     $this->get(route('slides.show', 17))

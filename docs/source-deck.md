@@ -311,7 +311,7 @@ stack, style, limits
 Acceptance criteria
 a check the agent can run and score
 Example
-Task: add three lives to Space Invaders
+Task: Space Invaders should have a total of four lives
 In scope: the player ship and HUD only
 Constraints: no new dependencies, keep the existing controls
 Done when: tests cover 0, 1, and 3 lives, and a QA screenshot shows the HUD matching remaining lives
