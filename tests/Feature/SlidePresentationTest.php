@@ -588,6 +588,9 @@ it('uses Space Invaders examples instead of a CSV export or student search', fun
     $this->get(route('slides.show', 17))
         ->assertOk()
         ->assertSee('Add a score to Space Invaders.', false)
+        ->assertSee('Whole room', false)
+        ->assertDontSee('10 minutes', false)
+        ->assertDontSee('no AI tools needed on your side', false)
         ->assertDontSee('student app', false);
 
     $this->get(route('slides.presenter', 17))

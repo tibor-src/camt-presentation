@@ -332,7 +332,7 @@ You call out every word an agent would guess
 I rewrite it live: scope, constraints, done when
 3
 You critique: what would it still guess?
-Whole room  ·  10 minutes  ·  no AI tools needed on your side
+Whole room
 
 Speaker notes:
 The request on screen sounds clear. It is not. You call out the guesses, I write the spec.
