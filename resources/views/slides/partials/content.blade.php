@@ -116,7 +116,7 @@
 
     @case('cost')
         <h1>{{ $title }}</h1>
-        <ul class="cards cards-3">
+        <ul class="cards cost-grid">
             @foreach ($slide->costSections() as $section)
                 <li class="card">
                     <h2>{{ $section['heading'] }}</h2>

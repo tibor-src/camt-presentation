@@ -323,11 +323,18 @@
         max-width: none;
     }
 
-    .slide.layout-cost .cards {
+    .slide.layout-cost .cost-grid {
         flex: 1;
         min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto;
         align-items: stretch;
         gap: 0.75rem;
+    }
+
+    .slide.layout-cost .cost-grid .card:last-child {
+        grid-column: 1 / -1;
     }
 
     .slide.layout-cost .card {
@@ -357,7 +364,27 @@
         padding: 0.22rem 0.3rem 0.22rem 0;
         border-bottom: 1px solid var(--color-line);
         vertical-align: top;
-        overflow-wrap: anywhere;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+
+    .slide.layout-cost .cost-table:not(.cost-highlight) th:first-child,
+    .slide.layout-cost .cost-table:not(.cost-highlight) td:first-child {
+        width: 34%;
+    }
+
+    .slide.layout-cost .cost-table:not(.cost-highlight) td:last-child {
+        white-space: nowrap;
+    }
+
+    .presenter .slide.layout-cost .cost-table {
+        font-size: 0.62rem;
+        line-height: 1.22;
+    }
+
+    .presenter .slide.layout-cost .cost-highlight td {
+        font-size: 0.95rem;
+        white-space: nowrap;
     }
 
     .slide.layout-cost .cost-table th {
@@ -377,6 +404,7 @@
         line-height: 1.25;
         border-bottom: 0;
         padding-top: 0.35rem;
+        white-space: nowrap;
     }
 
     .kicker,
@@ -944,6 +972,10 @@ body.deck.is-export .slide.layout-why-now h2.why-now-sub {
 
 body.deck.is-export .slide.layout-cost {
     gap: 0.45rem;
+}
+
+body.deck.is-export .slide.layout-cost .cost-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
 body.deck.is-export .slide.layout-cost .cost-table {

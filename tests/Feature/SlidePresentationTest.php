@@ -652,14 +652,19 @@ it('renders cost of AI agents as three card tables', function () {
     $presenter = $this->get(route('slides.presenter', 6))->assertOk()->getContent();
     $export = app(SlidePdfExporter::class)->html();
 
+    $css = file_get_contents(resource_path('css/app.css'));
+
     expect($html)->toContain('class="slide layout-cost"')
         ->and($presenter)->toContain('class="slide is-preview layout-cost"')
-        ->and($export)->toContain('class="slide layout-cost"');
+        ->and($export)->toContain('class="slide layout-cost"')
+        ->and($css)->toContain('.slide.layout-cost .cost-grid')
+        ->and($css)->toContain('grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)')
+        ->and($css)->toContain('.slide.layout-cost .cost-grid .card:last-child');
 
     foreach ([$html, $presenter, $export] as $page) {
         expect($page)
             ->toContain('>Cost of AI agents</h1>')
-            ->toContain('class="cards cards-3"')
+            ->toContain('class="cards cost-grid"')
             ->toContain('>Model cost</h2>')
             ->toContain('>Price per million tokens</th>')
             ->toContain('>Grok 4.7</td>')
