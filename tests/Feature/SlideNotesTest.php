@@ -103,7 +103,9 @@ it('does not start speaker notes with a timing marker or a repeated title', func
         ->not->toContain('Tibor');
 
     expect($deck->find(21)?->notes)
-        ->toStartWith('Four years of SE still apply:')
+        ->toStartWith('Requirements engineering still owns the spec.')
+        ->toContain('Verification, validation, and testing still answer: did we build it right, and did we build the right thing?')
+        ->toContain('Code review, process, and traceability still own the merge.')
         ->toContain('Agents change the speed, not the discipline.')
         ->toContain('Verification and validation: did we build it right, and did we build the right thing?')
         ->not->toContain('Say: ')

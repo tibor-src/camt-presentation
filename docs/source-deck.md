@@ -397,13 +397,18 @@ Transition: Foundations still apply: four years of SE, at a new speed.
 ## Slide 21
 Foundations still apply
 Requirements
-verification and validation, testing, process
-Speed
-agents change the speed, not the discipline
-Four years of SE still apply.
+the spec an agent cannot invent for you
+V&V and testing
+did we build it right, and the right thing
+Review and process
+code review and traceability still own the merge
+Agents change the speed, not the discipline.
 
 Speaker notes:
-Four years of SE still apply: requirements, verification and validation, testing, process. Agents change the speed, not the discipline.
+Requirements engineering still owns the spec. An agent fills gaps with a guess.
+Verification, validation, and testing still answer: did we build it right, and did we build the right thing? A suite the agent wrote can pass and miss the HUD.
+Code review, process, and traceability still own the merge. I do not skip a human gate because the diff looks fluent.
+Agents change the speed, not the discipline.
 Transition: Verification and validation: did we build it right, and did we build the right thing?
 
 ## Slide 22

@@ -512,11 +512,14 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
     $this->get(route('slides.show', 21))
         ->assertOk()
         ->assertSee('Foundations still apply', false)
-        ->assertSee('Four years of SE still apply.', false)
         ->assertSee('>Requirements</h2>', false)
-        ->assertSee('verification and validation, testing, process', false)
-        ->assertSee('>Speed</h2>', false)
-        ->assertSee('agents change the speed, not the discipline', false);
+        ->assertSee('the spec an agent cannot invent for you', false)
+        ->assertSee('>V&amp;V and testing</h2>', false)
+        ->assertSee('did we build it right, and the right thing', false)
+        ->assertSee('>Review and process</h2>', false)
+        ->assertSee('code review and traceability still own the merge', false)
+        ->assertSee('Agents change the speed, not the discipline.', false)
+        ->assertDontSee('>Speed</h2>', false);
 
     $this->get(route('slides.presenter', 21))
         ->assertOk()

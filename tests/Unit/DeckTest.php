@@ -91,7 +91,12 @@ it('loads 41 talk slides ending on Thank You', function () {
         ->and($deck->find(20)?->conceptBlocks()['kicker'])->toBe('Models invent, omit, and overstate.')
         ->and($deck->find(21)?->title)->toBe('Foundations still apply')
         ->and($deck->find(21)?->layout)->toBe('concepts')
-        ->and($deck->find(21)?->conceptBlocks()['kicker'])->toBe('Four years of SE still apply.')
+        ->and($deck->find(21)?->conceptBlocks()['kicker'])->toBe('Agents change the speed, not the discipline.')
+        ->and($deck->find(21)?->conceptBlocks()['pairs'])->toBe([
+            ['term' => 'Requirements', 'text' => 'the spec an agent cannot invent for you'],
+            ['term' => 'V&V and testing', 'text' => 'did we build it right, and the right thing'],
+            ['term' => 'Review and process', 'text' => 'code review and traceability still own the merge'],
+        ])
         ->and($deck->find(22)?->title)->toBe('Verification and validation')
         ->and($deck->find(23)?->title)->toBe('Where it breaks')
         ->and($deck->find(24)?->title)->toBe('Case 3: failure and recovery')
