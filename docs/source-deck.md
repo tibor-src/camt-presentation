@@ -166,7 +166,6 @@ Rules, then learning from data, then language models that act
 
 Speaker notes:
 0:13-0:16 | A brief history of AI
-Walk left to right, one sentence each. Keep it to three minutes.
 1956: the Dartmouth workshop gives the field its name, artificial intelligence. For decades most of the work is rules written by hand, then statistics.
 1966: ELIZA, Joseph Weizenbaum's chatbot at MIT. It matched patterns in your sentence and echoed them back. No understanding at all, and people still felt understood. Keep that in mind: fluent text is not understanding.
 2012: deep learning takes off. Neural networks learn from data instead of hand-written rules. Image recognition is the first big public win.

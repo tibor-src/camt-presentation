@@ -517,6 +517,18 @@ it('shows Eric Zakariasson SDLC prompt in full after the SDLC slide', function (
         ->assertSee('  - A triage-to-evidence loop that ingests bug or feedback reports, has an agent reproduce them via the verification harness, proposes a fix with reviewable evidence, and checks post-release signals.', false);
 });
 
+it('drops the three-minute walk cue from the AI history notes', function () {
+    $this->get(route('slides.presenter', 9))
+        ->assertOk()
+        ->assertSee('0:13-0:16 | A brief history of AI', false)
+        ->assertSee('1956: the Dartmouth workshop', false)
+        ->assertSee('1966: ELIZA', false)
+        ->assertSee('2022: ChatGPT', false)
+        ->assertSee('2025: agentic engineering', false)
+        ->assertSee('Key line: from rules, to learning from data, to language models that act.', false)
+        ->assertDontSee('Walk left to right, one sentence each. Keep it to three minutes.', false);
+});
+
 it('keeps agenda on slide 3 and the poll on slide 4', function () {
     $this->get(route('slides.presenter', 2))
         ->assertOk()
