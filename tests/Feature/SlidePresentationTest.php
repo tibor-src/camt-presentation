@@ -55,8 +55,9 @@ it('presents a two-hour agenda with one break', function () {
     $this->get(route('slides.show', 3))
         ->assertOk()
         ->assertSee('Today, in 2 hours', false)
-        ->assertSee('break at 0:45', false)
+        ->assertSee('Live demos throughout', false)
         ->assertSee('FRD live, study', false)
+        ->assertDontSee('break at 0:45', false)
         ->assertDontSee('Ideas, study', false)
         ->assertDontSee('Today, in 3 hours', false)
         ->assertDontSee('breaks at 0:57 and 1:55', false);
@@ -68,6 +69,29 @@ it('presents a two-hour agenda with one break', function () {
         ->assertDontSee('You bring ideas and requirements', false)
         ->assertDontSee('Three hours, two breaks', false)
         ->assertDontSee('credits', false);
+});
+
+it('renders the agenda note as one line without a break', function () {
+    $source = file_get_contents(base_path('docs/source-deck.md'));
+    $agenda = str($source)->after('## Slide 3')->before('## Slide 4')->toString();
+    $audience = $this->get(route('slides.show', 3))->assertOk()->getContent();
+    $presenter = $this->get(route('slides.presenter', 3))->assertOk()->getContent();
+    $css = file_get_contents(resource_path('css/app.css'));
+
+    expect($agenda)
+        ->toContain('Live demos throughout')
+        ->not->toContain('break');
+
+    foreach ([$audience, $presenter] as $html) {
+        expect($html)
+            ->toContain('class="agenda-note"')
+            ->toContain('>Live demos throughout</li>')
+            ->not->toContain('break at 0:45');
+    }
+
+    expect($css)
+        ->toContain(".agenda li.agenda-note {\n        display: block;")
+        ->not->toContain('.agenda-note,');
 });
 
 it('says 25 talks on slide 2', function () {

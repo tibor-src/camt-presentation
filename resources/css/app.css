@@ -351,7 +351,6 @@
         white-space: normal;
     }
 
-    .agenda-note,
     .timeline-kicker {
         grid-column: 1 / -1;
         color: var(--color-muted);
@@ -374,6 +373,16 @@
         align-items: baseline;
         padding: 0.45rem 0;
         border-bottom: 1px solid var(--color-line);
+    }
+
+    .agenda li.agenda-note {
+        display: block;
+        color: var(--color-muted);
+        border-bottom: 0;
+        padding-top: 0.35rem;
+        font-size: 1.05rem;
+        line-height: 1.4;
+        white-space: normal;
     }
 
     .agenda time,
