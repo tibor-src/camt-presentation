@@ -1,5 +1,5 @@
 # CMU CAMT Guest Seminar - Specs, Verification, and Coding Agents
-Source deck: https://docs.google.com/presentation/d/1wiyrUpa9XktomUwDl9K33vSXZuYYm1_ClD7d0vVZlY0/edit (revision tzNGimkRv-Rq9w, 40 talk slides)
+Source deck: https://docs.google.com/presentation/d/1wiyrUpa9XktomUwDl9K33vSXZuYYm1_ClD7d0vVZlY0/edit (revision tzNGimkRv-Rq9w, 38 talk slides)
 
 ## Slide 1
 [image]
@@ -585,32 +585,6 @@ Ethics: a person stays accountable for what ships. IP: ownership and licensing o
 Transition: Space Invaders, live from the FRD.
 
 ## Slide 32
-Space Invaders, live
-[image: Cloud-with-alpha.gif]
-
-Speaker notes:
-The spec is already written. We will not take a new idea from the room. We implement Space Invaders from the FRD.
-
-## Slide 33
-The FRD, built live
-1
-Open prompts/SPEC.md — the complete Space Invaders FRD
-2
-Paste it into Grok Build. Do not use Plan Mode. Do not ask clarifying questions.
-3
-I run it live. Narrate spec, verify, ship.
-4
-Review lives, HUD, and score against the evidence pack
-Whole room  ·  10 minutes  ·  the spec is written; I run the agent
-
-Speaker notes:
-1:29-1:31 Open prompts/SPEC.md. It is the complete Space Invaders FRD: purpose, scope, FR IDs, evidence.
-1:31-1:32 Paste it into Grok Build. Do not use Plan Mode. Do not ask clarifying questions. The spec is closed.
-1:32-1:38 I run it live: spec, verify, ship. Lives, HUD, and score as they land.
-1:38-1:39 Review the evidence pack against EV-01 through EV-05. A human merge is still the gate.
-Transition: Last topic before Q&A: studying in the AI age.
-
-## Slide 34
 Studying in the AI age
 [image: Cloud-with-alpha.gif]
 
@@ -618,7 +592,7 @@ Speaker notes:
 Last topic before Q&A. You are still students. How should you study when these tools exist?
 Transition: First, why study at all, if an agent can write the code?
 
-## Slide 35
+## Slide 33
 Why study more now, not less
 You judge it
 Agents write fast. Only you can say if it is right.
@@ -640,7 +614,7 @@ Key line: generation is cheap, judgment takes study.
 Ask: In today's cases, where did knowing the fundamentals change what I did?
 Transition: So how should you study now?
 
-## Slide 36
+## Slide 34
 How to study now
 Learn it deeply
 You cannot review what you do not understand
@@ -657,7 +631,7 @@ Verify: read diffs, write tests from intent, ask for evidence. That skill is wha
 Key line: fundamentals are the bottleneck now. Foundations still apply.
 Ask: What is one thing you will learn deeply this term instead of asking an AI?
 
-## Slide 37
+## Slide 35
 After today
 Spec template
 scope, constraints, done when — next assignment this week
@@ -672,7 +646,7 @@ Review checklist: evidence at each gate, not every diff line. Tests and screensh
 Human gate: spec, plan, verify, ship. A person still merges. Do not treat the work as shipped until that merge happens.
 Ask: Which gate will you own on the next assignment?
 
-## Slide 38
+## Slide 36
 What you leave with
 Task-spec template
 one page, plus a definition-of-done column
@@ -685,14 +659,14 @@ Speaker notes:
 Task-spec template with a definition-of-done column, and a review checklist that asks for evidence, not every diff line.
 Last step on the checklist: a correction becomes a check, not a comment.
 
-## Slide 39
+## Slide 37
 Questions?
 [image: Cloud-with-alpha.gif]
 
 Speaker notes:
 Questions. What will you change in how you write prompts tomorrow? Or: what part of NLP did you see inside the agent today?
 
-## Slide 40
+## Slide 38
 Thank You
 [image: yellow_1.gif]
 tibor.io  ·  x.com/tibor_tee

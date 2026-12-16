@@ -2,18 +2,18 @@
 
 use App\Slides\Deck;
 
-it('loads 40 talk slides ending on Thank You', function () {
+it('loads 38 talk slides ending on Thank You', function () {
     $deck = Deck::fromPath(base_path('docs/source-deck.md'));
     $appendix = array_filter($deck->slides, fn ($slide) => ! $slide->inSlideshow);
 
-    expect($deck->count())->toBe(40)
+    expect($deck->count())->toBe(38)
         ->and($deck->first()->number)->toBe(1)
-        ->and($deck->find(40)?->title)->toBe('Thank You')
-        ->and($deck->find(40)?->layout)->toBe('close')
-        ->and($deck->find(40)?->inSlideshow)->toBeTrue()
-        ->and($deck->last()->number)->toBe(40)
+        ->and($deck->find(38)?->title)->toBe('Thank You')
+        ->and($deck->find(38)?->layout)->toBe('close')
+        ->and($deck->find(38)?->inSlideshow)->toBeTrue()
+        ->and($deck->last()->number)->toBe(38)
         ->and($deck->last()->title)->toBe('Thank You')
-        ->and($deck->find(41))->toBeNull()
+        ->and($deck->find(39))->toBeNull()
         ->and($appendix)->toBeEmpty()
         ->and($deck->find(4)?->title)->toBe('By the end, you can')
         ->and($deck->find(4)?->layout)->toBe('verbs')
@@ -118,12 +118,11 @@ it('loads 40 talk slides ending on Thank You', function () {
         ])
         ->and($deck->find(29)?->title)->toBe('8h of work, often 2h with agents')
         ->and($deck->find(30)?->title)->toBe('Tokens are a project cost')
-        ->and($deck->find(32)?->title)->toBe('Space Invaders, live')
+        ->and($deck->find(31)?->title)->toBe('Act responsibly')
+        ->and($deck->find(32)?->title)->toBe('Studying in the AI age')
         ->and($deck->find(32)?->layout)->toBe('section')
-        ->and($deck->find(33)?->title)->toBe('The FRD, built live')
-        ->and($deck->find(33)?->layout)->toBe('steps')
-        ->and($deck->find(37)?->title)->toBe('After today')
-        ->and($deck->find(38)?->title)->toBe('What you leave with');
+        ->and($deck->find(35)?->title)->toBe('After today')
+        ->and($deck->find(36)?->title)->toBe('What you leave with');
 });
 
 it('composes the about slide into six stats and a location footer', function () {
@@ -200,6 +199,6 @@ it('does not keep the Eric Zakariasson SDLC prompt on slides', function () {
         ->not->toContain('## Slide 43')
         ->and($deck->find(30)?->title)->toBe('Tokens are a project cost')
         ->and($source)->not->toContain('Case 5: coding from Grok Bot')
-        ->and($deck->find(38)?->title)->toBe('What you leave with')
-        ->and($deck->find(38)?->notes)->not->toContain('Eric Zakariasson');
+        ->and($deck->find(36)?->title)->toBe('What you leave with')
+        ->and($deck->find(36)?->notes)->not->toContain('Eric Zakariasson');
 });
