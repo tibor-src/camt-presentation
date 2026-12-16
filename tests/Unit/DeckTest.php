@@ -79,10 +79,11 @@ it('loads 39 talk slides ending on Thank You', function () {
         ->and($deck->find(18)?->layout)->toBe('case-tour')
         ->and($deck->find(18)?->layout)->not->toBe('case')
         ->and($deck->find(18)?->pairs())->toBe([
-            ['term' => 'Paste the spec', 'text' => 'and switch to Plan Mode'],
-            ['term' => 'Walk through the questions', 'text' => 'and the plan it drafts, live with the room'],
-            ['term' => 'Build after sign-off', 'text' => 'only after the plan is reviewed'],
+            ['term' => 'Plan Mode', 'text' => "the agent's questioning phase before any code"],
+            ['term' => 'Questions', 'text' => 'what the agent asks before building'],
+            ['term' => 'Build', 'text' => 'the code and tests produced from the approved plan, with evidence per acceptance criterion'],
         ])
+        ->and($deck->find(12)?->pairs())->toHaveCount(3)
         ->and($deck->find(21)?->title)->toBe('Case 3: failure and recovery')
         ->and($deck->find(22)?->title)->toBe('What SE')
         ->and($deck->find(22)?->layout)->toBe('numbered')

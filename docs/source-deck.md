@@ -344,18 +344,18 @@ Transition: Now let us give your spec to an agent.
 
 ## Slide 18
 Case 2: spec to code and tests
-Paste the spec
-and switch to Plan Mode
-Walk through the questions
-and the plan it drafts, live with the room
-Build after sign-off
-only after the plan is reviewed
+Plan Mode
+the agent's questioning phase before any code
+Questions
+what the agent asks before building
+Build
+the code and tests produced from the approved plan, with evidence per acceptance criterion
 
 Speaker notes:
 The spec is the one the room just wrote, or the four-lives spec as backup.
-Paste the spec: and switch to Plan Mode. I point at that on the slide. Then I switch to Grok Build and paste the spec and switch to Plan Mode (https://docs.grok.com/build/agents-window/agent/plan-mode).
-Walk through the questions: and the plan it drafts, live with the room. I point at that on the slide. Then I switch to Grok Build and walk through the questions and the plan live with the room.
-Build after sign-off: only after the plan is reviewed. I point at that on the slide. Then I switch to Grok Build and we build only after the plan is reviewed and signed off.
+Plan Mode: the agent's questioning phase before any code. I point at that on the slide. Then I switch to Grok Build and show you Plan Mode (https://docs.grok.com/build/agents-window/agent/plan-mode).
+Questions: what the agent asks before building. I point at that on the slide. Then I switch to Grok Build and walk through the questions the agent asks.
+Build: the code and tests produced from the approved plan, with evidence per acceptance criterion. I point at that on the slide. Then I switch to Grok Build and show you the build and the evidence.
 SDLC: specs, coding, testing.
 Transition: We restart with verification.
 

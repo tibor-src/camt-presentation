@@ -79,9 +79,9 @@ it('does not start speaker notes with a timing marker or a repeated title', func
 
     expect($deck->find(18)?->notes)
         ->toStartWith('The spec is the one the room just wrote, or the four-lives spec as backup.')
-        ->toContain('Paste the spec: and switch to Plan Mode. I point at that on the slide. Then I switch to Grok Build and paste the spec and switch to Plan Mode (https://docs.grok.com/build/agents-window/agent/plan-mode).')
-        ->toContain('Walk through the questions: and the plan it drafts, live with the room. I point at that on the slide. Then I switch to Grok Build and walk through the questions and the plan live with the room.')
-        ->toContain('Build after sign-off: only after the plan is reviewed. I point at that on the slide. Then I switch to Grok Build and we build only after the plan is reviewed and signed off.')
+        ->toContain("Plan Mode: the agent's questioning phase before any code. I point at that on the slide. Then I switch to Grok Build and show you Plan Mode (https://docs.grok.com/build/agents-window/agent/plan-mode).")
+        ->toContain('Questions: what the agent asks before building. I point at that on the slide. Then I switch to Grok Build and walk through the questions the agent asks.')
+        ->toContain('Build: the code and tests produced from the approved plan, with evidence per acceptance criterion. I point at that on the slide. Then I switch to Grok Build and show you the build and the evidence.')
         ->toContain('SDLC: specs, coding, testing.')
         ->toContain('We restart with verification.')
         ->not->toContain('three-lives')
