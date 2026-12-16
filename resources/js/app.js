@@ -183,6 +183,7 @@ document.addEventListener('click', (event) => {
     publish(n);
 });
 
+window.addEventListener('keydown', (e) => console.log('[key]', e.key, e.keyCode, MODE), true);
 document.addEventListener('keydown', (event) => {
     const target = event.target;
 
