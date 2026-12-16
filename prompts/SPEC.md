@@ -63,13 +63,13 @@ Build a playable Space Invaders in this repository, with checkable lives, HUD, a
 
 | ID | Requirement |
 | --- | --- |
-| FR-11 | A new run starts with **3 lives**. |
+| FR-11 | A new run starts with **4 lives**. |
 | FR-12 | A hit on the player (FR-09) deducts **one** life. |
 | FR-13 | After a life is lost and lives remain: **1.5 s** invulnerability and **1.0 s** pause, then play continues. During invulnerability, further hits do not deduct lives. |
 | FR-14 | When lives reach **0**, the run is game-over. Play stops. HUD still shows remaining lives **0** and the current score. |
 | FR-15 | Remaining lives are visible on the HUD during play and **must match game state**. A check that only asserts the HUD node exists is **not** done. |
 
-**Mandatory tests (FR-15 / EV-01):** automated tests cover remaining lives **0**, **1**, and **3**, asserting the numeric remaining-lives value (and the HUD text or equivalent that displays it), not merely that a HUD element exists.
+**Mandatory tests (FR-15 / EV-01):** automated tests cover remaining lives **0**, **1**, **3**, and **4**, asserting the numeric remaining-lives value (and the HUD text or equivalent that displays it), not merely that a HUD element exists.
 
 ### 4.3 Score and HUD
 
@@ -99,7 +99,7 @@ For each acceptance criterion, record:
 
 | ID | Artifact |
 | --- | --- |
-| EV-01 | Tests for remaining lives **0**, **1**, and **3** (FR-11, FR-14, FR-15). Assert remaining lives, not only that a HUD node exists. |
+| EV-01 | Tests for remaining lives **0**, **1**, **3**, and **4** (FR-11, FR-14, FR-15). Assert remaining lives, not only that a HUD node exists. |
 | EV-02 | QA screenshot: HUD remaining lives match game state (FR-15). |
 | EV-03 | Tests and a QA screenshot: HUD score matches the run, including score **0** (FR-18, FR-20). |
 | EV-04 | A documented command (or `index.html` path) that launches the game, and a documented test command. Cold-start both so they hit lives and score behavior, not something adjacent. |
@@ -112,6 +112,7 @@ Do not ask anyone to review every diff line. Present verification artifacts.
 - Implement from this document. Do not ask clarifying questions. Do not use Plan Mode. Do not wait for approval of a plan before coding.
 - Write tests from these requirements, not from an implementation after the fact.
 - Build in small slices if useful (ship, aliens, lives/HUD, score). Slices are optional sequencing, not a permission gate.
+- Split the work into scoped subtasks for parallel agents. Those sub-agents are Composer 2.5.
 - Checkpoints: re-read this spec against the diff (intent drift); actually run tests and the game (false confidence); files touched vs §2 (scope creep); reproduce then read logs before changing code (guessing a fix); fix the root cause then add a check (band-aid).
 - On failure: name the failure, reproduce, read logs, add a check so it cannot come back, re-run only the failing part.
 - Mechanical gates: lint, types, tests, CI when present.

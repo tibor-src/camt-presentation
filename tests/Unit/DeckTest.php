@@ -176,7 +176,18 @@ it('keeps the Space Invaders FRD in prompts/SPEC.md, not on slides', function ()
         ->not->toContain('skipped in slideshow')
         ->not->toContain('Try this prompt')
         ->and($spec)->toContain('# Space Invaders — Functional Requirements Document')
-        ->and($spec)->toContain('Do not ask clarifying questions');
+        ->and($spec)->toContain('Do not ask clarifying questions')
+        ->and($spec)->toContain('Do not enter Plan Mode')
+        ->and($spec)->toContain('A new run starts with **4 lives**.')
+        ->and($spec)->toContain('remaining lives **0**, **1**, **3**, and **4**')
+        ->and($spec)->toContain('Tests for remaining lives **0**, **1**, **3**, and **4**')
+        ->and($spec)->toContain('5 rows × 8 columns')
+        ->and($spec)->toContain('Top row (row 0): **30**. Next two rows (rows 1–2): **20**. Bottom two rows (rows 3–4): **10**.')
+        ->and($spec)->toContain('including a **0-score** case')
+        ->and($spec)->toContain('Traceability to the requirement ID')
+        ->and($spec)->toContain('A human merge is the gate')
+        ->and($spec)->toContain('Split the work into scoped subtasks for parallel agents. Those sub-agents are Composer 2.5.')
+        ->and($spec)->not->toContain('A new run starts with **3 lives**.');
 });
 
 it('does not keep the Eric Zakariasson SDLC prompt on slides', function () {
