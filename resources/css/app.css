@@ -336,15 +336,38 @@
         color: var(--color-accent);
     }
 
-    .stat-kicker {
-        overflow: visible;
+    .stat-grid span {
+        font-size: clamp(0.95rem, 1.4vw, 1.12rem);
+        line-height: 1.4;
     }
 
-    .stat-kicker strong {
+    .stat-kickers {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 0.75rem 1.5rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .stat-kicker {
+        flex: 1 1 16rem;
+        min-width: 0;
+        overflow: visible;
+        border-top: 1px solid var(--color-line);
+        padding-top: 0.55rem;
+    }
+
+    .stat-kicker span {
+        color: var(--color-muted);
+        font-family: var(--font-sans);
+        font-size: clamp(0.95rem, 1.5vw, 1.12rem);
+        font-weight: 500;
+        line-height: 1.4;
         white-space: normal;
         overflow: visible;
         overflow-wrap: anywhere;
-        text-overflow: clip;
     }
 
     .agenda-note,

@@ -43,6 +43,31 @@ final readonly class Slide
     }
 
     /**
+     * @return list<array{term: string, text: string}>
+     */
+    public function stats(): array
+    {
+        return array_values(array_filter(
+            $this->pairs(),
+            fn (array $pair): bool => $pair['term'] !== '',
+        ));
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function kickers(): array
+    {
+        return array_values(array_map(
+            fn (array $pair): string => $pair['text'],
+            array_filter(
+                $this->pairs(),
+                fn (array $pair): bool => $pair['term'] === '',
+            ),
+        ));
+    }
+
+    /**
      * @return list<string>
      */
     public function numberedIntro(): array

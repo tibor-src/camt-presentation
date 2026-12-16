@@ -73,19 +73,22 @@
     @case('about')
         <h1>{{ $title }}</h1>
         <ul class="stat-grid">
-            @foreach ($slide->pairs() as $pair)
-                @if ($pair['term'] !== '')
-                    <li>
-                        <strong>{{ $pair['term'] }}</strong>
-                        <span>{{ $pair['text'] }}</span>
-                    </li>
-                @else
-                    <li class="stat-kicker">
-                        <strong>{{ $pair['text'] }}</strong>
-                    </li>
-                @endif
+            @foreach ($slide->stats() as $pair)
+                <li>
+                    <strong>{{ $pair['term'] }}</strong>
+                    <span>{{ $pair['text'] }}</span>
+                </li>
             @endforeach
         </ul>
+        @if ($slide->kickers() !== [])
+            <ul class="stat-kickers">
+                @foreach ($slide->kickers() as $kicker)
+                    <li class="stat-kicker">
+                        <span>{{ $kicker }}</span>
+                    </li>
+                @endforeach
+            </ul>
+        @endif
         @break
 
     @case('agenda')

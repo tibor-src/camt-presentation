@@ -29,8 +29,9 @@ it('keeps unpaired bio lines as kickers on slide 2', function () {
 
     expect($slide)->not->toBeNull()
         ->and($slide->layout)->toBe('about')
-        ->and($slide->pairs())->toContain(['term' => '', 'text' => '25 talks,....'])
-        ->and($slide->pairs())->toContain(['term' => 'Research', 'text' => 'human–agent communication']);
+        ->and($slide->stats())->toContain(['term' => 'Research', 'text' => 'human–agent communication'])
+        ->and($slide->kickers())->toContain('25 talks,....')
+        ->and($slide->kickers())->toHaveCount(2);
 });
 
 it('keeps the Space Invaders FRD in prompts/SPEC.md, not on slides', function () {

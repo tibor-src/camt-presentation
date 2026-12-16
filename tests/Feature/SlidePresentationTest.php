@@ -82,7 +82,7 @@ it('says 25 talks on slide 2', function () {
         ->assertDontSee('Keep it short.', false);
 });
 
-it('renders bio kickers as their own stat cells on slide 2', function () {
+it('renders bio kickers as small supporting text on slide 2', function () {
     $audience = $this->get(route('slides.show', 2))->assertOk()->getContent();
     $presenter = $this->get(route('slides.presenter', 2))->assertOk()->getContent();
     $css = file_get_contents(resource_path('css/app.css'));
@@ -90,14 +90,19 @@ it('renders bio kickers as their own stat cells on slide 2', function () {
     foreach ([$audience, $presenter] as $html) {
         expect($html)
             ->toContain('class="stat-grid"')
-            ->toMatch('/<li class="stat-kicker">\s*<strong>25 talks,\.\.\.\.<\/strong>\s*<\/li>/')
-            ->toMatch('/<li class="stat-kicker">\s*<strong>Based in Chiang Mai/')
-            ->not->toContain('<li class="stat-kicker">25 talks,....</li>');
+            ->toContain('class="stat-kickers"')
+            ->toMatch('/<li class="stat-kicker">\s*<span>25 talks,\.\.\.\.<\/span>\s*<\/li>/')
+            ->toContain('<span>Based in Chiang Mai  ·  Bot ambassador in the SpaceXSI community  ·  Web/X/LinkedIn: tibor.io</span>')
+            ->not->toMatch('/stat-kicker">\s*<strong>/')
+            ->not->toContain('<strong>25 talks')
+            ->not->toContain('<strong>Based in Chiang Mai');
     }
 
     expect($css)
-        ->toContain(".stat-kicker {\n        overflow: visible;")
-        ->toContain('overflow-wrap: anywhere;')
+        ->toContain('.stat-kickers {')
+        ->toContain('.stat-kicker span {')
+        ->toContain('color: var(--color-muted);')
+        ->not->toContain('.stat-kicker strong')
         ->not->toContain('.stat-kicker,');
 });
 
