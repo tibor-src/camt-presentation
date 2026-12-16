@@ -325,26 +325,31 @@ it('renders an overview grid of every slide on audience and presenter views', fu
 
 it('keeps Thank You as the last slide with a repo QR', function () {
     $deck = app(Deck::class);
+    $last = $deck->last();
 
-    expect($deck->find(38)?->title)->toBe('Thank You')
-        ->and($deck->find(38)?->layout)->toBe('close')
-        ->and($deck->last()->number)->toBe(38)
-        ->and($deck->last()->title)->toBe('Thank You');
+    expect($last->title)->toBe('Thank You')
+        ->and($last->layout)->toBe('close');
 
-    $html = $this->get(route('slides.show', 38))->assertOk()->getContent();
+    $html = $this->get(route('slides.show', $last->number))->assertOk()->getContent();
 
-    expect($html)->toContain('class="close-repo"')
+    expect($html)->toContain('class="slide layout-close"')
+        ->and($html)->toContain('class="close-repo"')
+        ->and($html)->toContain('<figure class="close-qr">')
         ->and($html)->toMatch('/class="close-repo".*close-qr.*SCAN FOR THE REPO.*github\.com\/tibor-src\/camt-presentation/s')
         ->and($html)->toContain('id="QRcode"')
+        ->and($html)->toContain('<svg')
         ->and($html)->toContain('SCAN FOR THE REPO')
         ->and($html)->not->toContain('The presentation PDF is in the repo.')
         ->and($html)->not->toContain('Other focus options')
         ->and($html)->not->toContain('Last slide.')
         ->and($html)->not->toContain('Space Invaders spec');
 
+    expect(file_get_contents(resource_path('views/slides/partials/content.blade.php')))
+        ->toContain('svg/repo-qr.svg');
+    expect(is_file(resource_path('svg/repo-qr.svg')))->toBeTrue();
     expect(file_get_contents(resource_path('css/app.css')))->toContain('clamp(16rem, 32vw, 24rem)');
 
-    $this->get(route('slides.presenter', 38))
+    $this->get(route('slides.presenter', $last->number))
         ->assertOk()
         ->assertSee('Thank you, Dr. Pree, and thank you to the department.', false)
         ->assertSee('The Space Invaders FRD is in the repo as prompts/SPEC.md.', false)

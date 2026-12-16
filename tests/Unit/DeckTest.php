@@ -55,8 +55,17 @@ it('loads 38 talk slides ending on Thank You', function () {
             'Engineer cost',
             '25,000 to 100,000+ baht per month',
         ])
+        ->and($deck->find(3)?->title)->toBe('Today, in 2 hours')
+        ->and($deck->find(3)?->layout)->toBe('agenda')
         ->and($deck->find(7)?->title)->toBe('Quick poll: hands up')
         ->and($deck->find(8)?->title)->toBe('Language in, code out')
+        ->and($deck->find(8)?->layout)->toBe('section')
+        ->and($deck->find(14)?->title)->toBe('The loop')
+        ->and($deck->find(14)?->layout)->toBe('section')
+        ->and($deck->find(16)?->title)->toBe('A task spec is a requirement')
+        ->and($deck->find(16)?->layout)->toBe('spec')
+        ->and($deck->find(17)?->title)->toBe('Your input: vague to verifiable')
+        ->and($deck->find(17)?->layout)->toBe('steps')
         ->and($deck->find(10)?->title)->toBe('How an AI agent works')
         ->and($deck->find(10)?->layout)->toBe('pipeline')
         ->and($deck->find(11)?->title)->toBe('How a coding agent works')
@@ -116,13 +125,41 @@ it('loads 38 talk slides ending on Thank You', function () {
             ['term' => 'Parallel agents', 'text' => 'each running in its own worktree or cloud VM on scoped subtasks'],
             ['term' => 'The merged result', 'text' => "each agent's output reviewed on its own before a human merges, with the human merge as the ship gate"],
         ])
+        ->and($deck->find(28)?->title)->toBe('What agents can do across the SDLC')
+        ->and($deck->find(28)?->layout)->toBe('sdlc')
         ->and($deck->find(29)?->title)->toBe('8h of work, often 2h with agents')
+        ->and($deck->find(29)?->layout)->toBe('hours')
         ->and($deck->find(30)?->title)->toBe('Tokens are a project cost')
         ->and($deck->find(31)?->title)->toBe('Act responsibly')
         ->and($deck->find(32)?->title)->toBe('Studying in the AI age')
         ->and($deck->find(32)?->layout)->toBe('section')
         ->and($deck->find(35)?->title)->toBe('After today')
-        ->and($deck->find(36)?->title)->toBe('What you leave with');
+        ->and($deck->find(36)?->title)->toBe('What you leave with')
+        ->and($deck->find(37)?->title)->toBe('Questions?')
+        ->and($deck->find(37)?->layout)->toBe('section')
+        ->and($deck->last()->title)->toBe('Thank You')
+        ->and($deck->last()->layout)->toBe('close');
+});
+
+it('keys close, agenda, section, spec, steps, sdlc, and hours by 6e7a098 titles', function () {
+    $deck = Deck::fromPath(base_path('docs/source-deck.md'));
+    $layouts = [];
+
+    foreach ($deck->slides as $slide) {
+        $layouts[$slide->title] = $slide->layout;
+    }
+
+    expect($layouts['Thank You'])->toBe('close')
+        ->and($layouts['Today, in 2 hours'])->toBe('agenda')
+        ->and($layouts['Language in, code out'])->toBe('section')
+        ->and($layouts['The loop'])->toBe('section')
+        ->and($layouts['Questions?'])->toBe('section')
+        ->and($layouts['A task spec is a requirement'])->toBe('spec')
+        ->and($layouts['Your input: vague to verifiable'])->toBe('steps')
+        ->and($layouts['What agents can do across the SDLC'])->toBe('sdlc')
+        ->and($layouts['8h of work, often 2h with agents'])->toBe('hours')
+        ->and($deck->last()->layout)->toBe('close')
+        ->and($deck->last()->title)->toBe('Thank You');
 });
 
 it('composes the about slide into six stats and a location footer', function () {

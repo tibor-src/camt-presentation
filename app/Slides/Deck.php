@@ -204,19 +204,47 @@ final class Deck
             return 'concepts';
         }
 
+        if (strcasecmp($title, 'Thank You') === 0) {
+            return 'close';
+        }
+
+        if (strcasecmp($title, 'Today, in 2 hours') === 0) {
+            return 'agenda';
+        }
+
+        if (strcasecmp($title, 'A task spec is a requirement') === 0) {
+            return 'spec';
+        }
+
+        if (strcasecmp($title, 'Your input: vague to verifiable') === 0
+            || strcasecmp($title, 'The FRD, built live') === 0) {
+            return 'steps';
+        }
+
+        if (strcasecmp($title, 'What agents can do across the SDLC') === 0) {
+            return 'sdlc';
+        }
+
+        if (strcasecmp($title, '8h of work, often 2h with agents') === 0) {
+            return 'hours';
+        }
+
+        if (in_array($title, [
+            'Language in, code out',
+            'The loop',
+            'Space Invaders, live',
+            'Studying in the AI age',
+            'Questions?',
+        ], true)) {
+            return 'section';
+        }
+
         return match ($number) {
             1 => 'title',
             2 => 'about',
-            3 => 'agenda',
             4 => 'verbs',
             7 => 'poll',
-            8, 14, 32, 37 => 'section',
             9 => 'timeline',
-            16 => 'spec',
-            17 => 'steps',
-            28 => 'sdlc',
-            29 => 'hours',
-            38 => 'close',
             default => 'concepts',
         };
     }
