@@ -18,8 +18,8 @@ npm run build
 
 On this Mac with Laravel Herd, the app is at [https://camt-presentation.test/slides/1](https://camt-presentation.test/slides/1) after `herd link` and `herd secure` in this directory.
 
-Audience slides: `/`, `/slides`, or `/slides/1` … `/slides/41`.  
-Presenter view (local / direct URL): `/presenter/1` (notes plus the next slide). Thank You is slide 41; End jumps there. There is no extra End card. There is no presenter/audience switch in the public chrome. The Space Invaders FRD is `prompts/SPEC.md`, not a slide.
+Audience slides: `/`, `/slides`, or `/slides/1` … `/slides/40`.  
+Presenter view (local / direct URL): `/presenter/1` (notes plus the next slide). Thank You is slide 40; End jumps there. There is no extra End card. There is no presenter/audience switch in the public chrome. The Space Invaders FRD is `prompts/SPEC.md`, not a slide.
 
 For a talk, open presenter on the laptop (`/presenter/1`) and audience on the projector (`/` or `/slides`). The two windows stay in lockstep on this machine even across browsers (Cursor’s browser and Chrome): each next posts the current slide to `/sync`, and the other window polls that same-origin cursor. Presenter is the control surface; a newly opened audience window jumps to the presenter’s current slide.
 

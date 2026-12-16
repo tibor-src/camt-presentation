@@ -210,14 +210,13 @@ final class Deck
             3 => 'agenda',
             4 => 'verbs',
             7 => 'poll',
-            8, 14, 33, 35, 40 => 'section',
+            8, 14, 32, 34, 39 => 'section',
             9 => 'timeline',
-            30 => 'case',
             16 => 'spec',
-            17, 34 => 'steps',
+            17, 33 => 'steps',
             28 => 'sdlc',
             29 => 'hours',
-            41 => 'close',
+            40 => 'close',
             default => 'concepts',
         };
     }

@@ -1,5 +1,5 @@
 # CMU CAMT Guest Seminar - Specs, Verification, and Coding Agents
-Source deck: https://docs.google.com/presentation/d/1wiyrUpa9XktomUwDl9K33vSXZuYYm1_ClD7d0vVZlY0/edit (revision tzNGimkRv-Rq9w, 41 talk slides)
+Source deck: https://docs.google.com/presentation/d/1wiyrUpa9XktomUwDl9K33vSXZuYYm1_ClD7d0vVZlY0/edit (revision tzNGimkRv-Rq9w, 40 talk slides)
 
 ## Slide 1
 [image]
@@ -555,31 +555,6 @@ the time you gain depends on how much verification you still do. If review is re
 Transition: Coding does not only happen in the editor. Let me show you Grok Bot.
 
 ## Slide 30
-Case 5: coding from Grok Bot
-The case
-a code change from chat
-What I show
-a bot request becomes a diff
-SDLC stage
-coding, maintenance
-[SCREENSHOT: Grok Bot code request]
-Point out in the UI
-The request, written like a spec
-What the bot changed, and where
-How I review it before it is merged
-
-Speaker notes:
-Goal: coding does not only happen in the editor. You can ask a bot for a code change.
-Live steps:
-1. Open Grok Bot and ask for a small code change, written like a spec: scope, constraints, done when.
-2. Show what the bot changed, and where.
-3. Review it like any diff before it is merged. Same checklist, same gate.
-The request is still natural language. The same ambiguity rules apply.
-SDLC: coding, maintenance.
-[SCREENSHOT: Grok Bot code request] Tibor adds before the day.
-Transition: All of that cost tokens. Let us talk about that.
-
-## Slide 31
 Tokens are a project cost
 Long rule files
 cost tokens on every run; lint and types are cheaper
@@ -596,7 +571,7 @@ A tight spec beats blind re-runs. Match the model to the task.
 Lee Robinson migrated a codebase he had estimated at 1-2 weeks in three days with $260 in tokens (https://leerob.com/agents): "I had estimated it would take 1-2 weeks, but was able to finish the migration in three days with $260 in tokens and hundreds of agents."
 Plan it next to effort estimates, as a cost and risk line. For a senior project: a vague spec is a budget risk.
 
-## Slide 32
+## Slide 31
 Act responsibly
 Ethics
 a person stays accountable for what ships
@@ -609,14 +584,14 @@ Speaker notes:
 Ethics: a person stays accountable for what ships. IP: ownership and licensing of generated code; check the university's and your co-op company's policy. Data leakage: whatever is in the prompt or context leaves your machine. No secrets, no real user data.
 Transition: Space Invaders, live from the FRD.
 
-## Slide 33
+## Slide 32
 Space Invaders, live
 [image: Cloud-with-alpha.gif]
 
 Speaker notes:
 The spec is already written. We will not take a new idea from the room. We implement Space Invaders from the FRD.
 
-## Slide 34
+## Slide 33
 The FRD, built live
 1
 Open prompts/SPEC.md — the complete Space Invaders FRD
@@ -635,7 +610,7 @@ Speaker notes:
 1:38-1:39 Review the evidence pack against EV-01 through EV-05. A human merge is still the gate.
 Transition: Last topic before Q&A: studying in the AI age.
 
-## Slide 35
+## Slide 34
 Studying in the AI age
 [image: Cloud-with-alpha.gif]
 
@@ -643,7 +618,7 @@ Speaker notes:
 Last topic before Q&A. You are still students. How should you study when these tools exist?
 Transition: First, why study at all, if an agent can write the code?
 
-## Slide 36
+## Slide 35
 Why study more now, not less
 You judge it
 Agents write fast. Only you can say if it is right.
@@ -665,7 +640,7 @@ Key line: generation is cheap, judgment takes study.
 Ask: In today's cases, where did knowing the fundamentals change what I did?
 Transition: So how should you study now?
 
-## Slide 37
+## Slide 36
 How to study now
 Learn it deeply
 You cannot review what you do not understand
@@ -682,7 +657,7 @@ Verify: read diffs, write tests from intent, ask for evidence. That skill is wha
 Key line: fundamentals are the bottleneck now. Foundations still apply.
 Ask: What is one thing you will learn deeply this term instead of asking an AI?
 
-## Slide 38
+## Slide 37
 After today
 Spec template
 scope, constraints, done when — next assignment this week
@@ -697,7 +672,7 @@ Review checklist: evidence at each gate, not every diff line. Tests and screensh
 Human gate: spec, plan, verify, ship. A person still merges. Do not treat the work as shipped until that merge happens.
 Ask: Which gate will you own on the next assignment?
 
-## Slide 39
+## Slide 38
 What you leave with
 Task-spec template
 one page, plus a definition-of-done column
@@ -710,14 +685,14 @@ Speaker notes:
 Task-spec template with a definition-of-done column, and a review checklist that asks for evidence, not every diff line.
 Last step on the checklist: a correction becomes a check, not a comment.
 
-## Slide 40
+## Slide 39
 Questions?
 [image: Cloud-with-alpha.gif]
 
 Speaker notes:
 Questions. What will you change in how you write prompts tomorrow? Or: what part of NLP did you see inside the agent today?
 
-## Slide 41
+## Slide 40
 Thank You
 [image: yellow_1.gif]
 tibor.io  ·  x.com/tibor_tee
