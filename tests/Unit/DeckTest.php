@@ -2,18 +2,18 @@
 
 use App\Slides\Deck;
 
-it('loads 38 talk slides ending on Thank You', function () {
+it('loads 36 talk slides ending on Thank You', function () {
     $deck = Deck::fromPath(base_path('docs/source-deck.md'));
     $appendix = array_filter($deck->slides, fn ($slide) => ! $slide->inSlideshow);
 
-    expect($deck->count())->toBe(38)
+    expect($deck->count())->toBe(36)
         ->and($deck->first()->number)->toBe(1)
-        ->and($deck->find(38)?->title)->toBe('Thank You')
-        ->and($deck->find(38)?->layout)->toBe('close')
-        ->and($deck->find(38)?->inSlideshow)->toBeTrue()
-        ->and($deck->last()->number)->toBe(38)
+        ->and($deck->find(36)?->title)->toBe('Thank You')
+        ->and($deck->find(36)?->layout)->toBe('close')
+        ->and($deck->find(36)?->inSlideshow)->toBeTrue()
+        ->and($deck->last()->number)->toBe(36)
         ->and($deck->last()->title)->toBe('Thank You')
-        ->and($deck->find(39))->toBeNull()
+        ->and($deck->find(37))->toBeNull()
         ->and($appendix)->toBeEmpty()
         ->and($deck->find(4)?->title)->toBe('By the end, you can')
         ->and($deck->find(4)?->layout)->toBe('verbs')
@@ -131,12 +131,12 @@ it('loads 38 talk slides ending on Thank You', function () {
         ->and($deck->find(29)?->layout)->toBe('hours')
         ->and($deck->find(30)?->title)->toBe('Tokens are a project cost')
         ->and($deck->find(31)?->title)->toBe('Act responsibly')
-        ->and($deck->find(32)?->title)->toBe('Studying in the AI age')
-        ->and($deck->find(32)?->layout)->toBe('section')
-        ->and($deck->find(35)?->title)->toBe('After today')
-        ->and($deck->find(36)?->title)->toBe('What you leave with')
-        ->and($deck->find(37)?->title)->toBe('Questions?')
-        ->and($deck->find(37)?->layout)->toBe('section')
+        ->and($deck->find(32)?->title)->toBe('How to study now')
+        ->and($deck->find(32)?->layout)->toBe('concepts')
+        ->and($deck->find(33)?->title)->toBe('After today')
+        ->and($deck->find(34)?->title)->toBe('What you leave with')
+        ->and($deck->find(35)?->title)->toBe('Questions?')
+        ->and($deck->find(35)?->layout)->toBe('section')
         ->and($deck->last()->title)->toBe('Thank You')
         ->and($deck->last()->layout)->toBe('close');
 });
@@ -236,6 +236,6 @@ it('does not keep the Eric Zakariasson SDLC prompt on slides', function () {
         ->not->toContain('## Slide 43')
         ->and($deck->find(30)?->title)->toBe('Tokens are a project cost')
         ->and($source)->not->toContain('Case 5: coding from Grok Bot')
-        ->and($deck->find(36)?->title)->toBe('What you leave with')
-        ->and($deck->find(36)?->notes)->not->toContain('Eric Zakariasson');
+        ->and($deck->find(34)?->title)->toBe('What you leave with')
+        ->and($deck->find(34)?->notes)->not->toContain('Eric Zakariasson');
 });

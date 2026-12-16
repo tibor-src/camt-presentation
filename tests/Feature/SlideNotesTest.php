@@ -40,7 +40,7 @@ it('writes presenter notes as spoken lines rather than action cues', function ()
         }
     }
 
-    expect($deck->find(38)?->notes)
+    expect($deck->find(36)?->notes)
         ->toContain('Thank you, Dr. Pree, and thank you to the department.')
         ->toContain('The slides are at github.com/tibor-src/camt-presentation.')
         ->not->toContain('presentation PDF');
@@ -66,7 +66,7 @@ it('does not start speaker notes with a timing marker or a repeated title', func
         ->not->toContain('Cost of AI agents')
         ->not->toContain('0:04-0:06 | Agenda')
         ->and($deck->find(1)?->notes)->toStartWith('Hello everyone.')
-        ->and($deck->find(32)?->notes)->toStartWith('Last topic before Q&A.');
+        ->and($deck->find(32)?->notes)->toStartWith('Learn it deeply:');
 
     expect($deck->find(12)?->notes)
         ->toStartWith('Grok Build main window.')
