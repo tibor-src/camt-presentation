@@ -2,18 +2,18 @@
 
 use App\Slides\Deck;
 
-it('loads 38 talk slides ending on Thank You', function () {
+it('loads 39 talk slides ending on Thank You', function () {
     $deck = Deck::fromPath(base_path('docs/source-deck.md'));
     $appendix = array_filter($deck->slides, fn ($slide) => ! $slide->inSlideshow);
 
-    expect($deck->count())->toBe(38)
+    expect($deck->count())->toBe(39)
         ->and($deck->first()->number)->toBe(1)
-        ->and($deck->find(38)?->title)->toBe('Thank You')
-        ->and($deck->find(38)?->layout)->toBe('close')
-        ->and($deck->find(38)?->inSlideshow)->toBeTrue()
-        ->and($deck->last()->number)->toBe(38)
+        ->and($deck->find(39)?->title)->toBe('Thank You')
+        ->and($deck->find(39)?->layout)->toBe('close')
+        ->and($deck->find(39)?->inSlideshow)->toBeTrue()
+        ->and($deck->last()->number)->toBe(39)
         ->and($deck->last()->title)->toBe('Thank You')
-        ->and($deck->find(39))->toBeNull()
+        ->and($deck->find(40))->toBeNull()
         ->and($appendix)->toBeEmpty()
         ->and($deck->find(4)?->title)->toBe('By the end, you can')
         ->and($deck->find(4)?->layout)->toBe('verbs')
@@ -57,17 +57,24 @@ it('loads 38 talk slides ending on Thank You', function () {
         ])
         ->and($deck->find(7)?->title)->toBe('Quick poll: hands up')
         ->and($deck->find(8)?->title)->toBe('Language in, code out')
-        ->and($deck->find(20)?->title)->toBe('Case 3: failure and recovery')
-        ->and($deck->find(21)?->title)->toBe('What SE')
-        ->and($deck->find(21)?->layout)->toBe('numbered')
-        ->and($deck->find(22)?->title)->toBe('In the')
-        ->and($deck->find(26)?->title)->toBe('8h of work, often 2h with agents')
-        ->and($deck->find(30)?->title)->toBe('Space Invaders, live')
-        ->and($deck->find(30)?->layout)->toBe('section')
-        ->and($deck->find(31)?->title)->toBe('The FRD, built live')
-        ->and($deck->find(31)?->layout)->toBe('steps')
-        ->and($deck->find(35)?->title)->toBe('After today')
-        ->and($deck->find(36)?->title)->toBe('What you leave with');
+        ->and($deck->find(10)?->title)->toBe('How an AI agent works')
+        ->and($deck->find(10)?->layout)->toBe('pipeline')
+        ->and($deck->find(11)?->title)->toBe('How a coding agent works')
+        ->and($deck->find(11)?->layout)->toBe('pipeline')
+        ->and($deck->find(11)?->layout)->not->toBe('case')
+        ->and($deck->find(15)?->title)->toBe('Spec → plan → agents → review → ship')
+        ->and($deck->find(15)?->layout)->toBe('pipeline')
+        ->and($deck->find(21)?->title)->toBe('Case 3: failure and recovery')
+        ->and($deck->find(22)?->title)->toBe('What SE')
+        ->and($deck->find(22)?->layout)->toBe('numbered')
+        ->and($deck->find(23)?->title)->toBe('In the')
+        ->and($deck->find(27)?->title)->toBe('8h of work, often 2h with agents')
+        ->and($deck->find(31)?->title)->toBe('Space Invaders, live')
+        ->and($deck->find(31)?->layout)->toBe('section')
+        ->and($deck->find(32)?->title)->toBe('The FRD, built live')
+        ->and($deck->find(32)?->layout)->toBe('steps')
+        ->and($deck->find(36)?->title)->toBe('After today')
+        ->and($deck->find(37)?->title)->toBe('What you leave with');
 });
 
 it('composes the about slide into six stats and a location footer', function () {
@@ -117,7 +124,7 @@ it('keeps the Space Invaders FRD in prompts/SPEC.md, not on slides', function ()
     expect($source)
         ->not->toContain('Space Invaders spec (1/6)')
         ->not->toContain('## Slide 46')
-        ->not->toContain('## Slide 39')
+        ->not->toContain('## Slide 40')
         ->not->toContain('skipped in slideshow')
         ->not->toContain('Try this prompt')
         ->and($spec)->toContain('# Space Invaders — Functional Requirements Document')
@@ -131,7 +138,7 @@ it('does not keep the Eric Zakariasson SDLC prompt on slides', function () {
     expect($source)
         ->not->toContain('Try this prompt (1/6)')
         ->not->toContain('## Slide 43')
-        ->and($deck->find(27)?->title)->toBe('Case 5: coding from Grok Bot')
-        ->and($deck->find(36)?->title)->toBe('What you leave with')
-        ->and($deck->find(36)?->notes)->not->toContain('Eric Zakariasson');
+        ->and($deck->find(28)?->title)->toBe('Case 5: coding from Grok Bot')
+        ->and($deck->find(37)?->title)->toBe('What you leave with')
+        ->and($deck->find(37)?->notes)->not->toContain('Eric Zakariasson');
 });

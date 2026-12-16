@@ -172,22 +172,29 @@ final class Deck
             return 'cost';
         }
 
+        if (in_array($title, [
+            'How an AI agent works',
+            'How a coding agent works',
+            'Spec → plan → agents → review → ship',
+        ], true)) {
+            return 'pipeline';
+        }
+
         return match ($number) {
             1 => 'title',
             2 => 'about',
             3 => 'agenda',
             4 => 'verbs',
             7 => 'poll',
-            8, 13, 30, 32, 37 => 'section',
+            8, 14, 31, 33, 38 => 'section',
             9 => 'timeline',
-            10, 14 => 'pipeline',
-            11, 17, 20, 23, 27 => 'case',
-            15 => 'spec',
-            16, 31 => 'steps',
-            21, 22 => 'numbered',
-            25 => 'sdlc',
-            26 => 'hours',
-            38 => 'close',
+            12, 18, 21, 24, 28 => 'case',
+            16 => 'spec',
+            17, 32 => 'steps',
+            22, 23 => 'numbered',
+            26 => 'sdlc',
+            27 => 'hours',
+            39 => 'close',
             default => 'concepts',
         };
     }

@@ -24,7 +24,7 @@ it('stores the current slide so another browser can follow', function () {
 });
 
 it('rejects a slide outside the deck', function () {
-    $this->postJson(route('slides.sync.update'), ['n' => 39])
+    $this->postJson(route('slides.sync.update'), ['n' => 40])
         ->assertUnprocessable();
 
     $this->getJson(route('slides.sync.show'))

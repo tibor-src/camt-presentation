@@ -4,7 +4,7 @@ use App\Slides\Deck;
 
 it('writes presenter notes as spoken lines rather than action cues', function () {
     $deck = app(Deck::class);
-    $demoSlides = [11, 17, 20, 23, 27];
+    $demoSlides = [12, 18, 21, 24, 28];
 
     foreach ($deck->slides as $slide) {
         expect($slide->notes)
@@ -40,7 +40,7 @@ it('writes presenter notes as spoken lines rather than action cues', function ()
         }
     }
 
-    expect($deck->find(38)?->notes)
+    expect($deck->find(39)?->notes)
         ->toContain('Thank you, Dr. Pree, and thank you to the department.')
         ->toContain('The slides are at github.com/tibor-src/camt-presentation.')
         ->not->toContain('presentation PDF');
@@ -63,14 +63,14 @@ it('does not start speaker notes with a timing marker or a repeated title', func
         ->not->toContain('Cost of AI agents')
         ->not->toContain('0:04-0:06 | Agenda')
         ->and($deck->find(1)?->notes)->toStartWith('Hello everyone.')
-        ->and($deck->find(31)?->notes)->toContain('1:29-1:31 Open prompts/SPEC.md');
+        ->and($deck->find(32)?->notes)->toContain('1:29-1:31 Open prompts/SPEC.md');
 });
 
 it('keeps screenshot placeholders on case slide bodies', function () {
     $source = file_get_contents(base_path('docs/source-deck.md'));
     $deck = app(Deck::class);
 
-    foreach ([11, 17, 20, 23, 27] as $number) {
+    foreach ([12, 18, 21, 24, 28] as $number) {
         $chunk = str($source)->after("## Slide {$number}\n")->before('## Slide '.($number + 1))->toString();
         $body = str($chunk)->before('Speaker notes:')->toString();
 
