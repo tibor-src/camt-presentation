@@ -210,14 +210,14 @@ it('lays out presenter notes in two full-width columns', function () {
         ->and($css)->not->toContain('column-fill: auto');
 });
 
-it('splits presenter view 40 percent preview and 60 percent notes', function () {
+it('splits presenter view 60 percent preview and 40 percent notes', function () {
     $css = file_get_contents(resource_path('css/app.css'));
     $start = strpos($css, "    .presenter {\n");
     $end = strpos($css, '    .overview {');
     $presenter = substr($css, $start, $end - $start);
 
     expect($presenter)
-        ->toMatch('/\.presenter \{[^}]*grid-template-rows: 40% 60%/s')
+        ->toMatch('/\.presenter \{[^}]*grid-template-rows: 60% 40%/s')
         ->toMatch('/\.presenter-notes \{[^}]*padding-top: 0\.45rem/s')
         ->toMatch('/\.presenter-notes \.notes-body \{[^}]*font-size: 1\.1rem/s')
         ->toMatch('/\.presenter-notes \.notes-body \{[^}]*line-height: 1\.35/s')
@@ -225,6 +225,7 @@ it('splits presenter view 40 percent preview and 60 percent notes', function () 
         ->toMatch('/\.presenter \.slide \{[^}]*max-height: 100%/s')
         ->not->toContain('grid-template-rows: minmax(0, 1fr) auto')
         ->not->toContain('grid-template-rows: 50% 50%')
+        ->not->toContain('grid-template-rows: 40% 60%')
         ->not->toMatch('/\.presenter-notes \{[^}]*max-height: 28vh/s');
 });
 
