@@ -46,6 +46,24 @@ it('writes presenter notes as spoken lines rather than action cues', function ()
         ->not->toContain('presentation PDF');
 });
 
+it('does not start speaker notes with a timing marker or a repeated title', function () {
+    $deck = app(Deck::class);
+
+    foreach ($deck->slides as $slide) {
+        $first = str($slide->notes)->trim()->before("\n")->toString();
+
+        expect($first)
+            ->not->toMatch('/^\d{1,2}:\d{2}(?:-\d{1,2}:\d{2})?\s*\|/')
+            ->not->toBe($slide->title);
+    }
+
+    expect($deck->find(3)?->notes)
+        ->toStartWith('Seven blocks.')
+        ->not->toContain('0:04-0:06 | Agenda')
+        ->and($deck->find(1)?->notes)->toStartWith('Hello everyone.')
+        ->and($deck->find(31)?->notes)->toContain('1:29-1:31 Open prompts/SPEC.md');
+});
+
 it('keeps screenshot placeholders on case slide bodies', function () {
     $source = file_get_contents(base_path('docs/source-deck.md'));
     $deck = app(Deck::class);

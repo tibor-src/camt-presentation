@@ -184,7 +184,7 @@ it('shows speaker notes and the next slide in presenter view', function () {
     $this->get(route('slides.presenter', 1))
         ->assertOk()
         ->assertSee('Dr. Pree and Dr. Chartchai', false)
-        ->assertSee('0:00-0:02 | Title', false)
+        ->assertDontSee('0:00-0:02 | Title', false)
         ->assertSee('Now', false)
         ->assertSee('Next', false)
         ->assertSee("Hi, I'm Tibor")
@@ -200,9 +200,10 @@ it('lays out presenter notes in two full-width columns', function () {
         ->and($css)->toContain('column-fill: balance')
         ->and($css)->toContain('grid-column: 1 / -1')
         ->and($css)->toMatch('/\.presenter-notes \{[^}]*padding-top: 0\.45rem/s')
-        ->and($css)->toMatch('/\.presenter-notes \.notes-body \{[^}]*font-size: 1\.1rem/s')
+        ->and($css)->toMatch('/\.presenter-notes \.notes-body \{[^}]*font-size: 1\.3rem/s')
         ->and($css)->toMatch('/\.presenter-notes \.notes-body \{[^}]*line-height: 1\.35/s')
         ->and($css)->not->toMatch('/\.presenter-notes \{[^}]*padding-top: 0\.85rem/s')
+        ->and($css)->not->toMatch('/\.presenter-notes \.notes-body \{[^}]*font-size: 1\.1rem/s')
         ->and($css)->not->toMatch('/\.presenter-notes \.notes-body \{[^}]*font-size: 0\.88rem/s')
         ->and($css)->not->toMatch('/\.presenter-notes \.notes-body \{[^}]*font-size: 1\.02rem/s')
         ->and($css)->not->toMatch('/\.presenter-notes \.notes-body \{[^}]*line-height: 1\.55/s')
@@ -219,7 +220,7 @@ it('splits presenter view 60 percent preview and 40 percent notes', function () 
     expect($presenter)
         ->toMatch('/\.presenter \{[^}]*grid-template-rows: 60% 40%/s')
         ->toMatch('/\.presenter-notes \{[^}]*padding-top: 0\.45rem/s')
-        ->toMatch('/\.presenter-notes \.notes-body \{[^}]*font-size: 1\.1rem/s')
+        ->toMatch('/\.presenter-notes \.notes-body \{[^}]*font-size: 1\.3rem/s')
         ->toMatch('/\.presenter-notes \.notes-body \{[^}]*line-height: 1\.35/s')
         ->toMatch('/\.presenter \.slide \{[^}]*aspect-ratio: 16 \/ 9/s')
         ->toMatch('/\.presenter \.slide \{[^}]*max-height: 100%/s')
@@ -561,7 +562,7 @@ it('does not keep the Eric Zakariasson SDLC prompt on the deck', function () {
 it('drops the three-minute walk cue from the AI history notes', function () {
     $this->get(route('slides.presenter', 9))
         ->assertOk()
-        ->assertSee('0:13-0:16 | A brief history of AI', false)
+        ->assertDontSee('0:13-0:16 | A brief history of AI', false)
         ->assertSee('1956: the Dartmouth workshop', false)
         ->assertSee('1966: ELIZA', false)
         ->assertSee('2022: ChatGPT', false)
@@ -622,7 +623,7 @@ it('keeps agenda, goals, Why now, cost, and the poll in opening order', function
 
     $this->get(route('slides.presenter', 3))
         ->assertOk()
-        ->assertSee('0:04-0:06 | Agenda', false)
+        ->assertDontSee('0:04-0:06 | Agenda', false)
         ->assertSee('Seven blocks.', false)
         ->assertSee('Transition: By the end of today, you should be able to do six things.', false)
         ->assertDontSee('0:07-0:09 | Agenda', false);
@@ -643,7 +644,7 @@ it('keeps agenda, goals, Why now, cost, and the poll in opening order', function
 
     $this->get(route('slides.presenter', 7))
         ->assertOk()
-        ->assertSee('0:06-0:09 | Quick poll: hands up', false)
+        ->assertDontSee('0:06-0:09 | Quick poll: hands up', false)
         ->assertSee('Transition: Let us start with the part that connects to this course: language.', false);
 });
 
