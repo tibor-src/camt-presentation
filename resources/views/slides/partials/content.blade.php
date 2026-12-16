@@ -71,24 +71,21 @@
         @break
 
     @case('about')
+        @php($about = $slide->aboutBlocks())
         <h1>{{ $title }}</h1>
         <ul class="stat-grid">
-            @foreach ($slide->stats() as $pair)
+            @foreach ($about['stats'] as $pair)
                 <li>
                     <strong>{{ $pair['term'] }}</strong>
-                    <span>{{ $pair['text'] }}</span>
+                    @if ($pair['text'] !== '')
+                        <span>{{ $pair['text'] }}</span>
+                    @endif
                 </li>
             @endforeach
         </ul>
-        @if ($slide->kickers() !== [])
-            <ul class="stat-kickers">
-                @foreach ($slide->kickers() as $kicker)
-                    <li class="stat-kicker">
-                        <span>{{ $kicker }}</span>
-                    </li>
-                @endforeach
-            </ul>
-        @endif
+        @foreach ($about['footers'] as $footer)
+            <p class="stat-footer">{{ $footer }}</p>
+        @endforeach
         @break
 
     @case('agenda')

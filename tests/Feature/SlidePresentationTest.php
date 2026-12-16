@@ -82,7 +82,7 @@ it('says 25 talks on slide 2', function () {
         ->assertDontSee('Keep it short.', false);
 });
 
-it('renders bio kickers as small supporting text on slide 2', function () {
+it('composes slide 2 as a stats grid with a small footer', function () {
     $audience = $this->get(route('slides.show', 2))->assertOk()->getContent();
     $presenter = $this->get(route('slides.presenter', 2))->assertOk()->getContent();
     $css = file_get_contents(resource_path('css/app.css'));
@@ -90,20 +90,18 @@ it('renders bio kickers as small supporting text on slide 2', function () {
     foreach ([$audience, $presenter] as $html) {
         expect($html)
             ->toContain('class="stat-grid"')
-            ->toContain('class="stat-kickers"')
-            ->toMatch('/<li class="stat-kicker">\s*<span>25 talks,\.\.\.\.<\/span>\s*<\/li>/')
-            ->toContain('<span>Based in Chiang Mai  ·  Bot ambassador in the SpaceXSI community  ·  Web/X/LinkedIn: tibor.io</span>')
-            ->not->toMatch('/stat-kicker">\s*<strong>/')
-            ->not->toContain('<strong>25 talks')
+            ->toContain('<strong>25 talks,....</strong>')
+            ->toContain('class="stat-footer"')
+            ->toContain('Based in Chiang Mai  ·  Bot ambassador in the SpaceXSI community  ·  Web/X/LinkedIn: tibor.io')
+            ->not->toContain('class="stat-kicker"')
+            ->not->toContain('class="stat-kickers"')
             ->not->toContain('<strong>Based in Chiang Mai');
     }
 
     expect($css)
-        ->toContain('.stat-kickers {')
-        ->toContain('.stat-kicker span {')
-        ->toContain('color: var(--color-muted);')
-        ->not->toContain('.stat-kicker strong')
-        ->not->toContain('.stat-kicker,');
+        ->toContain('.stat-footer {')
+        ->not->toContain('.stat-kicker')
+        ->not->toContain('.stat-kickers');
 });
 
 it('shows the hours line in the audience view', function () {

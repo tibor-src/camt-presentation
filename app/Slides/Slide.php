@@ -43,28 +43,33 @@ final readonly class Slide
     }
 
     /**
-     * @return list<array{term: string, text: string}>
+     * @return array{stats: list<array{term: string, text: string}>, footers: list<string>}
      */
-    public function stats(): array
+    public function aboutBlocks(): array
     {
-        return array_values(array_filter(
-            $this->pairs(),
-            fn (array $pair): bool => $pair['term'] !== '',
-        ));
-    }
+        $stats = [];
+        $footers = [];
 
-    /**
-     * @return list<string>
-     */
-    public function kickers(): array
-    {
-        return array_values(array_map(
-            fn (array $pair): string => $pair['text'],
-            array_filter(
-                $this->pairs(),
-                fn (array $pair): bool => $pair['term'] === '',
-            ),
-        ));
+        foreach ($this->pairs() as $pair) {
+            if ($pair['term'] !== '') {
+                $stats[] = $pair;
+
+                continue;
+            }
+
+            if (self::isShortLabel($pair['text'])) {
+                $stats[] = ['term' => $pair['text'], 'text' => ''];
+
+                continue;
+            }
+
+            $footers[] = $pair['text'];
+        }
+
+        return [
+            'stats' => $stats,
+            'footers' => $footers,
+        ];
     }
 
     /**
@@ -361,5 +366,10 @@ final readonly class Slide
         }
 
         return mb_strlen($line) <= mb_strlen($next);
+    }
+
+    private static function isShortLabel(string $line): bool
+    {
+        return mb_strlen($line) <= 56 && str_word_count($line) <= 8;
     }
 }

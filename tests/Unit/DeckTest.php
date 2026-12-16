@@ -24,14 +24,18 @@ it('loads 44 talk slides ending on Thank You', function () {
         ->and($deck->find(42)?->title)->toBe('What you leave with');
 });
 
-it('keeps unpaired bio lines as kickers on slide 2', function () {
+it('composes the about slide into six stats and a location footer', function () {
     $slide = Deck::fromPath(base_path('docs/source-deck.md'))->find(2);
+    $about = $slide?->aboutBlocks();
 
     expect($slide)->not->toBeNull()
         ->and($slide->layout)->toBe('about')
-        ->and($slide->stats())->toContain(['term' => 'Research', 'text' => 'human–agent communication'])
-        ->and($slide->kickers())->toContain('25 talks,....')
-        ->and($slide->kickers())->toHaveCount(2);
+        ->and($about['stats'])->toHaveCount(6)
+        ->and($about['stats'])->toContain(['term' => '25 talks,....', 'text' => ''])
+        ->and($about['stats'])->toContain(['term' => 'Research', 'text' => 'human–agent communication'])
+        ->and($about['footers'])->toBe([
+            'Based in Chiang Mai  ·  Bot ambassador in the SpaceXSI community  ·  Web/X/LinkedIn: tibor.io',
+        ]);
 });
 
 it('keeps the Space Invaders FRD in prompts/SPEC.md, not on slides', function () {
