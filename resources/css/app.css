@@ -590,7 +590,7 @@
         overflow: hidden;
         display: grid;
         grid-template-columns: 1.15fr 0.85fr;
-        grid-template-rows: minmax(0, 1fr) auto;
+        grid-template-rows: 40% 60%;
         gap: 1rem;
         padding: 1.5rem 1.25rem 4.75rem;
     }
@@ -603,8 +603,10 @@
     .presenter-upcoming {
         min-width: 0;
         min-height: 0;
-        display: flex;
-        flex-direction: column;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
         gap: 0.5rem;
         border: 1px solid var(--color-line);
         border-radius: 0.4rem;
@@ -618,9 +620,13 @@
     }
 
     .presenter .slide {
-        width: 100%;
-        height: auto;
-        flex: 1;
+        width: auto;
+        height: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        min-width: 0;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
         padding: 0.5rem 0.35rem;
         animation: none;
     }
@@ -656,6 +662,8 @@
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: var(--color-muted);
+        justify-self: start;
+        width: 100%;
     }
 
     .presenter-notes {
@@ -663,8 +671,10 @@
         width: 100%;
         max-width: none;
         min-height: 0;
-        max-height: 28vh;
+        height: 100%;
         overflow: auto;
+        display: flex;
+        flex-direction: column;
         border-top: 1px solid var(--color-line);
         padding-top: 0.45rem;
     }
@@ -672,7 +682,9 @@
     .presenter-notes .notes-body {
         width: 100%;
         max-width: none;
-        font-size: 0.88rem;
+        flex: 1 1 auto;
+        min-height: 0;
+        font-size: 1.1rem;
         line-height: 1.35;
         column-count: 2;
         column-gap: 1.5rem;

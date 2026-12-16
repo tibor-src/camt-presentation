@@ -200,13 +200,32 @@ it('lays out presenter notes in two full-width columns', function () {
         ->and($css)->toContain('column-fill: balance')
         ->and($css)->toContain('grid-column: 1 / -1')
         ->and($css)->toMatch('/\.presenter-notes \{[^}]*padding-top: 0\.45rem/s')
-        ->and($css)->toMatch('/\.presenter-notes \.notes-body \{[^}]*font-size: 0\.88rem/s')
+        ->and($css)->toMatch('/\.presenter-notes \.notes-body \{[^}]*font-size: 1\.1rem/s')
         ->and($css)->toMatch('/\.presenter-notes \.notes-body \{[^}]*line-height: 1\.35/s')
         ->and($css)->not->toMatch('/\.presenter-notes \{[^}]*padding-top: 0\.85rem/s')
+        ->and($css)->not->toMatch('/\.presenter-notes \.notes-body \{[^}]*font-size: 0\.88rem/s')
         ->and($css)->not->toMatch('/\.presenter-notes \.notes-body \{[^}]*font-size: 1\.02rem/s')
         ->and($css)->not->toMatch('/\.presenter-notes \.notes-body \{[^}]*line-height: 1\.55/s')
         ->and($css)->not->toContain('max-width: 58rem')
         ->and($css)->not->toContain('column-fill: auto');
+});
+
+it('splits presenter view 40 percent preview and 60 percent notes', function () {
+    $css = file_get_contents(resource_path('css/app.css'));
+    $start = strpos($css, "    .presenter {\n");
+    $end = strpos($css, '    .overview {');
+    $presenter = substr($css, $start, $end - $start);
+
+    expect($presenter)
+        ->toMatch('/\.presenter \{[^}]*grid-template-rows: 40% 60%/s')
+        ->toMatch('/\.presenter-notes \{[^}]*padding-top: 0\.45rem/s')
+        ->toMatch('/\.presenter-notes \.notes-body \{[^}]*font-size: 1\.1rem/s')
+        ->toMatch('/\.presenter-notes \.notes-body \{[^}]*line-height: 1\.35/s')
+        ->toMatch('/\.presenter \.slide \{[^}]*aspect-ratio: 16 \/ 9/s')
+        ->toMatch('/\.presenter \.slide \{[^}]*max-height: 100%/s')
+        ->not->toContain('grid-template-rows: minmax(0, 1fr) auto')
+        ->not->toContain('grid-template-rows: 50% 50%')
+        ->not->toMatch('/\.presenter-notes \{[^}]*max-height: 28vh/s');
 });
 
 it('exposes first and last slide urls for Home and End', function () {
