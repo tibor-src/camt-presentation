@@ -177,7 +177,7 @@ final class Deck
         }
 
         if (strcasecmp($title, 'Case 1: a tour of Grok Build') === 0) {
-            return 'numbered';
+            return 'case-tour';
         }
 
         if (in_array($title, [

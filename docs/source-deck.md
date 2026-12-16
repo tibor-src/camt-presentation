@@ -238,30 +238,22 @@ Transition: Let me show you that pipeline on a real screen.
 
 ## Slide 12
 Case 1: a tour of Grok Build
-01
-Grok Build main window
-02
-Words
-03
-Context
-04
-Model
-05
-Tools
-06
-Diff
+Chat
+the conversation with the agent
+Agent sidebar
+the list of chats
+Artifacts
+browser, Git, files
 
 Speaker notes:
 Grok Build main window. I point at it on the slide. Then I switch to Grok Build and show you the main window live.
-Words. I point at that on the slide. Then I switch to Grok Build and show you where I type.
-Context. I point at that on the slide. Then I switch to Grok Build and show you where the context comes from.
-Model. I point at that on the slide. Then I switch to Grok Build and show you where the model is working.
-Tools. I point at that on the slide. Then I switch to Grok Build and show you the tool calls.
-Diff. I point at that on the slide. Then I switch to Grok Build and show you the diff and the test results.
-Transition: Back to the slides. Your prompt is natural language, with all the problems you study in this course.
+Chat: the conversation with the agent. I point at that on the slide. Then I switch to Grok Build and show you the chat.
+Agent sidebar: the list of chats. I point at that on the slide. Then I switch to Grok Build and show you the agent sidebar.
+Artifacts: browser, Git, files. I point at that on the slide. Then I switch to Grok Build and show you the artifacts.
+Transition: Back to the slides. Your prompt is natural language programming, with all the problems you study in this course.
 
 ## Slide 13
-Your prompt is natural language
+Your prompt is natural language programming
 Ambiguity
 "Make the aliens faster." All of them? After which wave? Player shots too?
 Gaps

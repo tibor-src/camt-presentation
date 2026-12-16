@@ -64,8 +64,15 @@ it('loads 39 talk slides ending on Thank You', function () {
         ->and($deck->find(11)?->layout)->not->toBe('case')
         ->and($deck->find(11)?->layout)->not->toBe('pipeline')
         ->and($deck->find(12)?->title)->toBe('Case 1: a tour of Grok Build')
-        ->and($deck->find(12)?->layout)->toBe('numbered')
+        ->and($deck->find(12)?->layout)->toBe('case-tour')
         ->and($deck->find(12)?->layout)->not->toBe('case')
+        ->and($deck->find(12)?->layout)->not->toBe('numbered')
+        ->and($deck->find(12)?->pairs())->toBe([
+            ['term' => 'Chat', 'text' => 'the conversation with the agent'],
+            ['term' => 'Agent sidebar', 'text' => 'the list of chats'],
+            ['term' => 'Artifacts', 'text' => 'browser, Git, files'],
+        ])
+        ->and($deck->find(13)?->title)->toBe('Your prompt is natural language programming')
         ->and($deck->find(15)?->title)->toBe('Spec → plan → agents → review → ship')
         ->and($deck->find(15)?->layout)->toBe('pipeline')
         ->and($deck->find(21)?->title)->toBe('Case 3: failure and recovery')

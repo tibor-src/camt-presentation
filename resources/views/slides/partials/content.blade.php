@@ -178,6 +178,7 @@
         </ol>
         @break
 
+    @case('case-tour')
     @case('verbs')
         <h1>{{ $title }}</h1>
         <ul class="cards cards-3">

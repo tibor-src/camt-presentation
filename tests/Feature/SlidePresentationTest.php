@@ -389,24 +389,53 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
     $this->get(route('slides.show', 12))
         ->assertOk()
         ->assertSee('Case 1: a tour of Grok Build', false)
-        ->assertSee('class="slide layout-numbered"', false)
-        ->assertSee('>01</span>', false)
-        ->assertSee('Grok Build main window', false)
-        ->assertSee('>02</span>', false)
-        ->assertSee('>Words</span>', false)
-        ->assertSee('>03</span>', false)
-        ->assertSee('>Context</span>', false)
-        ->assertSee('>04</span>', false)
-        ->assertSee('>Model</span>', false)
-        ->assertSee('>05</span>', false)
-        ->assertSee('>Tools</span>', false)
-        ->assertSee('>06</span>', false)
-        ->assertSee('>Diff</span>', false)
+        ->assertSee('class="slide layout-case-tour"', false)
+        ->assertSee('class="cards cards-3"', false)
+        ->assertSee('>Chat</h2>', false)
+        ->assertSee('the conversation with the agent', false)
+        ->assertSee('>Agent sidebar</h2>', false)
+        ->assertSee('the list of chats', false)
+        ->assertSee('>Artifacts</h2>', false)
+        ->assertSee('browser, Git, files', false)
         ->assertDontSee('The case', false)
         ->assertDontSee('[SCREENSHOT', false)
-        ->assertDontSee('class="slide layout-case"', false);
+        ->assertDontSee('class="slide layout-case"', false)
+        ->assertDontSee('class="slide layout-numbered"', false)
+        ->assertDontSee('>01</span>', false);
+
+    $this->get(route('slides.presenter', 12))
+        ->assertOk()
+        ->assertSee('class="slide is-preview layout-case-tour"', false)
+        ->assertSee('class="cards cards-3"', false)
+        ->assertSee('>Chat</h2>', false)
+        ->assertSee('>Agent sidebar</h2>', false)
+        ->assertSee('>Artifacts</h2>', false)
+        ->assertSee('Grok Build main window.', false)
+        ->assertDontSee('[SCREENSHOT', false);
+
+    expect(app(SlidePdfExporter::class)->html())
+        ->toContain('class="slide layout-case-tour"')
+        ->toContain('class="cards cards-3"')
+        ->toContain('>Chat</h2>')
+        ->toContain('>Agent sidebar</h2>')
+        ->toContain('>Artifacts</h2>')
+        ->not->toContain('[SCREENSHOT');
 
     $css = file_get_contents(resource_path('css/app.css'));
+    expect($css)
+        ->toContain('.slide.layout-case-tour .card')
+        ->toContain('border-radius: 1.7rem 0.45rem 1.25rem 0.7rem')
+        ->toContain('border-radius: 0.55rem 1.65rem 0.5rem 1.4rem')
+        ->toContain('border-radius: 1.35rem 0.6rem 1.7rem 0.4rem')
+        ->toContain('border-radius: 80% 20% 80% 20% / 60% 40% 60% 40%')
+        ->toMatch('/\.slide\.layout-case-tour \.card h2 \{[^}]*font-size: clamp\(1\.35rem, 2\.5vw, 1\.9rem\)/s')
+        ->toMatch('/\.slide\.layout-case-tour \.card::before \{[^}]*background: var\(--color-accent\)/s');
+
+    $this->get(route('slides.show', 13))
+        ->assertOk()
+        ->assertSee('Your prompt is natural language programming', false)
+        ->assertDontSee('>Your prompt is natural language</h1>', false);
+
     expect($css)
         ->toMatch('/\.pipeline > li:not\(\.pipeline-arrow\) \{[^}]*border-radius: 0\.35rem/s')
         ->toMatch('/\.slide\.layout-pipeline-coding \.pipeline > li:not\(\.pipeline-arrow\) \{[^}]*border-radius: 0\.45rem/s')

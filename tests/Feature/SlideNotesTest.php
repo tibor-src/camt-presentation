@@ -68,15 +68,14 @@ it('does not start speaker notes with a timing marker or a repeated title', func
     expect($deck->find(12)?->notes)
         ->toStartWith('Grok Build main window.')
         ->toContain('Then I switch to Grok Build and show you the main window live.')
-        ->toContain('Words. I point at that on the slide.')
-        ->toContain('Context. I point at that on the slide.')
-        ->toContain('Model. I point at that on the slide.')
-        ->toContain('Tools. I point at that on the slide.')
-        ->toContain('Diff. I point at that on the slide.')
+        ->toContain('Chat: the conversation with the agent. I point at that on the slide. Then I switch to Grok Build and show you the chat.')
+        ->toContain('Agent sidebar: the list of chats. I point at that on the slide. Then I switch to Grok Build and show you the agent sidebar.')
+        ->toContain('Artifacts: browser, Git, files. I point at that on the slide. Then I switch to Grok Build and show you the artifacts.')
         ->not->toContain('[SCREENSHOT')
         ->not->toContain('Tibor')
         ->not->toContain('Live steps:')
-        ->not->toContain('Say: ');
+        ->not->toContain('Say: ')
+        ->toContain('Your prompt is natural language programming, with all the problems you study in this course.');
 });
 
 it('keeps screenshot placeholders on case slide bodies', function () {
