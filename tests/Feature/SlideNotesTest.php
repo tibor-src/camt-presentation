@@ -4,7 +4,7 @@ use App\Slides\Deck;
 
 it('writes presenter notes as spoken lines rather than action cues', function () {
     $deck = app(Deck::class);
-    $demoSlides = [24, 28];
+    $demoSlides = [25, 29];
 
     foreach ($deck->slides as $slide) {
         expect($slide->notes)
@@ -40,7 +40,7 @@ it('writes presenter notes as spoken lines rather than action cues', function ()
         }
     }
 
-    expect($deck->find(39)?->notes)
+    expect($deck->find(40)?->notes)
         ->toContain('Thank you, Dr. Pree, and thank you to the department.')
         ->toContain('The slides are at github.com/tibor-src/camt-presentation.')
         ->not->toContain('presentation PDF');
@@ -63,7 +63,7 @@ it('does not start speaker notes with a timing marker or a repeated title', func
         ->not->toContain('Cost of AI agents')
         ->not->toContain('0:04-0:06 | Agenda')
         ->and($deck->find(1)?->notes)->toStartWith('Hello everyone.')
-        ->and($deck->find(32)?->notes)->toContain('1:29-1:31 Open prompts/SPEC.md');
+        ->and($deck->find(33)?->notes)->toContain('1:29-1:31 Open prompts/SPEC.md');
 
     expect($deck->find(12)?->notes)
         ->toStartWith('Grok Build main window.')
@@ -90,7 +90,19 @@ it('does not start speaker notes with a timing marker or a repeated title', func
         ->not->toContain('Live steps:')
         ->not->toContain('Say: ');
 
-    expect($deck->find(22)?->notes)
+    expect($deck->find(19)?->notes)
+        ->toContain('Transition: First, the limits of AI: what models invent, omit, or overstate.')
+        ->not->toContain('By supervising, not spectating');
+
+    expect($deck->find(20)?->notes)
+        ->toStartWith('Models invent, omit, and overstate.')
+        ->toContain('I have seen a HUD that says four lives while the ship still has three.')
+        ->toContain("That is why verification is the engineer's job, not the model's.")
+        ->toContain('Verification and validation: did we build it right, and did we build the right thing?')
+        ->not->toContain('Say: ')
+        ->not->toContain('Tibor');
+
+    expect($deck->find(23)?->notes)
         ->toStartWith('If a real failure happened in case 1 or 2, I use it. If not, the four-lives spec is the backup failure scenario.')
         ->toContain('The failing run: the red test or wrong HUD in Grok Build. I point at that on the slide. Then I switch to Grok Build and show you the failing run.')
         ->toContain('The logs: runtime evidence before any fix. I point at that on the slide. Then I switch to Grok Build and show you the logs (https://anyblockers.com/posts/runtime-context).')
@@ -108,7 +120,7 @@ it('keeps screenshot placeholders on case slide bodies', function () {
     $source = file_get_contents(base_path('docs/source-deck.md'));
     $deck = app(Deck::class);
 
-    foreach ([24, 28] as $number) {
+    foreach ([25, 29] as $number) {
         $chunk = str($source)->after("## Slide {$number}\n")->before('## Slide '.($number + 1))->toString();
         $body = str($chunk)->before('Speaker notes:')->toString();
 
@@ -128,12 +140,12 @@ it('keeps screenshot placeholders on case slide bodies', function () {
         ->and($deck->find(18)?->notes)->not->toContain('[SCREENSHOT')
         ->and($deck->find(18)?->notes)->not->toContain('three-lives');
 
-    $case3 = str($source)->after("## Slide 22\n")->before('## Slide 23')->toString();
+    $case3 = str($source)->after("## Slide 23\n")->before('## Slide 24')->toString();
 
     expect($case3)
         ->not->toContain('[SCREENSHOT')
         ->not->toContain('SDLC stage')
         ->not->toContain('Point out in the UI')
-        ->and($deck->find(22)?->notes)->not->toContain('[SCREENSHOT')
-        ->and($deck->find(22)?->notes)->not->toContain('three-lives');
+        ->and($deck->find(23)?->notes)->not->toContain('[SCREENSHOT')
+        ->and($deck->find(23)?->notes)->not->toContain('three-lives');
 });

@@ -1,5 +1,5 @@
 # CMU CAMT Guest Seminar - Specs, Verification, and Coding Agents
-Source deck: https://docs.google.com/presentation/d/1wiyrUpa9XktomUwDl9K33vSXZuYYm1_ClD7d0vVZlY0/edit (revision tzNGimkRv-Rq9w, 39 talk slides)
+Source deck: https://docs.google.com/presentation/d/1wiyrUpa9XktomUwDl9K33vSXZuYYm1_ClD7d0vVZlY0/edit (revision tzNGimkRv-Rq9w, 40 talk slides)
 
 ## Slide 1
 [image]
@@ -377,9 +377,24 @@ Speaker notes:
 02 Foundations still apply: requirements, verification and validation, testing, process, QA, project management. What you learned in four years is not obsolete. It is the bottleneck now.
 03 A caught mistake becomes a check, not a comment. Lee Robinson: "Your agents should never make the same error twice." (https://x.com/leerob/status/2129232421195555192)
 04 Lauren Tan calls "software factory" a "meaningless weasel word" and asks for concrete techniques instead (https://x.com/poteto/status/2130046873268334977): lint, types, tests, CI, architecture you own.
-Transition: How do I catch these early? By supervising, not spectating.
+Transition: First, the limits of AI: what models invent, omit, or overstate.
 
 ## Slide 20
+Limits of AI
+Invent
+a four-lives HUD while the ship still has three
+Omit
+the test that remaining lives must be four
+Overstate
+fluent language that sounds like evidence
+Models invent, omit, and overstate.
+
+Speaker notes:
+Models invent, omit, and overstate. I have seen a HUD that says four lives while the ship still has three.
+That is why verification is the engineer's job, not the model's.
+Transition: Verification and validation: did we build it right, and did we build the right thing?
+
+## Slide 21
 Verification and validation
 Verification
 Did we build it right?
@@ -394,7 +409,7 @@ Review is looking at verification evidence, not every line of the diff. Lauren T
 Example: a test that only asserts the HUD element exists. It passes and says nothing about remaining lives.
 Transition: Where the loop breaks.
 
-## Slide 21
+## Slide 22
 Where it breaks
 Intent drift
 Checkpoint: re-read the spec against the diff
@@ -418,7 +433,7 @@ False confidence is fluent language without grounding. The text sounds right; th
 Ask: Which of these have you seen already?
 Transition: Let me show you one live, and how I recover.
 
-## Slide 22
+## Slide 23
 Case 3: failure and recovery
 The failing run
 the red test or wrong HUD in Grok Build
@@ -434,7 +449,7 @@ The logs: runtime evidence before any fix. I point at that on the slide. Then I 
 The check: a new test that blocks the mistake, re-running only the failing part. I point at that on the slide. Then I switch to Grok Build and show you the check, then re-run only the failing part.
 Transition: So what does a software engineer need now?
 
-## Slide 23
+## Slide 24
 In the
 process
 [image: Grok-Bot-Edge-blue.png]
@@ -451,7 +466,7 @@ Speaker notes:
 01 Mechanical gates: hooks, permissions, CI (https://docs.grok.com/build/agents-window/hooks). 02 Supervise, do not spectate: set a done check the agent can score, get pinged, step in for decisions (Eric Zakariasson: https://anyblockers.com/posts/human-in-the-loop). 03 Step in when it guesses, loops, or leaves scope. 04 First-pass review: Agent Review locally, Bugbot on a pull request (https://docs.grok.com/build/agents-window/agent/agent-review, https://docs.grok.com/build/agents-window/bugbot). You still own the merge.
 Transition: Supervision gets harder with several agents at once. Let me show you.
 
-## Slide 24
+## Slide 25
 Case 4: several agents, one task
 The case
 a bigger task, split up
@@ -476,7 +491,7 @@ SDLC: design, coding, review.
 [SCREENSHOT: several Grok Build agents] Tibor adds before the day.
 Transition: None of this is brand new.
 
-## Slide 25
+## Slide 26
 Old SE ideas, daily practice
 Code from formal specifications
 the spec comes first, the agent writes the code
@@ -489,7 +504,7 @@ Code from formal specifications. Tests from design models. Long-standing SE rese
 Spec first, agent writes the code. Model first, agent writes the tests. You saw spec first in case 2.
 Transition: So what can agents do for us across the whole lifecycle?
 
-## Slide 26
+## Slide 27
 What agents can do across the SDLC
 Requirements
 spot ambiguity and gaps, draft acceptance criteria
@@ -515,7 +530,7 @@ Key line: agents assist at every stage. A human owns every gate.
 Ask: Which stage of your senior project would you hand to an agent first, and which never?
 Transition: So what does that do to an engineer's day?
 
-## Slide 27
+## Slide 28
 8h of work, often 2h with agents
 Innovate
 Time to try new ideas.
@@ -534,7 +549,7 @@ Not every task shrinks like this, and I do not cite a study for it.
 the time you gain depends on how much verification you still do. If review is reading every line, the 2 hours stretch back out.
 Transition: Coding does not only happen in the editor. Let me show you Grok Bot.
 
-## Slide 28
+## Slide 29
 Case 5: coding from Grok Bot
 The case
 a code change from chat
@@ -559,7 +574,7 @@ SDLC: coding, maintenance.
 [SCREENSHOT: Grok Bot code request] Tibor adds before the day.
 Transition: All of that cost tokens. Let us talk about that.
 
-## Slide 29
+## Slide 30
 Tokens are a project cost
 Long rule files
 cost tokens on every run; lint and types are cheaper
@@ -576,7 +591,7 @@ A tight spec beats blind re-runs. Match the model to the task.
 Lee Robinson migrated a codebase he had estimated at 1-2 weeks in three days with $260 in tokens (https://leerob.com/agents): "I had estimated it would take 1-2 weeks, but was able to finish the migration in three days with $260 in tokens and hundreds of agents."
 Plan it next to effort estimates, as a cost and risk line. For a senior project: a vague spec is a budget risk.
 
-## Slide 30
+## Slide 31
 Act responsibly
 Ethics
 a person stays accountable for what ships
@@ -589,14 +604,14 @@ Speaker notes:
 Ethics: a person stays accountable for what ships. IP: ownership and licensing of generated code; check the university's and your co-op company's policy. Data leakage: whatever is in the prompt or context leaves your machine. No secrets, no real user data.
 Transition: Space Invaders, live from the FRD.
 
-## Slide 31
+## Slide 32
 Space Invaders, live
 [image: Cloud-with-alpha.gif]
 
 Speaker notes:
 The spec is already written. We will not take a new idea from the room. We implement Space Invaders from the FRD.
 
-## Slide 32
+## Slide 33
 The FRD, built live
 1
 Open prompts/SPEC.md — the complete Space Invaders FRD
@@ -615,7 +630,7 @@ Speaker notes:
 1:38-1:39 Review the evidence pack against EV-01 through EV-05. A human merge is still the gate.
 Transition: Last topic before Q&A: studying in the AI age.
 
-## Slide 33
+## Slide 34
 Studying in the AI age
 [image: Cloud-with-alpha.gif]
 
@@ -623,7 +638,7 @@ Speaker notes:
 Last topic before Q&A. You are still students. How should you study when these tools exist?
 Transition: First, why study at all, if an agent can write the code?
 
-## Slide 34
+## Slide 35
 Why study more now, not less
 You judge it
 Agents write fast. Only you can say if it is right.
@@ -645,7 +660,7 @@ Key line: generation is cheap, judgment takes study.
 Ask: In today's cases, where did knowing the fundamentals change what I did?
 Transition: So how should you study now?
 
-## Slide 35
+## Slide 36
 How to study now
 Learn it deeply
 You cannot review what you do not understand
@@ -662,7 +677,7 @@ Verify: read diffs, write tests from intent, ask for evidence. That skill is wha
 Key line: fundamentals are the bottleneck now. Foundations still apply.
 Ask: What is one thing you will learn deeply this term instead of asking an AI?
 
-## Slide 36
+## Slide 37
 After today
 Spec template
 scope, constraints, done when — next assignment this week
@@ -677,7 +692,7 @@ Review checklist: evidence at each gate, not every diff line. Tests and screensh
 Human gate: spec, plan, verify, ship. A person still merges. Do not treat the work as shipped until that merge happens.
 Ask: Which gate will you own on the next assignment?
 
-## Slide 37
+## Slide 38
 What you leave with
 Task-spec template
 one page, plus a definition-of-done column
@@ -690,14 +705,14 @@ Speaker notes:
 Task-spec template with a definition-of-done column, and a review checklist that asks for evidence, not every diff line.
 Last step on the checklist: a correction becomes a check, not a comment.
 
-## Slide 38
+## Slide 39
 Questions?
 [image: Cloud-with-alpha.gif]
 
 Speaker notes:
 Questions. What will you change in how you write prompts tomorrow? Or: what part of NLP did you see inside the agent today?
 
-## Slide 39
+## Slide 40
 Thank You
 [image: yellow_1.gif]
 tibor.io  ·  x.com/tibor_tee

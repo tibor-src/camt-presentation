@@ -196,20 +196,24 @@ final class Deck
             return 'numbered';
         }
 
+        if (strcasecmp($title, 'Limits of AI') === 0) {
+            return 'concepts';
+        }
+
         return match ($number) {
             1 => 'title',
             2 => 'about',
             3 => 'agenda',
             4 => 'verbs',
             7 => 'poll',
-            8, 14, 31, 33, 38 => 'section',
+            8, 14, 32, 34, 39 => 'section',
             9 => 'timeline',
-            24, 28 => 'case',
+            25, 29 => 'case',
             16 => 'spec',
-            17, 32 => 'steps',
-            26 => 'sdlc',
-            27 => 'hours',
-            39 => 'close',
+            17, 33 => 'steps',
+            27 => 'sdlc',
+            28 => 'hours',
+            40 => 'close',
             default => 'concepts',
         };
     }
