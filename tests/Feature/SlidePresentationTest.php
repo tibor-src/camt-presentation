@@ -690,7 +690,16 @@ it('renders cost of AI agents as three card tables', function () {
         ->and($export)->toContain('class="slide layout-cost"')
         ->and($css)->toContain('.slide.layout-cost .cost-grid')
         ->and($css)->toContain('grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)')
-        ->and($css)->toContain('.slide.layout-cost .cost-grid .card:last-child');
+        ->and($css)->toContain('.slide.layout-cost .cost-grid .card:last-child')
+        ->and($css)->toContain('font-size: clamp(0.9rem, 1.45vw, 1.2rem)')
+        ->and($css)->toContain('.presenter .slide.layout-cost .cost-table')
+        ->and($css)->toMatch('/\.presenter \.slide\.layout-cost \.cost-table \{[^}]*font-size: 0\.8rem/s')
+        ->and($css)->toMatch('/body\.deck\.is-export \.slide\.layout-cost \.cost-table \{\s*font-size: 1rem/s')
+        ->and($css)->toContain('font-size: clamp(1.31rem, 2.25vw, 1.75rem)')
+        ->and($css)->toMatch('/\.presenter \.slide\.layout-cost \.cost-highlight td \{[^}]*font-size: 1\.19rem/s')
+        ->and($css)->not->toContain('font-size: clamp(0.7rem, 1.12vw, 0.92rem)')
+        ->and($css)->not->toMatch('/\.presenter \.slide\.layout-cost \.cost-table \{[^}]*font-size: 0\.62rem/s')
+        ->and($css)->not->toMatch('/body\.deck\.is-export \.slide\.layout-cost \.cost-table \{\s*font-size: 0\.78rem/s');
 
     foreach ([$html, $presenter, $export] as $page) {
         expect($page)
