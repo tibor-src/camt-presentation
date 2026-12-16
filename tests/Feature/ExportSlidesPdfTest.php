@@ -16,6 +16,8 @@ it('renders audience export html for every slide without notes or an end card', 
         ->and($html)->toContain('Thank You')
         ->and($html)->not->toContain('Space Invaders spec (1/6)')
         ->and($html)->not->toContain('The FRD, built live')
+        ->and($html)->not->toContain('After today')
+        ->and($html)->not->toContain('What you leave with')
         ->and($html)->toContain(Deck::REPO_URL)
         ->and($html)->not->toContain('The presentation PDF is in the repo.')
         ->and($html)->toContain('id="QRcode"')

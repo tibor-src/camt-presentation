@@ -661,35 +661,29 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
 
     $this->get(route('slides.show', 32))
         ->assertOk()
-        ->assertSee('How to study now', false)
-        ->assertSee('Build something you are excited about; learn the fundamental when you hit a roadblock', false)
-        ->assertDontSee('Studying in the AI age', false)
-        ->assertDontSee('Why study more now, not less', false)
+        ->assertSee('Studying in the AI age', false)
         ->assertDontSee('Space Invaders, live', false)
         ->assertDontSee('The FRD, built live', false)
-        ->assertDontSee('Bring one idea', false);
-
-    $this->get(route('slides.presenter', 32))
-        ->assertOk()
-        ->assertSee('first help them build something they are excited about', false);
+        ->assertDontSee('Bring one idea', false)
+        ->assertDontSee('After today', false)
+        ->assertDontSee('What you leave with', false);
 
     $this->get(route('slides.show', 33))
         ->assertOk()
-        ->assertSee('Spec template', false)
-        ->assertSee('Review checklist', false)
-        ->assertSee('Human gate', false)
+        ->assertSee('The agent asks clarifying questions. You still have to know enough.', false)
+        ->assertSee('Generation is cheap. Judgment takes study.', false)
         ->assertDontSee('Open prompts/SPEC.md', false)
         ->assertDontSee('The agent asks clarifying questions; we shape the spec', false)
-        ->assertDontSee('The room picks one or two', false)
-        ->assertDontSee('Research ideas', false)
-        ->assertDontSee('Co-op and first job', false);
+        ->assertDontSee('The room picks one or two', false);
 
     $this->get(route('slides.show', 34))
         ->assertOk()
-        ->assertSee('one page, plus a definition-of-done column', false)
-        ->assertSee('A correction becomes a check', false)
-        ->assertDontSee('Demo recording', false)
-        ->assertDontSee('if the department approves', false);
+        ->assertSee('How to study now', false)
+        ->assertSee('Build something you are excited about; learn the fundamental when you hit a roadblock', false);
+
+    $this->get(route('slides.presenter', 34))
+        ->assertOk()
+        ->assertSee('first help them build something they are excited about', false);
 });
 
 it('uses Space Invaders examples instead of a CSV export or student search', function () {
@@ -750,8 +744,8 @@ it('uses Space Invaders examples instead of a CSV export or student search', fun
         ->not->toContain('## Slide 46')
         ->not->toContain('The FRD, built live')
         ->not->toContain("\nSpace Invaders, live\n")
-        ->not->toContain("\nStudying in the AI age\n")
-        ->not->toContain("\nWhy study more now, not less\n");
+        ->not->toContain("\nAfter today\n")
+        ->not->toContain("\nWhat you leave with\n");
 
     $this->get(route('slides.show', 37))->assertNotFound();
 });

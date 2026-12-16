@@ -585,6 +585,36 @@ Ethics: a person stays accountable for what ships. IP: ownership and licensing o
 Transition: Space Invaders, live from the FRD.
 
 ## Slide 32
+Studying in the AI age
+[image: Cloud-with-alpha.gif]
+
+Speaker notes:
+Last topic before Q&A. You are still students. How should you study when these tools exist?
+Transition: First, why study at all, if an agent can write the code?
+
+## Slide 33
+Why study more now, not less
+You judge it
+Agents write fast. Only you can say if it is right.
+You direct it
+Good specs and splits come from knowing the field.
+You catch it
+Agent mistakes sound fluent. Knowledge spots them.
+You answer it
+The agent asks clarifying questions. You still have to know enough.
+Generation is cheap. Judgment takes study.
+
+Speaker notes:
+A fair question: if an agent can write the code, why study at all? My answer: studying matters more now, not less.
+You judge it: the agent writes fast. Whether the result is correct, safe, and the right thing is your call. You cannot judge what you do not understand.
+You direct it: a good spec, a clean split of the work, the right acceptance criteria. All of that comes from knowing requirements, design and testing. You saw it in every case today.
+You catch it: agent mistakes sound fluent. Remember ELIZA, and false confidence from 'Where it breaks'. Knowledge is how you catch a confident wrong answer.
+The agent will ask clarifying questions. You still have to know enough to answer them.
+Key line: generation is cheap, judgment takes study.
+Ask: In today's cases, where did knowing the fundamentals change what I did?
+Transition: So how should you study now?
+
+## Slide 34
 How to study now
 Learn it deeply
 You cannot review what you do not understand
@@ -600,34 +630,6 @@ Learn with AI: Lee Robinson (https://x.com/leerob/status/2120182450416500819): "
 Verify: read diffs, write tests from intent, ask for evidence. That skill is what you saw in every case today.
 Key line: fundamentals are the bottleneck now. Foundations still apply.
 Ask: What is one thing you will learn deeply this term instead of asking an AI?
-
-## Slide 33
-After today
-Spec template
-scope, constraints, done when — next assignment this week
-Review checklist
-evidence at each gate, not every diff line
-Human gate
-spec, plan, verify, ship; a person still merges
-
-Speaker notes:
-Spec template: use it on the next assignment this week. Scope, constraints, done when. The Space Invaders FRD in prompts/SPEC.md is the worked example.
-Review checklist: evidence at each gate, not every diff line. Tests and screenshots that match lives, HUD, and score.
-Human gate: spec, plan, verify, ship. A person still merges. Do not treat the work as shipped until that merge happens.
-Ask: Which gate will you own on the next assignment?
-
-## Slide 34
-What you leave with
-Task-spec template
-one page, plus a definition-of-done column
-Review checklist
-for agent-written changes: evidence, not every line
-A correction becomes a check
-lint, test, or rule so it cannot come back
-
-Speaker notes:
-Task-spec template with a definition-of-done column, and a review checklist that asks for evidence, not every diff line.
-Last step on the checklist: a correction becomes a check, not a comment.
 
 ## Slide 35
 Questions?
