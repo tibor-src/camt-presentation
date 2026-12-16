@@ -189,6 +189,13 @@ final class Deck
             return 'pipeline';
         }
 
+        if (in_array($title, [
+            'What SE',
+            'In the',
+        ], true)) {
+            return 'numbered';
+        }
+
         return match ($number) {
             1 => 'title',
             2 => 'about',
@@ -200,7 +207,6 @@ final class Deck
             24, 28 => 'case',
             16 => 'spec',
             17, 32 => 'steps',
-            22, 23 => 'numbered',
             26 => 'sdlc',
             27 => 'hours',
             39 => 'close',

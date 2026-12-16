@@ -354,13 +354,13 @@ it('keeps Thank You as the last slide with a repo QR', function () {
 });
 
 it('applies the 15 Dec improvement list on the changed slides', function () {
-    $this->get(route('slides.show', 22))
+    $this->get(route('slides.show', 19))
         ->assertOk()
         ->assertSee('A mistake becomes a check', false)
         ->assertSee('Lint, types, tests, CI', false)
         ->assertDontSee('An AI software factory', false);
 
-    $this->get(route('slides.presenter', 22))
+    $this->get(route('slides.presenter', 19))
         ->assertOk()
         ->assertSee('Your agents should never make the same error twice.', false)
         ->assertSee('meaningless weasel word', false);
@@ -492,24 +492,24 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
         ->toContain('>Build</h2>')
         ->toContain('the code and tests produced from the approved plan, with evidence per acceptance criterion');
 
-    $this->get(route('slides.show', 19))
+    $this->get(route('slides.show', 20))
         ->assertOk()
         ->assertSee('Review evidence, not every diff line: videos, screenshots, test output.', false);
 
-    $this->get(route('slides.presenter', 19))
+    $this->get(route('slides.presenter', 20))
         ->assertOk()
         ->assertSee('our code review process has now really shrunk into looking at verification artifacts instead.', false);
 
-    $this->get(route('slides.show', 20))
+    $this->get(route('slides.show', 21))
         ->assertOk()
         ->assertSee('Guessing a fix', false)
         ->assertSee('A band-aid copied later', false);
 
-    $this->get(route('slides.presenter', 20))
+    $this->get(route('slides.presenter', 21))
         ->assertOk()
         ->assertSee('what seems like a harmless bandaid may lead to that pattern being copied by the next agent.', false);
 
-    $this->get(route('slides.show', 21))
+    $this->get(route('slides.show', 22))
         ->assertOk()
         ->assertSee('Case 3: failure and recovery', false)
         ->assertSee('class="slide layout-case-tour"', false)
@@ -527,7 +527,7 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
         ->assertDontSee('[SCREENSHOT', false)
         ->assertDontSee('class="slide layout-case"', false);
 
-    $this->get(route('slides.presenter', 21))
+    $this->get(route('slides.presenter', 22))
         ->assertOk()
         ->assertSee('class="slide is-preview layout-case-tour"', false)
         ->assertSee('>The failing run</h2>', false)
@@ -668,7 +668,7 @@ it('uses Space Invaders examples instead of a CSV export or student search', fun
         ->assertDontSee('three-lives spec as backup', false)
         ->assertDontSee('CSV export spec', false);
 
-    $this->get(route('slides.presenter', 19))
+    $this->get(route('slides.presenter', 20))
         ->assertOk()
         ->assertSee('a test that only asserts the HUD element exists', false)
         ->assertDontSee('CSV file exists', false);

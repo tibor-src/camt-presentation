@@ -360,6 +360,26 @@ SDLC: specs, coding, testing.
 Transition: We restart with verification.
 
 ## Slide 19
+What SE
+needs now
+[image: Grok-Bot-Edge-blue.png]
+01
+Limits of AI
+02
+Foundations still apply
+03
+A mistake becomes a check
+04
+Lint, types, tests, CI
+
+Speaker notes:
+01 Limits of AI: what models invent, omit, or overstate.
+02 Foundations still apply: requirements, verification and validation, testing, process, QA, project management. What you learned in four years is not obsolete. It is the bottleneck now.
+03 A caught mistake becomes a check, not a comment. Lee Robinson: "Your agents should never make the same error twice." (https://x.com/leerob/status/2129232421195555192)
+04 Lauren Tan calls "software factory" a "meaningless weasel word" and asks for concrete techniques instead (https://x.com/poteto/status/2130046873268334977): lint, types, tests, CI, architecture you own.
+Transition: How do I catch these early? By supervising, not spectating.
+
+## Slide 20
 Verification and validation
 Verification
 Did we build it right?
@@ -374,7 +394,7 @@ Review is looking at verification evidence, not every line of the diff. Lauren T
 Example: a test that only asserts the HUD element exists. It passes and says nothing about remaining lives.
 Transition: Where the loop breaks.
 
-## Slide 20
+## Slide 21
 Where it breaks
 Intent drift
 Checkpoint: re-read the spec against the diff
@@ -398,7 +418,7 @@ False confidence is fluent language without grounding. The text sounds right; th
 Ask: Which of these have you seen already?
 Transition: Let me show you one live, and how I recover.
 
-## Slide 21
+## Slide 22
 Case 3: failure and recovery
 The failing run
 the red test or wrong HUD in Grok Build
@@ -413,26 +433,6 @@ The failing run: the red test or wrong HUD in Grok Build. I point at that on the
 The logs: runtime evidence before any fix. I point at that on the slide. Then I switch to Grok Build and show you the logs (https://anyblockers.com/posts/runtime-context).
 The check: a new test that blocks the mistake, re-running only the failing part. I point at that on the slide. Then I switch to Grok Build and show you the check, then re-run only the failing part.
 Transition: So what does a software engineer need now?
-
-## Slide 22
-What SE
-needs now
-[image: Grok-Bot-Edge-blue.png]
-01
-Limits of AI
-02
-Foundations still apply
-03
-A mistake becomes a check
-04
-Lint, types, tests, CI
-
-Speaker notes:
-01 Limits of AI: what models invent, omit, or overstate.
-02 Foundations still apply: requirements, verification and validation, testing, process, QA, project management. What you learned in four years is not obsolete. It is the bottleneck now.
-03 A caught mistake becomes a check, not a comment. Lee Robinson: "Your agents should never make the same error twice." (https://x.com/leerob/status/2129232421195555192)
-04 Lauren Tan calls "software factory" a "meaningless weasel word" and asks for concrete techniques instead (https://x.com/poteto/status/2130046873268334977): lint, types, tests, CI, architecture you own.
-Transition: How do I catch these early? By supervising, not spectating.
 
 ## Slide 23
 In the

@@ -90,7 +90,7 @@ it('does not start speaker notes with a timing marker or a repeated title', func
         ->not->toContain('Live steps:')
         ->not->toContain('Say: ');
 
-    expect($deck->find(21)?->notes)
+    expect($deck->find(22)?->notes)
         ->toStartWith('If a real failure happened in case 1 or 2, I use it. If not, the four-lives spec is the backup failure scenario.')
         ->toContain('The failing run: the red test or wrong HUD in Grok Build. I point at that on the slide. Then I switch to Grok Build and show you the failing run.')
         ->toContain('The logs: runtime evidence before any fix. I point at that on the slide. Then I switch to Grok Build and show you the logs (https://anyblockers.com/posts/runtime-context).')
@@ -128,12 +128,12 @@ it('keeps screenshot placeholders on case slide bodies', function () {
         ->and($deck->find(18)?->notes)->not->toContain('[SCREENSHOT')
         ->and($deck->find(18)?->notes)->not->toContain('three-lives');
 
-    $case3 = str($source)->after("## Slide 21\n")->before('## Slide 22')->toString();
+    $case3 = str($source)->after("## Slide 22\n")->before('## Slide 23')->toString();
 
     expect($case3)
         ->not->toContain('[SCREENSHOT')
         ->not->toContain('SDLC stage')
         ->not->toContain('Point out in the UI')
-        ->and($deck->find(21)?->notes)->not->toContain('[SCREENSHOT')
-        ->and($deck->find(21)?->notes)->not->toContain('three-lives');
+        ->and($deck->find(22)?->notes)->not->toContain('[SCREENSHOT')
+        ->and($deck->find(22)?->notes)->not->toContain('three-lives');
 });

@@ -84,17 +84,20 @@ it('loads 39 talk slides ending on Thank You', function () {
             ['term' => 'Build', 'text' => 'the code and tests produced from the approved plan, with evidence per acceptance criterion'],
         ])
         ->and($deck->find(12)?->pairs())->toHaveCount(3)
-        ->and($deck->find(21)?->title)->toBe('Case 3: failure and recovery')
-        ->and($deck->find(21)?->layout)->toBe('case-tour')
-        ->and($deck->find(21)?->layout)->not->toBe('case')
-        ->and($deck->find(21)?->pairs())->toBe([
+        ->and($deck->find(19)?->title)->toBe('What SE')
+        ->and($deck->find(19)?->layout)->toBe('numbered')
+        ->and($deck->find(20)?->title)->toBe('Verification and validation')
+        ->and($deck->find(21)?->title)->toBe('Where it breaks')
+        ->and($deck->find(22)?->title)->toBe('Case 3: failure and recovery')
+        ->and($deck->find(22)?->layout)->toBe('case-tour')
+        ->and($deck->find(22)?->layout)->not->toBe('case')
+        ->and($deck->find(22)?->pairs())->toBe([
             ['term' => 'The failing run', 'text' => 'the red test or wrong HUD in Grok Build'],
             ['term' => 'The logs', 'text' => 'runtime evidence before any fix'],
             ['term' => 'The check', 'text' => 'a new test that blocks the mistake, re-running only the failing part'],
         ])
-        ->and($deck->find(22)?->title)->toBe('What SE')
-        ->and($deck->find(22)?->layout)->toBe('numbered')
         ->and($deck->find(23)?->title)->toBe('In the')
+        ->and($deck->find(23)?->layout)->toBe('numbered')
         ->and($deck->find(27)?->title)->toBe('8h of work, often 2h with agents')
         ->and($deck->find(31)?->title)->toBe('Space Invaders, live')
         ->and($deck->find(31)?->layout)->toBe('section')
