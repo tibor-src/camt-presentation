@@ -207,6 +207,11 @@
         max-width: 28rem;
     }
 
+    .slide.layout-title .lede {
+        max-width: none;
+        white-space: nowrap;
+    }
+
     .close-body {
         display: flex;
         align-items: flex-end;
@@ -842,6 +847,11 @@ body.deck.is-export .slide {
 body.deck.is-export .prompt-body {
     overflow: visible;
     flex: 0 1 auto;
+}
+
+body.deck.is-export .slide.layout-title .lede {
+    max-width: none;
+    white-space: nowrap;
 }
 
 body.deck.is-export .close-qr svg {

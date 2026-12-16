@@ -1,6 +1,7 @@
 <?php
 
 use App\Slides\Deck;
+use App\Slides\SlidePdfExporter;
 use App\Slides\SlideSync;
 
 it('redirects home to the first slide', function () {
@@ -137,6 +138,23 @@ it('shows the hours line in the audience view', function () {
         ->assertOk()
         ->assertSee('8h of work, often 2h with agents', false)
         ->assertDontSee('Speaker notes', false);
+});
+
+it('keeps the title-slide subtitle on one line', function () {
+    $source = file_get_contents(base_path('docs/source-deck.md'));
+    $title = str($source)->after('## Slide 1')->before('Speaker notes:')->toString();
+    $css = file_get_contents(resource_path('css/app.css'));
+    $html = $this->get(route('slides.show', 1))->assertOk()->getContent();
+    $export = app(SlidePdfExporter::class)->html();
+
+    expect($title)->toContain("Specs, verification, and coding agents\n")
+        ->and($html)
+        ->toContain('class="lede">Specs, verification, and coding agents</p>')
+        ->and($export)
+        ->toContain('class="lede">Specs, verification, and coding agents</p>')
+        ->and($css)
+        ->toContain('.slide.layout-title .lede')
+        ->toContain('white-space: nowrap');
 });
 
 it('keeps speaker notes out of the audience view', function () {

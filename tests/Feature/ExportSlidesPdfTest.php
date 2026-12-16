@@ -70,5 +70,7 @@ it('sizes export pages to 16:9 and scales slides to fit instead of cropping', fu
         ->and($export)->not->toContain('place-items: center')
         ->and($export)->toContain('body.deck.is-export .slide')
         ->and($export)->toMatch('/body\.deck\.is-export \.slide \{[^}]*overflow: visible/s')
-        ->and($export)->toMatch('/body\.deck\.is-export \.prompt-body \{[^}]*overflow: visible/s');
+        ->and($export)->toMatch('/body\.deck\.is-export \.prompt-body \{[^}]*overflow: visible/s')
+        ->and($css)->toContain('body.deck.is-export .slide.layout-title .lede')
+        ->and($css)->toMatch('/body\.deck\.is-export \.slide\.layout-title \.lede \{[^}]*white-space: nowrap/s');
 });
