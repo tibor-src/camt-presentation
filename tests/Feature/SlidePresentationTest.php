@@ -199,6 +199,12 @@ it('lays out presenter notes in two full-width columns', function () {
         ->and($css)->toContain('column-count: 2')
         ->and($css)->toContain('column-fill: balance')
         ->and($css)->toContain('grid-column: 1 / -1')
+        ->and($css)->toMatch('/\.presenter-notes \{[^}]*padding-top: 0\.45rem/s')
+        ->and($css)->toMatch('/\.presenter-notes \.notes-body \{[^}]*font-size: 0\.88rem/s')
+        ->and($css)->toMatch('/\.presenter-notes \.notes-body \{[^}]*line-height: 1\.35/s')
+        ->and($css)->not->toMatch('/\.presenter-notes \{[^}]*padding-top: 0\.85rem/s')
+        ->and($css)->not->toMatch('/\.presenter-notes \.notes-body \{[^}]*font-size: 1\.02rem/s')
+        ->and($css)->not->toMatch('/\.presenter-notes \.notes-body \{[^}]*line-height: 1\.55/s')
         ->and($css)->not->toContain('max-width: 58rem')
         ->and($css)->not->toContain('column-fill: auto');
 });
