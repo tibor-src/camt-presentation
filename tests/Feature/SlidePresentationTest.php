@@ -82,6 +82,25 @@ it('says 25 talks on slide 2', function () {
         ->assertDontSee('Keep it short.', false);
 });
 
+it('renders bio kickers as their own stat cells on slide 2', function () {
+    $audience = $this->get(route('slides.show', 2))->assertOk()->getContent();
+    $presenter = $this->get(route('slides.presenter', 2))->assertOk()->getContent();
+    $css = file_get_contents(resource_path('css/app.css'));
+
+    foreach ([$audience, $presenter] as $html) {
+        expect($html)
+            ->toContain('class="stat-grid"')
+            ->toMatch('/<li class="stat-kicker">\s*<strong>25 talks,\.\.\.\.<\/strong>\s*<\/li>/')
+            ->toMatch('/<li class="stat-kicker">\s*<strong>Based in Chiang Mai/')
+            ->not->toContain('<li class="stat-kicker">25 talks,....</li>');
+    }
+
+    expect($css)
+        ->toContain(".stat-kicker {\n        overflow: visible;")
+        ->toContain('overflow-wrap: anywhere;')
+        ->not->toContain('.stat-kicker,');
+});
+
 it('shows the hours line in the audience view', function () {
     $this->get(route('slides.show', 32))
         ->assertOk()

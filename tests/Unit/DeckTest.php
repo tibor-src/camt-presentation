@@ -24,6 +24,15 @@ it('loads 44 talk slides ending on Thank You', function () {
         ->and($deck->find(42)?->title)->toBe('What you leave with');
 });
 
+it('keeps unpaired bio lines as kickers on slide 2', function () {
+    $slide = Deck::fromPath(base_path('docs/source-deck.md'))->find(2);
+
+    expect($slide)->not->toBeNull()
+        ->and($slide->layout)->toBe('about')
+        ->and($slide->pairs())->toContain(['term' => '', 'text' => '25 talks,....'])
+        ->and($slide->pairs())->toContain(['term' => 'Research', 'text' => 'human–agent communication']);
+});
+
 it('keeps the Space Invaders FRD in prompts/SPEC.md, not on slides', function () {
     $source = file_get_contents(base_path('docs/source-deck.md'));
     $spec = file_get_contents(base_path('prompts/SPEC.md'));

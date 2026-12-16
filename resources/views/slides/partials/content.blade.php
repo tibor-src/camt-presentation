@@ -80,7 +80,9 @@
                         <span>{{ $pair['text'] }}</span>
                     </li>
                 @else
-                    <li class="stat-kicker">{{ $pair['text'] }}</li>
+                    <li class="stat-kicker">
+                        <strong>{{ $pair['text'] }}</strong>
+                    </li>
                 @endif
             @endforeach
         </ul>
