@@ -208,6 +208,7 @@
         </ol>
         @break
 
+    @case('pipeline-coding')
     @case('pipeline')
         <h1>{{ $title }}</h1>
         <ol class="pipeline">

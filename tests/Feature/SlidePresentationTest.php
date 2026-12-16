@@ -380,10 +380,17 @@ it('applies the 15 Dec improvement list on the changed slides', function () {
     $this->get(route('slides.show', 11))
         ->assertOk()
         ->assertSee('How a coding agent works', false)
-        ->assertSee('class="slide layout-pipeline"', false)
+        ->assertSee('class="slide layout-pipeline-coding"', false)
         ->assertSee('files, plan, AGENTS.md', false)
         ->assertSee('Agents copy whatever patterns are already in the codebase.', false)
-        ->assertDontSee('class="slide layout-case"', false);
+        ->assertDontSee('class="slide layout-case"', false)
+        ->assertDontSee('class="slide layout-pipeline"', false);
+
+    $css = file_get_contents(resource_path('css/app.css'));
+    expect($css)
+        ->toMatch('/\.pipeline > li:not\(\.pipeline-arrow\) \{[^}]*border-radius: 0\.35rem/s')
+        ->toMatch('/\.slide\.layout-pipeline-coding \.pipeline > li:not\(\.pipeline-arrow\) \{[^}]*border-radius: 0\.45rem/s')
+        ->not->toMatch('/\.slide\.layout-pipeline-coding \.pipeline > li:not\(\.pipeline-arrow\) \{[^}]*border-radius: 0\.35rem/s');
 
     $this->get(route('slides.show', 15))
         ->assertOk()

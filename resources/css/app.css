@@ -557,6 +557,10 @@
         background: color-mix(in oklab, var(--color-bg) 70%, white);
     }
 
+    .slide.layout-pipeline-coding .pipeline > li:not(.pipeline-arrow) {
+        border-radius: 0.45rem;
+    }
+
     @media (prefers-color-scheme: dark) {
         .pipeline > li:not(.pipeline-arrow) {
             background: color-mix(in oklab, var(--color-bg) 80%, black);

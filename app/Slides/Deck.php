@@ -172,9 +172,12 @@ final class Deck
             return 'cost';
         }
 
+        if (strcasecmp($title, 'How a coding agent works') === 0) {
+            return 'pipeline-coding';
+        }
+
         if (in_array($title, [
             'How an AI agent works',
-            'How a coding agent works',
             'Spec → plan → agents → review → ship',
         ], true)) {
             return 'pipeline';
