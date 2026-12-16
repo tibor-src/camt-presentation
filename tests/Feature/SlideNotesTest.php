@@ -59,7 +59,8 @@ it('does not start speaker notes with a timing marker or a repeated title', func
 
     expect($deck->find(3)?->notes)
         ->toStartWith('Six blocks.')
-        ->toContain('Then how to study in the AI age, and Q&A.')
+        ->toContain('Then Q&A.')
+        ->not->toContain('Then how to study in the AI age, and Q&A.')
         ->not->toContain('we implement Space Invaders live from the FRD')
         ->not->toContain('Seven blocks.')
         ->not->toContain('Cost of AI agents')
