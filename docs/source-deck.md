@@ -69,7 +69,7 @@ By the end, you can
 Specify
 agent tasks as requirements with checkable acceptance criteria
 Verify
-agent output with V&V, tests that check intent, traceability
+agent output with verification and validation, tests that check intent, traceability
 Fit it in
 quality gates, supervision, knowing when to step in
 Plan the cost
