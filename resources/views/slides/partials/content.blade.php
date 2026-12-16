@@ -211,7 +211,7 @@
 
     @case('pipeline-coding')
     @case('pipeline')
-        <h1>{{ $title }}</h1>
+        <h1 @class(['title-one-line' => $title === 'Spec → plan → agents → review → ship'])>{{ $title }}</h1>
         <ol class="pipeline">
             @foreach ($slide->pipelineStages() as $index => $stage)
                 @if ($index > 0)

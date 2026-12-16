@@ -259,6 +259,13 @@ it('exposes first and last slide urls for Home and End', function () {
         ->and($js)->not->toContain("|| (event.keyCode === 91 && event.code === 'MetaLeft')")
         ->and($js)->not->toContain("console.log('[key]', e.key, e.keyCode, MODE);")
         ->and($js)->not->toContain('navigator.sendBeacon(');
+
+    $css = file_get_contents(resource_path('css/app.css'));
+
+    expect($css)
+        ->toMatch('/\.presenter \.slide\.layout-numbered h1 \{[^}]*white-space: nowrap/s')
+        ->toMatch('/\.presenter \.slide\.layout-numbered \.title-rest \{[^}]*display: inline/s')
+        ->toMatch('/\.presenter \.slide\.layout-pipeline h1\.title-one-line \{[^}]*white-space: nowrap/s');
 });
 
 it('does not invent a next slide after the last slide', function () {
@@ -980,7 +987,11 @@ it('rounds every box and card to 0.9rem and leaves pills as 999px', function () 
         ->assertSee('class="slide layout-case-tour"', false);
     $this->get(route('slides.show', 15))
         ->assertOk()
-        ->assertSee('class="slide layout-pipeline"', false);
+        ->assertSee('class="slide layout-pipeline"', false)
+        ->assertSee('class="title-one-line"', false);
+    $this->get(route('slides.presenter', 10))
+        ->assertOk()
+        ->assertDontSee('title-one-line', false);
     $this->get(route('slides.show', 36))
         ->assertOk()
         ->assertSee('class="slide layout-close"', false)

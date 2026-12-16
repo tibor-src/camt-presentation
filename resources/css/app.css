@@ -791,6 +791,20 @@
         font-size: clamp(1.2rem, 2.4vw, 2rem);
     }
 
+    .presenter .slide.layout-numbered h1 {
+        max-width: none;
+        white-space: nowrap;
+    }
+
+    .presenter .slide.layout-numbered .title-rest {
+        display: inline;
+    }
+
+    .presenter .slide.layout-pipeline h1.title-one-line {
+        max-width: none;
+        white-space: nowrap;
+    }
+
     .presenter .layout-about .stat-grid {
         gap: 0.55rem 1rem;
     }
