@@ -255,6 +255,8 @@ it('exposes first and last slide urls for Home and End', function () {
         ->and($js)->toContain('event.which === 35')
         ->and($js)->toContain("getAttribute('data-last')")
         ->and($js)->toContain('go(isHome ? first : last)')
+        ->and($js)->toContain("|| (event.key === '1' && event.code === 'Digit1' && !event.metaKey)")
+        ->and($js)->not->toContain('Numpad1')
         ->and($js)->toContain("if (link.textContent.trim() === 'End') console.log('[end-click]', new Date().toISOString(), {current: CURRENT, target: n, view: MODE});")
         ->and($js)->not->toContain("|| (event.keyCode === 91 && event.code === 'MetaLeft')")
         ->and($js)->not->toContain("console.log('[key]', e.key, e.keyCode, MODE);")

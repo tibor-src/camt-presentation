@@ -196,7 +196,7 @@ document.addEventListener('keydown', (event) => {
 
     const first = deck.getAttribute('data-first') ?? '';
     const last = deck.getAttribute('data-last') ?? '';
-    const isHome = event.key === 'Home' || event.code === 'Home' || event.keyCode === 36 || event.which === 36;
+    const isHome = event.key === 'Home' || event.code === 'Home' || event.keyCode === 36 || event.which === 36 || (event.key === '1' && event.code === 'Digit1' && !event.metaKey);
     const isEnd = event.key === 'End' || event.code === 'End' || event.keyCode === 35 || event.which === 35;
 
     if ((isHome || isEnd) && !event.altKey) {
