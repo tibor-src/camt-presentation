@@ -2,16 +2,16 @@
 
 use App\Slides\Deck;
 
-it('loads 36 talk slides ending on Thank You', function () {
+it('loads 34 talk slides ending on Thank You', function () {
     $deck = Deck::fromPath(base_path('docs/source-deck.md'));
     $appendix = array_filter($deck->slides, fn ($slide) => ! $slide->inSlideshow);
 
-    expect($deck->count())->toBe(36)
+    expect($deck->count())->toBe(34)
         ->and($deck->first()->number)->toBe(1)
-        ->and($deck->find(36)?->title)->toBe('Thank You')
-        ->and($deck->find(36)?->layout)->toBe('close')
-        ->and($deck->find(36)?->inSlideshow)->toBeTrue()
-        ->and($deck->last()->number)->toBe(36)
+        ->and($deck->find(34)?->title)->toBe('Thank You')
+        ->and($deck->find(34)?->layout)->toBe('close')
+        ->and($deck->find(34)?->inSlideshow)->toBeTrue()
+        ->and($deck->last()->number)->toBe(34)
         ->and($deck->last()->title)->toBe('Thank You')
         ->and($deck->find(37))->toBeNull()
         ->and($appendix)->toBeEmpty()
@@ -107,38 +107,28 @@ it('loads 36 talk slides ending on Thank You', function () {
         ])
         ->and($deck->find(22)?->title)->toBe('Verification and validation')
         ->and($deck->find(23)?->title)->toBe('Where it breaks')
-        ->and($deck->find(24)?->title)->toBe('Case 3: failure and recovery')
+        ->and($deck->find(24)?->title)->toBe('Case 4: several agents, one task')
         ->and($deck->find(24)?->layout)->toBe('case-tour')
         ->and($deck->find(24)?->layout)->not->toBe('case')
         ->and($deck->find(24)?->pairs())->toBe([
-            ['term' => 'The failing run', 'text' => 'the red test or wrong HUD in Grok Build'],
-            ['term' => 'The logs', 'text' => 'runtime evidence before any fix'],
-            ['term' => 'The check', 'text' => 'a new test that blocks the mistake, re-running only the failing part'],
-        ])
-        ->and($deck->find(25)?->title)->toBe('In the')
-        ->and($deck->find(25)?->layout)->toBe('numbered')
-        ->and($deck->find(26)?->title)->toBe('Case 4: several agents, one task')
-        ->and($deck->find(26)?->layout)->toBe('case-tour')
-        ->and($deck->find(26)?->layout)->not->toBe('case')
-        ->and($deck->find(26)?->pairs())->toBe([
             ['term' => 'The spec file', 'text' => 'SPEC.md in the prompts folder, a Space Invaders requirements doc the agent implements straight from, no clarifying questions, no Plan Mode'],
             ['term' => 'Parallel agents', 'text' => 'each running in its own worktree or cloud VM on scoped subtasks'],
             ['term' => 'The merged result', 'text' => "each agent's output reviewed on its own before a human merges, with the human merge as the ship gate"],
         ])
-        ->and($deck->find(28)?->title)->toBe('What agents can do across the SDLC')
-        ->and($deck->find(28)?->layout)->toBe('sdlc')
-        ->and($deck->find(29)?->title)->toBe('8h of work, often 2h with agents')
-        ->and($deck->find(29)?->layout)->toBe('hours')
-        ->and($deck->find(30)?->title)->toBe('Tokens are a project cost')
-        ->and($deck->find(31)?->title)->toBe('Act responsibly')
-        ->and($deck->find(32)?->title)->toBe('Studying in the AI age')
-        ->and($deck->find(32)?->layout)->toBe('section')
-        ->and($deck->find(33)?->title)->toBe('Why study more now, not less')
-        ->and($deck->find(33)?->layout)->toBe('concepts')
-        ->and($deck->find(34)?->title)->toBe('How to study now')
-        ->and($deck->find(34)?->layout)->toBe('concepts')
-        ->and($deck->find(35)?->title)->toBe('Questions?')
-        ->and($deck->find(35)?->layout)->toBe('section')
+        ->and($deck->find(26)?->title)->toBe('What agents can do across the SDLC')
+        ->and($deck->find(26)?->layout)->toBe('sdlc')
+        ->and($deck->find(27)?->title)->toBe('8h of work, often 2h with agents')
+        ->and($deck->find(27)?->layout)->toBe('hours')
+        ->and($deck->find(28)?->title)->toBe('Tokens are a project cost')
+        ->and($deck->find(29)?->title)->toBe('Act responsibly')
+        ->and($deck->find(30)?->title)->toBe('Studying in the AI age')
+        ->and($deck->find(30)?->layout)->toBe('section')
+        ->and($deck->find(31)?->title)->toBe('Why study more now, not less')
+        ->and($deck->find(31)?->layout)->toBe('concepts')
+        ->and($deck->find(32)?->title)->toBe('How to study now')
+        ->and($deck->find(32)?->layout)->toBe('concepts')
+        ->and($deck->find(33)?->title)->toBe('Questions?')
+        ->and($deck->find(33)?->layout)->toBe('section')
         ->and($deck->last()->title)->toBe('Thank You')
         ->and($deck->last()->layout)->toBe('close');
 });
@@ -237,10 +227,12 @@ it('does not keep the Eric Zakariasson SDLC prompt on slides', function () {
     expect($source)
         ->not->toContain('Try this prompt (1/6)')
         ->not->toContain('## Slide 43')
-        ->and($deck->find(30)?->title)->toBe('Tokens are a project cost')
+        ->and($deck->find(28)?->title)->toBe('Tokens are a project cost')
         ->and($source)->not->toContain('Case 5: coding from Grok Bot')
+        ->and($source)->not->toContain("\nCase 3: failure and recovery\n")
+        ->and($source)->not->toContain("\nIn the\n")
         ->and($source)->not->toContain("\nAfter today\n")
         ->and($source)->not->toContain("\nWhat you leave with\n")
-        ->and($deck->find(34)?->title)->toBe('How to study now')
-        ->and($deck->find(34)?->notes)->not->toContain('Eric Zakariasson');
+        ->and($deck->find(32)?->title)->toBe('How to study now')
+        ->and($deck->find(32)?->notes)->not->toContain('Eric Zakariasson');
 });

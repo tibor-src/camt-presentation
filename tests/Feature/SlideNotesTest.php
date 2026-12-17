@@ -40,7 +40,7 @@ it('writes presenter notes as spoken lines rather than action cues', function ()
         }
     }
 
-    expect($deck->find(36)?->notes)
+    expect($deck->find(34)?->notes)
         ->toContain('Thank you, Dr. Pree, and thank you to the department.')
         ->toContain('The slides are at github.com/tibor-src/camt-presentation.')
         ->not->toContain('presentation PDF');
@@ -66,8 +66,8 @@ it('does not start speaker notes with a timing marker or a repeated title', func
         ->not->toContain('Cost of AI agents')
         ->not->toContain('0:04-0:06 | Agenda')
         ->and($deck->find(1)?->notes)->toStartWith('Hello everyone.')
-        ->and($deck->find(32)?->notes)->toStartWith('Last topic before Q&A.')
-        ->and($deck->find(34)?->notes)->toStartWith('Learn it deeply:');
+        ->and($deck->find(30)?->notes)->toStartWith('Last topic before Q&A.')
+        ->and($deck->find(32)?->notes)->toStartWith('Learn it deeply:');
 
     expect($deck->find(12)?->notes)
         ->toStartWith('Grok Build main window.')
@@ -116,19 +116,6 @@ it('does not start speaker notes with a timing marker or a repeated title', func
         ->not->toContain('Tibor');
 
     expect($deck->find(24)?->notes)
-        ->toStartWith('If a real failure happened in case 1 or 2, I use it. If not, the four-lives spec is the backup failure scenario.')
-        ->toContain('The failing run: the red test or wrong HUD in Grok Build. I point at that on the slide. Then I switch to Grok Build and show you the failing run.')
-        ->toContain('The logs: runtime evidence before any fix. I point at that on the slide. Then I switch to Grok Build and show you the logs (https://anyblockers.com/posts/runtime-context).')
-        ->toContain('The check: a new test that blocks the mistake, re-running only the failing part. I point at that on the slide. Then I switch to Grok Build and show you the check, then re-run only the failing part.')
-        ->toContain('So what does a software engineer need now?')
-        ->not->toContain('three-lives')
-        ->not->toContain('[SCREENSHOT')
-        ->not->toContain('Tibor')
-        ->not->toContain('Live steps:')
-        ->not->toContain('Say: ')
-        ->not->toContain('SDLC:');
-
-    expect($deck->find(26)?->notes)
         ->toStartWith('This is a Grok Build project.')
         ->toContain('The spec file: SPEC.md in the prompts folder, a Space Invaders requirements doc the agent implements straight from, no clarifying questions, no Plan Mode. I point at that on the slide. Then I switch to Grok Build and show you the spec file.')
         ->toContain('Parallel agents: each running in its own worktree or cloud VM on scoped subtasks. I point at that on the slide. Then I switch to Grok Build and show you the parallel agents (https://docs.grok.com/build/agents-window/configuration/worktrees, https://docs.grok.com/build/agents-window/cloud-agent).')
@@ -162,38 +149,31 @@ it('keeps screenshot placeholders on case slide bodies', function () {
         ->and($deck->find(18)?->notes)->not->toContain('[SCREENSHOT')
         ->and($deck->find(18)?->notes)->not->toContain('three-lives');
 
-    $case3 = str($source)->after("## Slide 24\n")->before('## Slide 25')->toString();
+    $case4 = str($source)->after("## Slide 24\n")->before('## Slide 25')->toString();
 
-    expect($case3)
+    expect($case4)
+        ->toContain('Case 4: several agents, one task')
+        ->not->toContain('Case 3: failure and recovery')
         ->not->toContain('[SCREENSHOT')
         ->not->toContain('SDLC stage')
         ->not->toContain('Point out in the UI')
         ->and($deck->find(24)?->notes)->not->toContain('[SCREENSHOT')
-        ->and($deck->find(24)?->notes)->not->toContain('three-lives');
-
-    $case4 = str($source)->after("## Slide 26\n")->before('## Slide 27')->toString();
-
-    expect($case4)
-        ->not->toContain('[SCREENSHOT')
-        ->not->toContain('SDLC stage')
-        ->not->toContain('Point out in the UI')
-        ->and($deck->find(26)?->notes)->not->toContain('[SCREENSHOT')
-        ->and($deck->find(26)?->notes)->not->toContain('Live steps:');
+        ->and($deck->find(24)?->notes)->not->toContain('Live steps:');
 });
 
 it('points leftover notes at the slides that still follow', function () {
     $deck = app(Deck::class);
 
-    expect($deck->find(29)?->notes)
+    expect($deck->find(27)?->notes)
         ->toContain('Transition: Tokens are a project cost.')
         ->not->toContain('Let me show you Grok Bot')
         ->not->toContain('Coding does not only happen in the editor.');
 
-    expect($deck->find(31)?->notes)
+    expect($deck->find(29)?->notes)
         ->toContain('Transition: Studying in the AI age.')
         ->not->toContain('Space Invaders, live from the FRD');
 
-    expect($deck->find(28)?->notes)
+    expect($deck->find(26)?->notes)
         ->toContain('Grok Build or from Grok Bot. Case 2.')
         ->not->toContain('case 5 next');
 
@@ -201,9 +181,9 @@ it('points leftover notes at the slides that still follow', function () {
         ->toContain('Two hours. Things may break. That is part of the lesson.')
         ->not->toContain('We build Space Invaders live from a written FRD.');
 
-    expect($deck->find(30)?->notes)
+    expect($deck->find(28)?->notes)
         ->toContain('Transition: Act responsibly.');
 
-    expect($deck->find(34)?->notes)
+    expect($deck->find(32)?->notes)
         ->toContain('Transition: Questions?');
 });
