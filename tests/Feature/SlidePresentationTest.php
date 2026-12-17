@@ -265,7 +265,10 @@ it('exposes first and last slide urls for Home and End', function () {
     expect($css)
         ->toMatch('/\.presenter \.slide\.layout-numbered h1 \{[^}]*white-space: nowrap/s')
         ->toMatch('/\.presenter \.slide\.layout-numbered \.title-rest \{[^}]*display: inline/s')
-        ->toMatch('/\.presenter \.slide\.layout-pipeline h1\.title-one-line \{[^}]*white-space: nowrap/s');
+        ->toMatch('/\.presenter \.slide\.layout-pipeline h1\.title-one-line \{[^}]*white-space: nowrap/s')
+        ->toMatch('/\.slide\.layout-numbered h1 \{[^}]*white-space: nowrap/s')
+        ->toMatch('/\.slide\.layout-numbered \.title-rest \{[^}]*display: inline/s')
+        ->toMatch('/\.slide\.layout-pipeline h1\.title-one-line \{[^}]*white-space: nowrap/s');
 });
 
 it('does not invent a next slide after the last slide', function () {

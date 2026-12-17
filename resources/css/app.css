@@ -163,6 +163,20 @@
         letter-spacing: -0.02em;
     }
 
+    .slide.layout-numbered h1 {
+        max-width: none;
+        white-space: nowrap;
+    }
+
+    .slide.layout-numbered .title-rest {
+        display: inline;
+    }
+
+    .slide.layout-pipeline h1.title-one-line {
+        max-width: none;
+        white-space: nowrap;
+    }
+
     .eyebrow {
         color: var(--color-muted);
         font-size: clamp(0.9rem, 1.5vw, 1.05rem);
