@@ -26,7 +26,7 @@ in software engineering
 coding with AI
 Ex-Cursor
 former engineer at Cursor (Anysphere)
-2000–2005
+2005
 taught programming in Austria
 25 talks,....
 Research
@@ -36,7 +36,7 @@ Based in Chiang Mai  ·  Bot ambassador in the SpaceXSI community  ·  Web/X/Lin
 Speaker notes:
 I have been a software engineer for 28 years, and I have coded exclusively with AI for the last 3.
 I used to be an engineer at Cursor, and I live here in Chiang Mai.
-From 2000 to 2005 I taught programming in Austria. Since then I have done 25 talks, presentations and Q&As sessions.
+In 2005 I taught programming in Austria. Over the last two years I have done 25 talks, presentations and Q&As sessions.
 My research interest is human-agent communication: how people give agents intent in natural language, supervise them, and review what they produce. That is why this course is a good fit.
 Transition: Here is the plan for today.
 
