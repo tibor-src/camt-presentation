@@ -15,6 +15,10 @@
         <a href="{{ $firstUrl }}">Home</a>
         <a href="{{ $lastUrl }}">End</a>
         <button type="button" class="overview-open" data-overview-toggle>Overview</button>
+        <button type="button" class="theme-switch" data-theme-toggle aria-label="Color mode">
+            <span class="when-dark">Dark</span>
+            <span class="when-light">Light</span>
+        </button>
     </nav>
     <p class="chrome-keys">
         Arrows / Space · Home / End · O overview · F fullscreen

@@ -14,6 +14,35 @@ it('redirects /slides to the first audience slide', function () {
         ->assertRedirect(route('slides.show', 1));
 });
 
+it('switches dark and light on audience and presenter views', function () {
+    $audience = $this->get(route('slides.show', 1))->assertOk()->getContent();
+    $presenter = $this->get(route('slides.presenter', 1))->assertOk()->getContent();
+    $js = file_get_contents(resource_path('js/app.js'));
+    $css = file_get_contents(resource_path('css/app.css'));
+
+    foreach ([$audience, $presenter] as $html) {
+        expect($html)
+            ->toContain('data-theme-toggle')
+            ->toContain('class="theme-switch"')
+            ->toContain('camt-presentation:theme')
+            ->toContain('localStorage.getItem(key)')
+            ->toContain('document.documentElement.dataset.theme = theme')
+            ->toContain('<span class="when-dark">Dark</span>')
+            ->toContain('<span class="when-light">Light</span>')
+            ->and($html)->not->toContain('data-toggle=');
+    }
+
+    expect($js)
+        ->toContain("const THEME_KEY = 'camt-presentation:theme'")
+        ->toContain('localStorage.getItem(THEME_KEY)')
+        ->toContain('localStorage.setItem(THEME_KEY, theme)')
+        ->toContain("target?.closest('[data-theme-toggle]')")
+        ->and($css)->toContain('html[data-theme="dark"]')
+        ->and($css)->toContain('html[data-theme="light"]')
+        ->and($css)->toContain('--color-bg: #141614')
+        ->and($css)->toContain('--color-bg: #f6f4ef');
+});
+
 it('does not expose a presenter audience switch on the public chrome', function () {
     $audience = $this->get(route('slides.show', 1))->assertOk()->getContent();
     $presenter = $this->get(route('slides.presenter', 1))->assertOk()->getContent();

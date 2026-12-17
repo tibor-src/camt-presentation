@@ -1,5 +1,6 @@
 const deck = document.body;
 const STORAGE_KEY = deck.dataset.syncStorage ?? 'camt-presentation:slide';
+const THEME_KEY = 'camt-presentation:theme';
 const CHANNEL_NAME = deck.dataset.syncChannel ?? 'camt-presentation:sync';
 const SYNC_URL = deck.dataset.syncUrl ?? '/sync';
 const POLL_MS = Number(deck.dataset.syncPoll ?? 400);
@@ -143,8 +144,65 @@ channel?.addEventListener('message', (event) => {
     follow(Number(event.data?.n));
 });
 
+function systemTheme() {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function readTheme() {
+    try {
+        const stored = localStorage.getItem(THEME_KEY);
+
+        if (stored === 'light' || stored === 'dark') {
+            return stored;
+        }
+    } catch {
+        // Private mode can block localStorage. Fall through to the system theme.
+    }
+
+    return systemTheme();
+}
+
+function applyTheme(theme) {
+    const next = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+
+    const button = document.querySelector('[data-theme-toggle]');
+
+    if (button instanceof HTMLButtonElement) {
+        button.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+        button.setAttribute('aria-label', next === 'dark' ? 'Color mode, dark' : 'Color mode, light');
+    }
+}
+
+function storeTheme(theme) {
+    try {
+        localStorage.setItem(THEME_KEY, theme);
+    } catch {
+        // The choice still applies for this page when storage is unavailable.
+    }
+}
+
+applyTheme(readTheme());
+
+window.addEventListener('storage', (event) => {
+    if (event.key !== THEME_KEY) {
+        return;
+    }
+
+    applyTheme(event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : systemTheme());
+});
+
 document.addEventListener('click', (event) => {
     const target = event.target instanceof Element ? event.target : null;
+
+    if (target?.closest('[data-theme-toggle]')) {
+        event.preventDefault();
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        storeTheme(next);
+        applyTheme(next);
+
+        return;
+    }
 
     if (target?.closest('[data-overview-toggle]')) {
         event.preventDefault();
