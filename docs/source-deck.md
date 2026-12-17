@@ -5,7 +5,7 @@ Source deck: https://docs.google.com/presentation/d/1wiyrUpa9XktomUwDl9K33vSXZuY
 [image]
 Agentic
 Engineering
-Specs, verification, and coding agents
+Specs, verification and judgment
 NLP in Software Engineering · CMU CAMT
 Guest seminar · Tibor Sekelj
 [image: Bots-Cover.png]

@@ -153,11 +153,11 @@ it('keeps the title-slide subtitle on one line', function () {
     $html = $this->get(route('slides.show', 1))->assertOk()->getContent();
     $export = app(SlidePdfExporter::class)->html();
 
-    expect($title)->toContain("Specs, verification, and coding agents\n")
+    expect($title)->toContain("Specs, verification and judgment\n")
         ->and($html)
-        ->toContain('class="lede">Specs, verification, and coding agents</p>')
+        ->toContain('class="lede">Specs, verification and judgment</p>')
         ->and($export)
-        ->toContain('class="lede">Specs, verification, and coding agents</p>')
+        ->toContain('class="lede">Specs, verification and judgment</p>')
         ->and($css)
         ->toContain('.slide.layout-title .lede')
         ->toContain('white-space: nowrap');
